@@ -1,0 +1,36 @@
+name: Gazette des Veilleurs
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # toutes les 10 min (GitHub peut décaler de quelques minutes)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gazette
+  cancel-in-progress: false
+
+jobs:
+  relais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Relais Blizzard (Kaivax) + Kami Labs vers #gazette
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python gazette.py
+      - name: Sauvegarde de la mémoire
+        run: |
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "gazette-bot"
+            git config user.email "gazette-bot@users.noreply.github.com"
+            git add state.json
+            git commit -m "Gazette : mémoire mise à jour"
+            git push
+          fi
