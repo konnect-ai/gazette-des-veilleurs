@@ -76,10 +76,59 @@ SORTS = dict(x.split("=", 1) for x in SORTS_RAW.split("|"))
 SORTS_ORDRE = sorted(SORTS, key=len, reverse=True)
 
 
+WH_TYPES = {6: "spell", 3: "item", 1: "npc", 5: "quest"}
+NOMS_FR = {}  # cache des noms officiels français trouvés sur Wowhead (fr)
+try:
+    with open(STATE_FILE, encoding="utf-8") as _f:
+        NOMS_FR.update(json.load(_f).get("noms_fr", {}))
+except Exception:  # noqa: BLE001
+    pass
+
+
+def wowhead_fr(term):
+    """Nom officiel français d'un sort/objet/PNJ via Wowhead (version Forever puis Classic)."""
+    if term in NOMS_FR:
+        return NOMS_FR[term]
+    fr = None
+    for env in ("forever", "classic"):
+        try:
+            q = urllib.parse.quote(term)
+            j = get(f"https://www.wowhead.com/{env}/search/suggestions-template?q={q}", as_json=True)
+            hit = next((r for r in j.get("results", []) if r.get("name", "").lower() == term.lower()
+                        and r.get("type") in WH_TYPES), None)
+            if hit:
+                t = get(f"https://nether.wowhead.com/{env}/fr/tooltip/{WH_TYPES[hit['type']]}/{hit['id']}",
+                        as_json=True)
+                fr = t.get("name")
+                if fr:
+                    break
+        except Exception as e:  # noqa: BLE001
+            print("wowhead", env, term, ":", e)
+    NOMS_FR[term] = fr
+    print("nom FR :", term, "->", fr)
+    return fr
+
+
+def termes_candidats(text):
+    """Noms propres anglais de 2 à 5 mots (ex. Starlight Wrath, Altar of the Deeps)."""
+    pat = r"\b[A-Z][a-z'\-]+(?:\s+(?:of|the)?\s*[A-Z][a-z'\-]+){1,4}\b"
+    vus = []
+    for m in re.finditer(pat, text):
+        t = re.sub(r"^(?:Fixed|The|This|We|In|When|Hotfixes)\s+", "", m.group(0).strip())
+        if " " in t and t not in vus and t not in SORTS:
+            vus.append(t)
+    return vus[:30]
+
+
 def proteger_sorts(text):
-    """Remplace les noms de sorts anglais par des jetons que la traduction ne touche pas."""
+    """Remplace les noms anglais (sorts, objets, PNJ) par des jetons que la traduction ne touche pas,
+    avec le nom officiel français : glossaire maison, puis Wowhead en français."""
+    for t in termes_candidats(text):
+        fr = wowhead_fr(t)
+        if fr:
+            SORTS[t] = fr
     used = []
-    for en in SORTS_ORDRE:
+    for en in sorted(SORTS, key=len, reverse=True):
         pat = re.compile(r"(?<![\w'])" + re.escape(en) + r"(?![\w])")
         if pat.search(text):
             used.append(en)
@@ -486,6 +535,8 @@ def main():
         state["initialized"] = True
         changed = True
         print("Premier passage : sources mémorisées, rien publié (pas de rafale d'anciens messages).")
+    state["noms_fr"] = {k: v for k, v in list(NOMS_FR.items())[-800:]}
+    changed = changed or bool(NOMS_FR)
     if changed:
         with open(STATE_FILE, "w", encoding="utf-8") as f:
             json.dump(state, f, ensure_ascii=False, indent=1)
