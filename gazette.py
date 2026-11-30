@@ -160,22 +160,50 @@ def discord_edit(msg_id, msg):
     _post(WEBHOOK + "/messages/" + msg_id, payload, "PATCH")
 
 
+# titres que la traduction automatique abîme (spécialisations, rubriques)
+GLOSSAIRE = {
+    "cours": "Classes", "classes": "Classes", "solde": "Équilibre", "équilibre": "Équilibre",
+    "saint": "Sacré", "sacré": "Sacré", "sainte": "Sacré", "rétribution": "Vindicte", "vindicte": "Vindicte",
+    "protection": "Protection", "restauration": "Restauration", "féral": "Combat farouche",
+    "sauvage": "Combat farouche", "farouche": "Combat farouche", "amélioration": "Amélioration",
+    "élémentaire": "Élémentaire", "discipline": "Discipline", "ombre": "Ombre", "armes": "Armes",
+    "fureur": "Fureur", "feu": "Feu", "givre": "Givre", "arcane": "Arcanes", "arcanes": "Arcanes",
+    "affliction": "Affliction", "démonologie": "Démonologie", "destruction": "Destruction",
+    "assassinat": "Assassinat", "combat": "Combat", "finesse": "Finesse", "subtilité": "Finesse",
+    "maîtrise des bêtes": "Maîtrise des bêtes", "précision": "Précision", "survie": "Survie",
+    "objets": "Objets", "articles": "Objets", "donjons et raids": "Donjons et raids",
+    "jcj": "JcJ", "pvp": "JcJ", "quêtes": "Quêtes", "professions": "Métiers", "métiers": "Métiers",
+    "créatures et pnj": "Créatures et PNJ", "pnj": "PNJ", "général": "Général", "divers": "Divers",
+    "interface utilisateur": "Interface", "races": "Races",
+}
+
+
 def pretty_body(text):
-    """Met en forme un texte de correctifs : classes en gras avec icône, sous-titres soulignés, puces."""
+    """Met en forme un texte de correctifs : rubriques en titres, classes en gras avec icône,
+    spécialisations soulignées, détails en puces."""
     out = []
     names = {n.lower(): n for n in CLASS_ICON}
+    names.update({"démoniste": "Démoniste", "prêtre": "Prêtre", "pretre": "Prêtre"})
     for raw in text.split("\n"):
-        line = raw.strip()
-        if not line or (len(line) < 25 and hotfix_date(line)):
+        line = raw.strip().lstrip("•-– ").strip()
+        mois = "|".join(MONTHS_FR + MONTHS_EN)
+        if not line or (len(line) < 25 and (hotfix_date(line) or re.search(rf"(?i)\b({mois})\b\s*\d", line))):
             continue
         low = line.lower().rstrip(" :")
         base = re.sub(r"[/ ].*$", "", low)  # « druide/druidesse » -> « druide »
+        short = len(line) < 40 and not line.endswith((".", "!", ")"))
         if base in names and len(line) < 30:
             out.append(f"\n**{CLASS_ICON[names[base]]} {names[base]}**")
-        elif len(line) < 40 and not line.endswith(".") and not line.startswith("•"):
-            out.append(f"\n__{line}__")
+        elif short and low in ("classes", "cours"):
+            out.append("\n### ⚔️ Classes")
+        elif short and low in GLOSSAIRE and GLOSSAIRE[low] in (
+                "Objets", "Donjons et raids", "JcJ", "Quêtes", "Métiers", "Créatures et PNJ",
+                "PNJ", "Général", "Divers", "Interface", "Races"):
+            out.append(f"\n### 📌 {GLOSSAIRE[low]}")
+        elif short:
+            out.append(f"__{GLOSSAIRE.get(low, line)}__")
         else:
-            out.append("• " + line.lstrip("•- ").strip() if not line.startswith("•") else line)
+            out.append("▸ " + line)
     return "\n".join(out).strip()
 
 
