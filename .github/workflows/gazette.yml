@@ -3,7 +3,12 @@ name: Gazette des Veilleurs
 on:
   schedule:
     - cron: "*/10 * * * *"   # toutes les 10 min (GitHub peut décaler de quelques minutes)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: "Démo : republier le dernier correctif + Kami Labs (sans toucher à la mémoire)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,6 +29,7 @@ jobs:
       - name: Relais Blizzard (Kaivax) + Kami Labs vers #gazette
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DEMO: ${{ inputs.demo && '1' || '' }}
         run: python gazette.py
       - name: Sauvegarde de la mémoire
         run: |
