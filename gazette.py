@@ -129,24 +129,63 @@ def hotfix_date(text):
 
 
 # ---------------------------------------------------------------- Discord
-def discord_send(content, roles):
+BLUE_COLOR = 0x148EFF
+KAMI_COLOR = 0xF28C28
+CLASS_ICON = {"Guerrier": "⚔️", "Paladin": "🛡️", "Chasseur": "🏹", "Voleur": "🗡️", "Prêtre": "✨",
+              "Chaman": "🌩️", "Mage": "🔮", "Démoniste": "😈", "Druide": "🌿"}
+
+
+def _post(url, payload, method):
+    return get(url, as_json=True, data=json.dumps(payload).encode(), method=method,
+               headers={"Content-Type": "application/json"})
+
+
+def discord_send(msg):
+    """msg = {"content": str, "embeds": [...], "roles": [...]}"""
     if DRY or not WEBHOOK:
-        print("[ESSAI] message :\n" + content)
+        print("[ESSAI] message :\n" + json.dumps(msg, ensure_ascii=False, indent=1))
         return "dry-" + str(time.time_ns())
-    payload = {"content": content, "allowed_mentions": {"parse": [], "roles": roles},
+    payload = {"content": msg.get("content", ""), "embeds": msg.get("embeds", []),
+               "allowed_mentions": {"parse": [], "roles": msg.get("roles", [])},
                "username": "Gazette des Veilleurs"}
-    r = get(WEBHOOK + "?wait=true", as_json=True, data=json.dumps(payload).encode(),
-            method="POST", headers={"Content-Type": "application/json"})
-    return r["id"]
+    return _post(WEBHOOK + "?wait=true", payload, "POST")["id"]
 
 
-def discord_edit(msg_id, content):
+def discord_edit(msg_id, msg):
     if DRY or not WEBHOOK or msg_id.startswith("dry-"):
-        print(f"[ESSAI] modification {msg_id} :\n" + content)
+        print(f"[ESSAI] modification {msg_id} :\n" + json.dumps(msg, ensure_ascii=False, indent=1))
         return
-    payload = {"content": content, "allowed_mentions": {"parse": []}}
-    get(WEBHOOK + "/messages/" + msg_id, as_json=True, data=json.dumps(payload).encode(),
-        method="PATCH", headers={"Content-Type": "application/json"})
+    payload = {"content": msg.get("content", ""), "embeds": msg.get("embeds", []),
+               "allowed_mentions": {"parse": []}}
+    _post(WEBHOOK + "/messages/" + msg_id, payload, "PATCH")
+
+
+def pretty_body(text):
+    """Met en forme un texte de correctifs : classes en gras avec icône, sous-titres soulignés, puces."""
+    out = []
+    names = {n.lower(): n for n in CLASS_ICON}
+    for raw in text.split("\n"):
+        line = raw.strip()
+        if not line or (len(line) < 25 and hotfix_date(line)):
+            continue
+        low = line.lower().rstrip(" :")
+        base = re.sub(r"[/ ].*$", "", low)  # « druide/druidesse » -> « druide »
+        if base in names and len(line) < 30:
+            out.append(f"\n**{CLASS_ICON[names[base]]} {names[base]}**")
+        elif len(line) < 40 and not line.endswith(".") and not line.startswith("•"):
+            out.append(f"\n__{line}__")
+        else:
+            out.append("• " + line.lstrip("•- ").strip() if not line.startswith("•") else line)
+    return "\n".join(out).strip()
+
+
+def og_image(url):
+    try:
+        page = get(url)
+        m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', page)
+        return m.group(1) if m else None
+    except Exception:  # noqa: BLE001
+        return None
 
 
 # ---------------------------------------------------------------- Blizzard (Kaivax)
@@ -199,17 +238,37 @@ def blue_full_text(it):
     return ""
 
 
+def ping_line(found):
+    if not found:
+        return ""
+    return "📣 " + " ".join(f"<@&{rid}>" for _, rid in found)
+
+
 def format_blue(it, fr, translated):
-    head = f"🔵 **{it['title']}**" if it["title"] else "🔵 **Blizzard**"
-    who = f"🎙️ {it['author']} (forum {it['region']}), le {paris(it['created'])}"
-    note = "" if translated else "\n_(traduction indisponible : texte original)_"
     found = classes_in(fr + " " + it["title"])
-    pings = " ".join(f"<@&{rid}>" for _, rid in found)
-    foot = f"\n🔗 Source : <{it['url']}>\n🟠 Le décryptage Kami Labs remplacera ce message dès sa sortie."
-    body_room = 1950 - len(head) - len(who) - len(foot) - len(pings) - len(note) - 10
-    body = cut(fr, max(body_room, 200))
-    content = f"{head}\n{who}{note}\n{pings}\n\n{body}{foot}".replace("\n\n\n", "\n\n")
-    return content[:2000], [rid for _, rid in found]
+    d = hotfix_date(it["title"])
+    title = it["title"] or "Annonce Blizzard"
+    if d and "hotfix" in title.lower():
+        title = f"Correctifs WoW Forever du {d[0]} {MONTHS_FR[d[1]-1]}"
+    who = "Kaivax" if it["author"].lower() == "kaivax" else it["author"]
+    lead = "🔵 **Blizzard vient de parler !** " + (
+        "Nouveaux correctifs sur WoW Forever, voici ce qui change 👇" if "correctif" in title.lower()
+        else "Message officiel sur WoW Forever 👇")
+    embed = {
+        "color": BLUE_COLOR,
+        "author": {"name": f"🎙️ {who} · forum Blizzard {it['region']}"},
+        "title": "🛠️ " + title,
+        "url": it["url"],
+        "description": cut(pretty_body(fr), 3900),
+        "footer": {"text": ("Traduction automatique · " if translated else "Texte original · ")
+                   + "le décryptage Kami Labs remplacera ce message"},
+        "timestamp": it["created"],
+    }
+    if found:
+        embed["fields"] = [{"name": "🎯 Classes concernées",
+                            "value": " · ".join(f"{CLASS_ICON[n]} {n}" for n, _ in found), "inline": False}]
+    content = (lead + "\n" + ping_line(found)).strip()
+    return {"content": content, "embeds": [embed], "roles": [rid for _, rid in found]}
 
 
 # ---------------------------------------------------------------- Kami Labs
@@ -224,7 +283,8 @@ def kami_items():
             "title": html.unescape((i.findtext("title") or "").strip()),
             "link": link,
             "pub": (i.findtext("pubDate") or "").strip(),
-            "desc": strip_html(i.findtext("description") or ""),
+            "desc": re.sub(r"(L.article .{0,200} est apparu en premier sur .*|\[…\]|\[\.\.\.\])\s*$", "…",
+                           strip_html(i.findtext("description") or "")).strip(),
         })
     return out
 
@@ -236,25 +296,48 @@ def kami_dt(pub):
         return datetime.now(timezone.utc)
 
 
+def kami_embed(k, extra_links=None, blue_url=None):
+    e = {
+        "color": KAMI_COLOR,
+        "author": {"name": "✍️ Kami Labs · décryptage en français"},
+        "title": "🟠 " + k["title"],
+        "url": k["link"],
+        "description": cut(k["desc"], 700) + f"\n\n➡️ **[Lire l'article complet]({k['link']})**",
+        "footer": {"text": "Kami Labs · WoW Forever"},
+        "timestamp": kami_dt(k["pub"]).isoformat() if k.get("pub") else None,
+    }
+    img = k.get("img") or og_image(k["link"])
+    if img:
+        e["image"] = {"url": img}
+    fields = []
+    if extra_links:
+        fields.append({"name": "📚 Aussi chez Kami Labs",
+                       "value": "\n".join(f"▸ [{x['title']}]({x['link']})" for x in extra_links)[:1000],
+                       "inline": False})
+    if blue_url:
+        fields.append({"name": "🔵 Annonce officielle", "value": f"[Message Blizzard d'origine]({blue_url})",
+                       "inline": False})
+    if fields:
+        e["fields"] = fields
+    if not e["timestamp"]:
+        del e["timestamp"]
+    return e
+
+
 def format_kami_replacement(blue, kamis):
     first = kamis[0]
-    head = f"🟠 **{first['title']}**\n✍️ Décryptage Kami Labs (en français)"
-    pings = " ".join(f"<@&{rid}>" for rid in blue.get("roles", []))
-    lines = []
-    for k in kamis:
-        resume = cut(k["desc"], 350).replace("\n", " ")
-        lines.append(f"▸ **{k['title']}**\n{resume}\n<{k['link']}>")
-    foot = f"\n🔵 Annonce Blizzard d'origine : <{blue['url']}>"
-    content = f"{head}\n{pings}\n\n" + "\n\n".join(lines) + foot
-    return cut(content, 2000)
+    found = [(n, rid) for n, (rid, _) in ROLES.items() if rid in blue.get("roles", [])]
+    lead = "🟠 **Le décryptage Kami Labs est tombé !** Les correctifs expliqués en clair 👇"
+    content = (lead + "\n" + ping_line(found)).strip()
+    return {"content": content,
+            "embeds": [kami_embed(first, extra_links=kamis[1:], blue_url=blue["url"])]}
 
 
 def format_kami_new(k):
     found = classes_in(k["title"] + " " + k["desc"])
-    pings = " ".join(f"<@&{rid}>" for _, rid in found)
-    resume = cut(k["desc"], 900)
-    content = f"🟠 **{k['title']}**\n✍️ Kami Labs\n{pings}\n\n{resume}\n🔗 <{k['link']}>".replace("\n\n\n", "\n\n")
-    return cut(content, 2000), [rid for _, rid in found]
+    lead = "🟠 **Nouveau chez Kami Labs** sur WoW Forever 👇"
+    content = (lead + "\n" + ping_line(found)).strip()
+    return {"content": content, "embeds": [kami_embed(k)], "roles": [rid for _, rid in found]}
 
 
 def is_hotfix_like(title):
@@ -288,11 +371,11 @@ def main():
             continue
         en = blue_full_text(it)
         fr, ok = translate(en) if en else ("", False)
-        content, roles = format_blue(it, fr or en, ok)
-        mid = discord_send(content, roles)
+        msg = format_blue(it, fr or en, ok)
+        mid = discord_send(msg)
         d = hotfix_date(it["title"] + " " + en[:200])
         state["messages"][mid] = {"kind": "blue", "url": it["url"], "title": it["title"],
-                                  "created": it["created"], "roles": roles,
+                                  "created": it["created"], "roles": msg["roles"],
                                   "date": list(d) if d else None, "kami": []}
         print("Publié (Blizzard) :", it["title"])
 
@@ -324,14 +407,14 @@ def main():
                 break
         if target:
             m = state["messages"][target]
-            m["kami"].append({"title": k["title"], "link": k["link"], "desc": k["desc"]})
+            m["kami"].append({"title": k["title"], "link": k["link"], "desc": k["desc"], "pub": k["pub"]})
             discord_edit(target, format_kami_replacement(m, m["kami"]))
             print("Message Blizzard remplacé par Kami Labs :", k["title"])
         else:
-            content, roles = format_kami_new(k)
-            mid = discord_send(content, roles)
+            msg = format_kami_new(k)
+            mid = discord_send(msg)
             state["messages"][mid] = {"kind": "kami", "url": k["link"], "title": k["title"],
-                                      "created": kami_dt(k["pub"]).isoformat(), "roles": roles,
+                                      "created": kami_dt(k["pub"]).isoformat(), "roles": msg["roles"],
                                       "date": list(kd) if kd else None, "kami": []}
             print("Publié (Kami Labs) :", k["title"])
 
@@ -352,9 +435,36 @@ def main():
     print("OK", now.isoformat())
 
 
+def demo():
+    """Test grandeur nature : dernier correctif Kaivax -> traduit et publié, puis remplacé par
+    l'article Kami Labs du même jour, puis dernier article Kami Labs hors correctifs. Ne touche pas à la mémoire."""
+    blues = [b for b in sorted(blue_posts(), key=lambda x: x["created"], reverse=True)
+             if "hotfix" in b["title"].lower() and b["region"] == "US"]
+    kamis = sorted(kami_items(), key=lambda k: kami_dt(k["pub"]), reverse=True)
+    if blues:
+        it = blues[0]
+        en = blue_full_text(it)
+        fr, ok = translate(en) if en else ("", False)
+        msg = format_blue(it, fr or en, ok)
+        mid = discord_send(msg)
+        print("DÉMO publié (Blizzard) :", it["title"])
+        d = hotfix_date(it["title"])
+        same = [k for k in kamis if d and hotfix_date(k["title"]) == d]
+        same.sort(key=lambda k: kami_dt(k["pub"]))
+        if same:
+            time.sleep(20)
+            blue = {"url": it["url"], "roles": msg["roles"]}
+            discord_edit(mid, format_kami_replacement(blue, same))
+            print("DÉMO remplacé par Kami Labs :", same[0]["title"])
+    other = [k for k in kamis if not is_hotfix_like(k["title"])]
+    if other:
+        discord_send(format_kami_new(other[0]))
+        print("DÉMO publié (Kami Labs) :", other[0]["title"])
+
+
 if __name__ == "__main__":
     try:
-        main()
+        demo() if os.environ.get("DEMO") == "1" else main()
     except Exception as e:  # noqa: BLE001
         print("ERREUR :", e)
         sys.exit(1)
