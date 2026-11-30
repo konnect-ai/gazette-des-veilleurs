@@ -173,7 +173,7 @@ def discord_send(msg):
         print("[ESSAI] message :\n" + json.dumps(msg, ensure_ascii=False, indent=1))
         return "dry-" + str(time.time_ns())
     payload = {"content": msg.get("content", ""), "embeds": msg.get("embeds", []),
-               "allowed_mentions": {"parse": [], "roles": msg.get("roles", [])},
+               "allowed_mentions": {"parse": [], "roles": msg.get("roles", [])}, "flags": 4096 if msg.get("silent") else 0,
                "username": "Gazette des Veilleurs"}
     return _post(WEBHOOK + "?wait=true", payload, "POST")["id"]
 
@@ -341,7 +341,10 @@ def format_blue(it, fr, translated):
             + " · le décryptage Kami Labs suivra dans un message à part")
     parts = split_msgs(head + "\n" + body + foot)
     roles = [rid for _, rid in found]
-    return [{"content": p, "embeds": [], "roles": roles} for p in parts]
+    out = [{"content": p, "embeds": [], "roles": [], "silent": True} for p in parts]
+    if roles:
+        out.append({"content": "📣 Correctifs du jour pour : " + " ".join(f"<@&{r}>" for r in roles), "embeds": [], "roles": roles})
+    return out
 
 
 # ---------------------------------------------------------------- Kami Labs
@@ -410,7 +413,7 @@ def format_kami_new(k):
     found = classes_in(k["title"] + " " + k["desc"])
     lead = "🟠 **Nouveau chez Kami Labs** sur WoW Forever 👇"
     content = (lead + "\n" + ping_line(found)).strip()
-    return {"content": content, "embeds": [kami_embed(k)], "roles": [rid for _, rid in found]}
+    return {"content": content, "embeds": [kami_embed(k)], "roles": [rid for _, rid in found], "silent": not found}
 
 
 def is_hotfix_like(title):
