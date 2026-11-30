@@ -220,15 +220,15 @@ def pretty_body(text):
         base = re.sub(r"[/ ].*$", "", low)  # « druide/druidesse » -> « druide »
         short = len(line) < 40 and not line.endswith((".", "!", ")"))
         if base in names and len(line) < 30:
-            out.append(f"\n### {CLASS_ICON[names[base]]} <@&{ROLES[names[base]][0]}>")
+            out.append(f"\n## {CLASS_ICON[names[base]]} <@&{ROLES[names[base]][0]}>\n")
         elif short and low in ("classes", "cours"):
-            out.append("\n### ⚔️ Classes")
+            out.append("\n## ⚔️ Classes\n")
         elif short and low in GLOSSAIRE and GLOSSAIRE[low] in (
                 "Objets", "Donjons et raids", "JcJ", "Quêtes", "Métiers", "Créatures et PNJ",
                 "PNJ", "Général", "Divers", "Interface", "Races"):
-            out.append(f"\n### 📌 {GLOSSAIRE[low]}")
+            out.append(f"\n## 📌 {GLOSSAIRE[low]}\n")
         elif short:
-            out.append(f"**__{GLOSSAIRE.get(low, line)}__**")
+            out.append(f"\n### {GLOSSAIRE.get(low, line)}\n")
         else:
             out.append("▸ " + line)
     return "\n".join(out).strip()
@@ -333,7 +333,7 @@ def format_blue(it, fr, translated):
     if d and "hotfix" in title.lower():
         title = f"Correctifs WoW Forever du {d[0]} {MONTHS_FR[d[1]-1]}"
     who = "Kaivax" if it["author"].lower() == "kaivax" else it["author"]
-    head = (f"## 🔵 {title}\n"
+    head = (f"# 🔵 {title}\n"
             f"🎙️ **{who}** · forum Blizzard {it['region']} · [message original](<{it['url']}>)\n"
             "───────────────")
     body = pretty_body(fr)
