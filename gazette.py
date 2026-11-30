@@ -193,7 +193,7 @@ def pretty_body(text):
         base = re.sub(r"[/ ].*$", "", low)  # « druide/druidesse » -> « druide »
         short = len(line) < 40 and not line.endswith((".", "!", ")"))
         if base in names and len(line) < 30:
-            out.append(f"\n**{CLASS_ICON[names[base]]} {names[base]}**")
+            out.append(f"\n### {CLASS_ICON[names[base]]} <@&{ROLES[names[base]][0]}>")
         elif short and low in ("classes", "cours"):
             out.append("\n### ⚔️ Classes")
         elif short and low in GLOSSAIRE and GLOSSAIRE[low] in (
@@ -201,9 +201,9 @@ def pretty_body(text):
                 "PNJ", "Général", "Divers", "Interface", "Races"):
             out.append(f"\n### 📌 {GLOSSAIRE[low]}")
         elif short:
-            out.append(f"__{GLOSSAIRE.get(low, line)}__")
+            out.append(f"**__{GLOSSAIRE.get(low, line)}__**")
         else:
-            out.append("▸ " + line)
+            out.append("▸ " + mention_classes(line))
     return "\n".join(out).strip()
 
 
@@ -272,31 +272,49 @@ def ping_line(found):
     return "📣 " + " ".join(f"<@&{rid}>" for _, rid in found)
 
 
+CLASS_WORDS = {
+    "Guerrier": r"guerri(?:er|ère)s?", "Paladin": r"paladins?", "Chasseur": r"chasseu(?:r|se)s?",
+    "Voleur": r"voleu(?:r|se)s?", "Prêtre": r"prêtres?(?:ses?)?", "Chaman": r"chamans?",
+    "Mage": r"mages?", "Démoniste": r"démonistes?", "Druide": r"druides?(?:ses?)?",
+}
+
+
+def mention_classes(line):
+    """Remplace les noms de classes du texte par la mention du rôle (@Classe)."""
+    for name, pat in CLASS_WORDS.items():
+        line = re.sub(rf"(?i)(?<![\w@&<])({pat})(?![\w>])", f"<@&{ROLES[name][0]}>", line)
+    return line
+
+
+def split_msgs(text, n=1900):
+    parts, cur = [], ""
+    for line in text.split("\n"):
+        if len(cur) + len(line) + 1 > n:
+            parts.append(cur.rstrip())
+            cur = ""
+        cur += line + "\n"
+    if cur.strip():
+        parts.append(cur.rstrip())
+    return parts
+
+
 def format_blue(it, fr, translated):
+    """Renvoie une LISTE de messages texte (taille normale, pas d'embed)."""
     found = classes_in(fr + " " + it["title"])
     d = hotfix_date(it["title"])
     title = it["title"] or "Annonce Blizzard"
     if d and "hotfix" in title.lower():
         title = f"Correctifs WoW Forever du {d[0]} {MONTHS_FR[d[1]-1]}"
     who = "Kaivax" if it["author"].lower() == "kaivax" else it["author"]
-    lead = "🔵 **Blizzard vient de parler !** " + (
-        "Nouveaux correctifs sur WoW Forever, voici ce qui change 👇" if "correctif" in title.lower()
-        else "Message officiel sur WoW Forever 👇")
-    embed = {
-        "color": BLUE_COLOR,
-        "author": {"name": f"🎙️ {who} · forum Blizzard {it['region']}"},
-        "title": "🛠️ " + title,
-        "url": it["url"],
-        "description": cut(pretty_body(fr), 3900),
-        "footer": {"text": ("Traduction automatique · " if translated else "Texte original · ")
-                   + "le décryptage Kami Labs remplacera ce message"},
-        "timestamp": it["created"],
-    }
-    if found:
-        embed["fields"] = [{"name": "🎯 Classes concernées",
-                            "value": " · ".join(f"{CLASS_ICON[n]} {n}" for n, _ in found), "inline": False}]
-    content = (lead + "\n" + ping_line(found)).strip()
-    return {"content": content, "embeds": [embed], "roles": [rid for _, rid in found]}
+    head = (f"## 🔵 {title}\n"
+            f"🎙️ **{who}** · forum Blizzard {it['region']} · [message original](<{it['url']}>)\n"
+            "───────────────")
+    body = pretty_body(fr)
+    foot = ("\n───────────────\n-# 🌐 " + ("Traduction automatique" if translated else "Texte original")
+            + " · le décryptage Kami Labs suivra dans un message à part")
+    parts = split_msgs(head + "\n" + body + foot)
+    roles = [rid for _, rid in found]
+    return [{"content": p, "embeds": [], "roles": roles} for p in parts]
 
 
 # ---------------------------------------------------------------- Kami Labs
@@ -399,12 +417,12 @@ def main():
             continue
         en = blue_full_text(it)
         fr, ok = translate(en) if en else ("", False)
-        msg = format_blue(it, fr or en, ok)
-        mid = discord_send(msg)
-        d = hotfix_date(it["title"] + " " + en[:200])
+        msgs = format_blue(it, fr or en, ok)
+        for msg in msgs:
+            mid = discord_send(msg)
+            time.sleep(1)
         state["messages"][mid] = {"kind": "blue", "url": it["url"], "title": it["title"],
-                                  "created": it["created"], "roles": msg["roles"],
-                                  "date": list(d) if d else None, "kami": []}
+                                  "created": it["created"], "roles": msgs[0]["roles"], "kami": []}
         print("Publié (Blizzard) :", it["title"])
 
     # 2) Kami Labs
@@ -421,30 +439,11 @@ def main():
         state["kami_times"].append(kami_dt(k["pub"]).isoformat())
         if first_run:
             continue
-        kd = hotfix_date(k["title"])
-        target = None
-        for mid, m in sorted(state["messages"].items(), key=lambda x: x[1]["created"], reverse=True):
-            if m["kind"] != "blue":
-                continue
-            age = now - datetime.fromisoformat(m["created"].replace("Z", "+00:00"))
-            if age > timedelta(days=3):
-                continue
-            same_day = kd and m.get("date") and tuple(m["date"]) == kd
-            if same_day or (not kd and is_hotfix_like(k["title"]) and is_hotfix_like(m["title"])):
-                target = mid
-                break
-        if target:
-            m = state["messages"][target]
-            m["kami"].append({"title": k["title"], "link": k["link"], "desc": k["desc"], "pub": k["pub"]})
-            discord_edit(target, format_kami_replacement(m, m["kami"]))
-            print("Message Blizzard remplacé par Kami Labs :", k["title"])
-        else:
-            msg = format_kami_new(k)
-            mid = discord_send(msg)
-            state["messages"][mid] = {"kind": "kami", "url": k["link"], "title": k["title"],
-                                      "created": kami_dt(k["pub"]).isoformat(), "roles": msg["roles"],
-                                      "date": list(kd) if kd else None, "kami": []}
-            print("Publié (Kami Labs) :", k["title"])
+        msg = format_kami_new(k)
+        mid = discord_send(msg)
+        state["messages"][mid] = {"kind": "kami", "url": k["link"], "title": k["title"],
+                                  "created": kami_dt(k["pub"]).isoformat(), "roles": msg["roles"], "kami": []}
+        print("Publié (Kami Labs) :", k["title"])
 
     # ménage : 60 jours de messages, 500 clés vues, 200 horaires
     cutoff = now - timedelta(days=60)
@@ -464,8 +463,9 @@ def main():
 
 
 def demo():
-    """Test grandeur nature : dernier correctif Kaivax -> traduit et publié, puis remplacé par
-    l'article Kami Labs du même jour, puis dernier article Kami Labs hors correctifs. Ne touche pas à la mémoire."""
+    """Test grandeur nature (sans toucher à la mémoire) : dernier correctif Kaivax traduit,
+    puis l'article Kami Labs du même jour, puis le dernier article Kami Labs hors correctifs.
+    Chaque publication est un message distinct."""
     blues = [b for b in sorted(blue_posts(), key=lambda x: x["created"], reverse=True)
              if "hotfix" in b["title"].lower() and b["region"] == "US"]
     kamis = sorted(kami_items(), key=lambda k: kami_dt(k["pub"]), reverse=True)
@@ -473,17 +473,15 @@ def demo():
         it = blues[0]
         en = blue_full_text(it)
         fr, ok = translate(en) if en else ("", False)
-        msg = format_blue(it, fr or en, ok)
-        mid = discord_send(msg)
+        for msg in format_blue(it, fr or en, ok):
+            discord_send(msg)
+            time.sleep(1)
         print("DÉMO publié (Blizzard) :", it["title"])
         d = hotfix_date(it["title"])
-        same = [k for k in kamis if d and hotfix_date(k["title"]) == d]
-        same.sort(key=lambda k: kami_dt(k["pub"]))
+        same = sorted([k for k in kamis if d and hotfix_date(k["title"]) == d], key=lambda k: kami_dt(k["pub"]))
         if same:
-            time.sleep(20)
-            blue = {"url": it["url"], "roles": msg["roles"]}
-            discord_edit(mid, format_kami_replacement(blue, same))
-            print("DÉMO remplacé par Kami Labs :", same[0]["title"])
+            discord_send(format_kami_new(same[0]))
+            print("DÉMO publié (Kami Labs) :", same[0]["title"])
     other = [k for k in kamis if not is_hotfix_like(k["title"])]
     if other:
         discord_send(format_kami_new(other[0]))
