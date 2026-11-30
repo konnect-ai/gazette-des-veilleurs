@@ -99,7 +99,7 @@ def wowhead_fr(term):
             if hit:
                 t = get(f"https://nether.wowhead.com/{env}/fr/tooltip/{WH_TYPES[hit['type']]}/{hit['id']}",
                         as_json=True)
-                fr = t.get("name")
+                fr = t.get("name") if not str(t.get("name", "")).startswith("[") else None
                 if fr:
                     break
         except Exception as e:  # noqa: BLE001
