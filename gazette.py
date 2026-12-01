@@ -8,6 +8,7 @@ Bibliothèque standard Python uniquement. Secret requis : DISCORD_WEBHOOK (URL d
 État conservé dans state.json (commité par le workflow).
 """
 import html
+import html.parser
 import json
 import os
 import re
@@ -396,6 +397,138 @@ def format_blue(it, fr, translated):
     return out
 
 
+
+# ---------------------------------------------------------------- JudgeHype (version française)
+JH_BASE = "https://wowforever.judgehype.com"
+JH_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+RUBRIQUE_ICON = {"classes": "⚔️", "donjons": "🏰", "raids": "🐉", "ennemis et pnjs": "👹", "objets": "🎒",
+                 "héritage": "🏛️", "joueur contre joueur": "🩸", "métiers": "🔨", "races et réputations": "🧬",
+                 "monte": "🐎", "quêtes": "📜", "monde": "🌍", "interface": "🖥️", "campements": "⛺",
+                 "sorts": "✨", "pêche": "🎣", "support": "🛠️"}
+
+
+def jh_get(url):
+    return get(url, headers={"User-Agent": JH_UA, "Accept-Language": "fr-FR,fr;q=0.9"})
+
+
+def jh_articles():
+    """Liste (date, url) des articles « Correctifs du … » de JudgeHype Forever, du plus récent au plus ancien."""
+    page = jh_get(JH_BASE + "/filtrer/tags/Correctifs")
+    out = []
+    for m in re.finditer(r'href="((?:https://wowforever\.judgehype\.com)?/news/correctifs-du-[^"#]+)"', page):
+        url = m.group(1) if m.group(1).startswith("http") else JH_BASE + m.group(1)
+        d = re.search(r"correctifs-du-(\d{1,2})(?:er)?-([a-zéû]+)-(\d{4})", url)
+        if d and d.group(2) in MONTHS_FR and url not in [u for _, u in out]:
+            out.append(((int(d.group(1)), MONTHS_FR.index(d.group(2)) + 1), url))
+    return out
+
+
+class _Arbre(html.parser.HTMLParser):
+    """Mini-arbre HTML (balise, enfants, texte) pour lire l'article sans dépendance."""
+    VIDES = {"br", "img", "hr", "meta", "link", "input", "source"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.racine = {"tag": "root", "attrs": {}, "kids": []}
+        self.pile = [self.racine]
+
+    def handle_starttag(self, tag, attrs):
+        n = {"tag": tag, "attrs": dict(attrs), "kids": []}
+        self.pile[-1]["kids"].append(n)
+        if tag not in self.VIDES:
+            self.pile.append(n)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.pile) - 1, 0, -1):
+            if self.pile[i]["tag"] == tag:
+                del self.pile[i:]
+                break
+
+    def handle_data(self, data):
+        self.pile[-1]["kids"].append(data)
+
+
+def _texte(n, sauf_ul=False):
+    if isinstance(n, str):
+        return n
+    if sauf_ul and n["tag"] in ("ul", "ol"):
+        return ""
+    return "".join(_texte(k, sauf_ul) for k in n["kids"])
+
+
+def _cherche(n, test):
+    if isinstance(n, str):
+        return None
+    if test(n):
+        return n
+    for k in n["kids"]:
+        r = _cherche(k, test)
+        if r:
+            return r
+    return None
+
+
+def jh_article(url):
+    """Renvoie (titre, liste de lignes déjà mises en forme pour Discord, rôles des classes citées)."""
+    a = _Arbre()
+    a.feed(jh_get(url))
+    vue = _cherche(a.racine, lambda n: "fr-view" in n["attrs"].get("class", ""))
+    if not vue:
+        raise ValueError("contenu JudgeHype introuvable")
+    names = {n.lower(): n for n in CLASS_ICON}
+    lignes, roles = [], []
+    rubrique = ""
+
+    def li_rec(li, prof):
+        sous = [k for k in li["kids"] if not isinstance(k, str) and k["tag"] in ("ul", "ol")]
+        txt = re.sub(r"\s+", " ", _texte(li, sauf_ul=True)).strip()
+        if sous:
+            base = re.sub(r"[/ ].*$", "", txt.lower())
+            if rubrique == "classes" and prof == 0 and base in names:
+                c = names[base]
+                lignes.append(f"\n## {CLASS_ICON[c]} <@&{ROLES[c][0]}>\n")
+                if ROLES[c][0] not in roles:
+                    roles.append(ROLES[c][0])
+            else:
+                titre_h = prof == 0 or (rubrique == "classes" and prof == 1)
+                lignes.append(f"\n### {txt}\n" if titre_h else f"\n**{txt}**")
+            for ul in sous:
+                for k in ul["kids"]:
+                    if not isinstance(k, str) and k["tag"] == "li":
+                        li_rec(k, prof + 1)
+        elif txt:
+            lignes.append("▸ " + txt)
+
+    for n in vue["kids"]:
+        if isinstance(n, str):
+            continue
+        if n["tag"] in ("h3", "h4"):
+            rubrique = re.sub(r"\s+", " ", _texte(n)).strip().lower()
+            lignes.append(f"\n## {RUBRIQUE_ICON.get(rubrique, '📌')} {_texte(n).strip()}\n")
+        elif n["tag"] in ("ul", "ol"):
+            for k in n["kids"]:
+                if not isinstance(k, str) and k["tag"] == "li":
+                    li_rec(k, 0)
+    return lignes, roles
+
+
+def format_jh(date, url, blue_url=None):
+    lignes, roles = jh_article(url)
+    titre = f"Correctifs WoW Forever du {date[0]} {MONTHS_FR[date[1] - 1]}"
+    sources = f"📰 Version française : [JudgeHype](<{url}>)"
+    if blue_url:
+        sources += f" · 🎙️ [message original de Kaivax](<{blue_url}>)"
+    head = f"# 🔵 {titre}\n{sources}\n───────────────"
+    foot = "\n───────────────\n-# 🇫🇷 Texte officiel en français · le décryptage Kami Labs suivra dans un message à part"
+    corps = re.sub(r"\n{3,}", "\n\n", "\n".join(lignes)).strip()
+    parts = split_msgs(head + "\n" + corps + foot)
+    out = [{"content": p, "embeds": [], "roles": [], "silent": True} for p in parts]
+    if roles:
+        out.append({"content": "📣 Correctifs du jour pour : " + " ".join(f"<@&{r}>" for r in roles),
+                    "embeds": [], "roles": roles})
+    return out
+
+
 # ---------------------------------------------------------------- Kami Labs
 def kami_items():
     xml_text = get(KAMI_FEED)
@@ -494,6 +627,13 @@ def main():
         state["blue_times"].append(it["created"])
         if first_run:
             continue
+        d0 = hotfix_date(it["title"])
+        if d0 and "hotfix" in it["title"].lower():
+            key = f"{d0[0]}-{d0[1]}"
+            if key not in state.setdefault("posted_dates", []):
+                state.setdefault("pending", {})[key] = {"url": it["url"], "since": now.isoformat(), "it": it}
+            print("En attente de la version française :", it["title"])
+            continue
         en = blue_full_text(it)
         fr, ok = translate(en) if en else ("", False)
         msgs = format_blue(it, fr or en, ok)
@@ -503,6 +643,55 @@ def main():
         state["messages"][mid] = {"kind": "blue", "url": it["url"], "title": it["title"],
                                   "created": it["created"], "roles": msgs[0]["roles"], "kami": []}
         print("Publié (Blizzard) :", it["title"])
+
+    # 1 bis) JudgeHype : version française des correctifs (prioritaire)
+    try:
+        arts = jh_articles()
+    except Exception as e:  # noqa: BLE001
+        print("JudgeHype illisible :", e)
+        arts = []
+    done = set(state.get("jh_done", []))
+    if arts and not state.get("jh_init"):
+        done |= {u for _, u in arts}
+        state["jh_init"] = True
+        changed = True
+    for date, url in reversed(arts):
+        if url in done:
+            continue
+        key = f"{date[0]}-{date[1]}"
+        pend = state.setdefault("pending", {}).pop(key, None)
+        try:
+            msgs = format_jh(date, url, pend["url"] if pend else None)
+        except Exception as e:  # noqa: BLE001
+            print("Article JudgeHype illisible :", url, e)
+            if pend:
+                state["pending"][key] = pend
+            continue
+        for msg in msgs:
+            discord_send(msg)
+            time.sleep(1)
+        done.add(url)
+        state.setdefault("posted_dates", []).append(key)
+        changed = True
+        print("Publié (JudgeHype) :", url)
+    state["jh_done"] = sorted(done)[-300:]
+    state["posted_dates"] = state.get("posted_dates", [])[-100:]
+
+    # 1 ter) secours : pas de version française après 20 h -> traduction automatique
+    for key, pend in list(state.get("pending", {}).items()):
+        since = datetime.fromisoformat(pend["since"])
+        if now - since < timedelta(hours=20):
+            continue
+        it = pend["it"]
+        en = blue_full_text(it)
+        fr, ok = translate(en) if en else ("", False)
+        for msg in format_blue(it, fr or en, ok):
+            discord_send(msg)
+            time.sleep(1)
+        del state["pending"][key]
+        state.setdefault("posted_dates", []).append(key)
+        changed = True
+        print("Publié (secours, traduction auto) :", it["title"])
 
     # 2) Kami Labs
     try:
@@ -550,15 +739,14 @@ def demo():
     blues = [b for b in sorted(blue_posts(), key=lambda x: x["created"], reverse=True)
              if "hotfix" in b["title"].lower() and b["region"] == "US"]
     kamis = sorted(kami_items(), key=lambda k: kami_dt(k["pub"]), reverse=True)
-    if blues:
-        it = blues[0]
-        en = blue_full_text(it)
-        fr, ok = translate(en) if en else ("", False)
-        for msg in format_blue(it, fr or en, ok):
+    arts = jh_articles()
+    if arts:
+        d, url = arts[0]
+        blue = next((b for b in blues if hotfix_date(b["title"]) == d), None)
+        for msg in format_jh(d, url, blue["url"] if blue else None):
             discord_send(msg)
             time.sleep(1)
-        print("DÉMO publié (Blizzard) :", it["title"])
-        d = hotfix_date(it["title"])
+        print("DÉMO publié (JudgeHype) :", url)
         same = sorted([k for k in kamis if d and hotfix_date(k["title"]) == d], key=lambda k: kami_dt(k["pub"]))
         if same:
             discord_send(format_kami_new(same[0]))
