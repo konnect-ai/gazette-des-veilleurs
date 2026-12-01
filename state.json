@@ -15,8 +15,6 @@
   "EU:645296:2",
   "EU:645939:1",
   "EU:645966:1",
-  "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
-  "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
   "KAMI:https://kami-labs.fr/wow-forever/correctifs-wow-forever-25-novembre-familiers/",
   "KAMI:https://kami-labs.fr/wow-forever/druide-equilibre-wow-forever-nouveaux-talents/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
@@ -44,24 +42,6 @@
   "US:2429074:567"
  ],
  "messages": {
-  "1577241790501748848": {
-   "kind": "kami",
-   "url": "https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
-   "title": "Chasseurs en JcJ sur WoW Forever : un nerf réclamé",
-   "created": "2026-11-30T19:30:00+00:00",
-   "roles": [
-    "1571934601461506060"
-   ],
-   "kami": []
-  },
-  "1577241801910128771": {
-   "kind": "kami",
-   "url": "https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
-   "title": "Appel aux armes WoW Forever : le calendrier de décembre",
-   "created": "2026-12-01T06:30:00+00:00",
-   "roles": [],
-   "kami": []
-  },
   "1577241813138538598": {
    "kind": "kami",
    "url": "https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
