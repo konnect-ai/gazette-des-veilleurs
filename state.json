@@ -1,6 +1,7 @@
 {
  "seen": [
   "EU:639885:15",
+  "EU:639885:16",
   "EU:640100:1",
   "EU:640380:93",
   "EU:640598:1",
@@ -16,20 +17,30 @@
   "EU:645939:1",
   "EU:645966:1",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
+  "KAMI:https://kami-labs.fr/wow-forever/butin-des-raids-wow-forever-reservations/",
   "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
+  "KAMI:https://kami-labs.fr/wow-forever/coffre-du-tribut-hache-tripes-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/correctifs-wow-forever-25-novembre-familiers/",
   "KAMI:https://kami-labs.fr/wow-forever/druide-equilibre-wow-forever-nouveaux-talents/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-passif-wow-forever-calcul/",
   "KAMI:https://kami-labs.fr/wow-forever/harmonisation-onyxia-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/ion-hazzikostas-producteur-executif-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-date/",
   "KAMI:https://kami-labs.fr/wow-forever/passe-de-celebration-wow-prix-france/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-25-novembre-druide-equilibre/",
   "KAMI:https://kami-labs.fr/wow-forever/pierres-de-rencontre-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/quatre-semaines-wow-forever-chiffres/",
   "KAMI:https://kami-labs.fr/wow-forever/refonte-du-voleur-classes-podcast-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/region-bloquee-wow-forever-latence/",
+  "KAMI:https://kami-labs.fr/wow-forever/taille-des-raids-wow-forever-depart-de-joueurs/",
+  "KAMI:https://kami-labs.fr/wow-forever/talents-d-heritage-mort-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/totem-furie-des-vents-correctif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/vallee-d-alterac-rush-general-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/voile-d-hiver-wow-forever/",
   "US:2403040:14",
   "US:2403040:16",
+  "US:2403040:17",
   "US:2405161:165",
   "US:2406555:254",
   "US:2408781:174",
@@ -71,6 +82,80 @@
    "created": "2026-12-01T06:30:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1577566455489364041": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/taille-des-raids-wow-forever-depart-de-joueurs/",
+   "title": "Taille des raids WoW Forever : des guildes disent partir",
+   "created": "2026-12-01T10:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1577566465601835120": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/coffre-du-tribut-hache-tripes-wow-forever/",
+   "title": "Coffre du tribut de Hache-tripes : un bleu perdu par reset",
+   "created": "2026-12-01T13:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1577566480529096796": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/region-bloquee-wow-forever-latence/",
+   "title": "Région bloquée sur WoW Forever : 849 messages sans réponse",
+   "created": "2026-12-01T16:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1577566489366495233": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/butin-des-raids-wow-forever-reservations/",
+   "title": "Butin des raids WoW Forever : la guerre des réservations",
+   "created": "2026-12-01T19:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1577566497868484790": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/ion-hazzikostas-producteur-executif-wow-forever/",
+   "title": "Ion Hazzikostas dirige WoW : et WoW Forever ?",
+   "created": "2026-12-01T20:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1577566506433118229": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-date/",
+   "title": "Mode Hardcore de WoW Forever : pas le 9 décembre",
+   "created": "2026-12-01T21:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1577566515094626346": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/quatre-semaines-wow-forever-chiffres/",
+   "title": "WoW Forever à quatre semaines : ce que disent les chiffres",
+   "created": "2026-12-01T22:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1577566523675901953": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/totem-furie-des-vents-correctif-wow-forever/",
+   "title": "Totem Furie-des-vents : corrigé chez Blizzard, pas en jeu",
+   "created": "2026-12-01T23:00:00+00:00",
+   "roles": [
+    "1571934996858667049"
+   ],
+   "kami": []
+  },
+  "1577566539048161411": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/talents-d-heritage-mort-wow-forever/",
+   "title": "Talents d’héritage éteints à la mort : le correctif attendu",
+   "created": "2026-12-02T04:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -88,7 +173,16 @@
   "2026-12-01T06:30:00+00:00",
   "2026-12-01T07:21:22+00:00",
   "2026-11-30T19:30:00+00:00",
-  "2026-12-01T06:30:00+00:00"
+  "2026-12-01T06:30:00+00:00",
+  "2026-12-01T10:00:00+00:00",
+  "2026-12-01T13:00:00+00:00",
+  "2026-12-01T16:00:00+00:00",
+  "2026-12-01T19:00:00+00:00",
+  "2026-12-01T20:00:00+00:00",
+  "2026-12-01T21:00:00+00:00",
+  "2026-12-01T22:00:00+00:00",
+  "2026-12-01T23:00:00+00:00",
+  "2026-12-02T04:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
@@ -119,7 +213,9 @@
   "2026-11-25T19:43:12.893Z",
   "2026-11-25T23:04:33.801Z",
   "2026-11-25T23:25:08.237Z",
-  "2026-11-25T23:26:25.845Z"
+  "2026-11-25T23:26:25.845Z",
+  "2026-12-01T21:58:48.088Z",
+  "2026-12-01T22:00:18.541Z"
  ],
  "initialized": true,
  "noms_fr": {},
@@ -135,5 +231,22 @@
   "https://wowforever.judgehype.com/news/correctifs-du-23-novembre-2026-classes-donjons-objets-metiers-quetes-races-et-sorts-186922",
   "https://wowforever.judgehype.com/news/correctifs-du-25-novembre-2026-classes-donjons-ennemis-et-pnjs-objets-heritage-pvp-186950"
  ],
- "posted_dates": []
+ "posted_dates": [],
+ "pending": {
+  "1-12": {
+   "url": "https://eu.forums.blizzard.com/en/wow/t/639885/16",
+   "since": "2026-12-02T06:05:47.064605+00:00",
+   "it": {
+    "key": "EU:639885:16",
+    "region": "EU",
+    "author": "Kaivax",
+    "title": "WoW: Forever Hotfixes - December 1, 2026",
+    "created": "2026-12-01T22:00:18.541Z",
+    "topic": 639885,
+    "n": 16,
+    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/16",
+    "base": "https://eu.forums.blizzard.com/en/wow"
+   }
+  }
+ }
 }
