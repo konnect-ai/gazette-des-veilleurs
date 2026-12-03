@@ -24,12 +24,15 @@
   "KAMI:https://kami-labs.fr/wow-forever/druide-equilibre-wow-forever-nouveaux-talents/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-passif-wow-forever-calcul/",
+  "KAMI:https://kami-labs.fr/wow-forever/flacon-des-titans-oublis-patch-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/harmonisation-onyxia-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/ion-hazzikostas-producteur-executif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-date/",
   "KAMI:https://kami-labs.fr/wow-forever/passe-de-celebration-wow-prix-france/",
+  "KAMI:https://kami-labs.fr/wow-forever/patch-notes-1er-decembre-endurance/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-25-novembre-druide-equilibre/",
   "KAMI:https://kami-labs.fr/wow-forever/pierres-de-rencontre-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/profondeurs-des-saisons-wow-forever-reputation/",
   "KAMI:https://kami-labs.fr/wow-forever/quatre-semaines-wow-forever-chiffres/",
   "KAMI:https://kami-labs.fr/wow-forever/refonte-du-voleur-classes-podcast-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/region-bloquee-wow-forever-latence/",
@@ -39,6 +42,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/vallee-d-alterac-rush-general-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/voile-d-hiver-wow-forever/",
   "US:2403040:14",
+  "US:2403040:15",
   "US:2403040:16",
   "US:2403040:17",
   "US:2405161:165",
@@ -156,6 +160,30 @@
    "created": "2026-12-02T04:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1577942436431269938": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/patch-notes-1er-decembre-endurance/",
+   "title": "Patch WoW Forever du 1er décembre : 45 changements, plus de vie pour tous",
+   "created": "2026-12-02T13:36:44+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1577942445562265681": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/profondeurs-des-saisons-wow-forever-reputation/",
+   "title": "Profondeurs des Saisons : une porte fermée par la réputation",
+   "created": "2026-12-02T20:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1577942455687315517": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/flacon-des-titans-oublis-patch-wow-forever/",
+   "title": "Flacon des Titans : les oubliés du patch du 1er décembre",
+   "created": "2026-12-02T21:30:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -182,7 +210,10 @@
   "2026-12-01T21:00:00+00:00",
   "2026-12-01T22:00:00+00:00",
   "2026-12-01T23:00:00+00:00",
-  "2026-12-02T04:00:00+00:00"
+  "2026-12-02T04:00:00+00:00",
+  "2026-12-02T13:36:44+00:00",
+  "2026-12-02T20:00:00+00:00",
+  "2026-12-02T21:30:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
@@ -215,7 +246,8 @@
   "2026-11-25T23:25:08.237Z",
   "2026-11-25T23:26:25.845Z",
   "2026-12-01T21:58:48.088Z",
-  "2026-12-01T22:00:18.541Z"
+  "2026-12-01T22:00:18.541Z",
+  "2026-11-24T02:06:52.713Z"
  ],
  "initialized": true,
  "noms_fr": {},
@@ -234,18 +266,18 @@
  "posted_dates": [],
  "pending": {
   "1-12": {
-   "url": "https://eu.forums.blizzard.com/en/wow/t/639885/16",
-   "since": "2026-12-02T06:05:47.064605+00:00",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2403040/15",
+   "since": "2026-12-03T06:59:47.041053+00:00",
    "it": {
-    "key": "EU:639885:16",
-    "region": "EU",
+    "key": "US:2403040:15",
+    "region": "US",
     "author": "Kaivax",
     "title": "WoW: Forever Hotfixes - December 1, 2026",
-    "created": "2026-12-01T22:00:18.541Z",
-    "topic": 639885,
-    "n": 16,
-    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/16",
-    "base": "https://eu.forums.blizzard.com/en/wow"
+    "created": "2026-11-24T02:06:52.713Z",
+    "topic": 2403040,
+    "n": 15,
+    "url": "https://us.forums.blizzard.com/en/wow/t/2403040/15",
+    "base": "https://us.forums.blizzard.com/en/wow"
    }
   }
  }
