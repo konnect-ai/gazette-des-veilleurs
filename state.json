@@ -330,7 +330,37 @@
   "Wisp Form": null,
   "World Buffs": null,
   "Spell Power": "Puissance des sorts",
-  "Darkmoon Faire": null
+  "Darkmoon Faire": null,
+  "Demoralizing Roar": "Rugissement démoralisant",
+  "No Path Available": null,
+  "No Line of Sight": null,
+  "Frostfire Bolt": "Éclair de givrefeu",
+  "Arcane Blast": "Déflagration des arcanes",
+  "Heating Up": "Réchauffement",
+  "Fingers of Frost": "Doigts de givre",
+  "Area of Effect": null,
+  "Shadow Focus": "Focalisation de l'ombre",
+  "Classic Era": null,
+  "Demonic Pact": "Pacte démoniaque",
+  "Bane of Havoc": "Plaie de tumulte",
+  "Blackmaw Hold": null,
+  "City of Dalaran": null,
+  "Sewer Grate": null,
+  "Dire Maul": null,
+  "Excavation Site": null,
+  "Muculet Rot": null,
+  "Timmy the Cruel": "Timmy le Cruel",
+  "Ramstein the Gorger": "Ramstein Grandgosier",
+  "Baron Rivendare": "Baron Rivendare",
+  "Blackthorne Cultists": null,
+  "Summit of Eternity": null,
+  "Executor Asharell": null,
+  "Timbermaw Hold": null,
+  "Undermine Reals": null,
+  "Don Rodrigo": null,
+  "Don Julio": null,
+  "Plated Armorfish": "Poisson cuirassé",
+  "Barman Shanker": "Tesson du tavernier"
  },
  "jh_init": true,
  "jh_done": [
@@ -369,28 +399,5 @@
   }
  },
  "rewrite": {},
- "rewrite_from": [
-  {
-   "ids": [
-    "1578301411005829231",
-    "1578301416320008333"
-   ],
-   "ping_id": "1578301421466554469",
-   "it": {
-    "key": "EU:639885:16",
-    "region": "EU",
-    "author": "Kaivax",
-    "title": "WoW: Forever Hotfixes - December 1, 2026",
-    "date": [
-     1,
-     12
-    ],
-    "created": "2026-12-01T22:00:18.541Z",
-    "topic": 639885,
-    "n": 16,
-    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/16",
-    "base": "https://eu.forums.blizzard.com/en/wow"
-   }
-  }
- ]
+ "rewrite_from": []
 }
