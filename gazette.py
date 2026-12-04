@@ -648,6 +648,16 @@ def main():
     changed = False
     now = datetime.now(timezone.utc)
 
+    # 0) réécritures demandées à la main (messages déjà publiés à remplacer par leur version française)
+    for mid, content in list(state.get("rewrite", {}).items()):
+        try:
+            discord_edit(mid, {"content": content, "embeds": []})
+            del state["rewrite"][mid]
+            changed = True
+            print("Message réécrit :", mid)
+        except Exception as e:  # noqa: BLE001
+            print("Réécriture impossible :", mid, e)
+
     # 1) Kaivax
     try:
         blues = sorted(blue_posts(), key=lambda x: x["created"])
