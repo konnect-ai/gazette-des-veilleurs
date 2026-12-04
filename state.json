@@ -2,6 +2,7 @@
  "seen": [
   "EU:639885:15",
   "EU:639885:16",
+  "EU:639885:17",
   "EU:640100:1",
   "EU:640380:93",
   "EU:640598:1",
@@ -16,6 +17,7 @@
   "EU:645296:2",
   "EU:645939:1",
   "EU:645966:1",
+  "EU:647931:1",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/butin-des-raids-wow-forever-reservations/",
   "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
@@ -32,8 +34,10 @@
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-1er-decembre-endurance/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-25-novembre-druide-equilibre/",
   "KAMI:https://kami-labs.fr/wow-forever/pierres-de-rencontre-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/players-voice-game-awards-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/profondeurs-des-saisons-wow-forever-reputation/",
   "KAMI:https://kami-labs.fr/wow-forever/quatre-semaines-wow-forever-chiffres/",
+  "KAMI:https://kami-labs.fr/wow-forever/raid-pirate-wow-forever-teaser/",
   "KAMI:https://kami-labs.fr/wow-forever/refonte-du-voleur-classes-podcast-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/region-bloquee-wow-forever-latence/",
   "KAMI:https://kami-labs.fr/wow-forever/taille-des-raids-wow-forever-depart-de-joueurs/",
@@ -45,6 +49,7 @@
   "US:2403040:15",
   "US:2403040:16",
   "US:2403040:17",
+  "US:2403040:18",
   "US:2405161:165",
   "US:2406555:254",
   "US:2408781:174",
@@ -56,7 +61,8 @@
   "US:2422535:1",
   "US:2426335:4",
   "US:2429007:1",
-  "US:2429074:567"
+  "US:2429074:567",
+  "US:2437758:1"
  ],
  "messages": {
   "1577241813138538598": {
@@ -184,6 +190,38 @@
    "created": "2026-12-02T21:30:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1578301351618810011": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2437758/1",
+   "title": "The WoW Forever Podcast: Episode 9 - Get Ready for Raiding ft. ‪@Joardee",
+   "created": "2026-12-03T18:02:05.737Z",
+   "roles": [],
+   "kami": []
+  },
+  "1578301358476623984": {
+   "kind": "blue",
+   "url": "https://eu.forums.blizzard.com/en/wow/t/647931/1",
+   "title": "The WoW Forever Podcast: Episode 9 - Get Ready for Raiding ft. ‪@Joardee",
+   "created": "2026-12-03T18:02:20.555Z",
+   "roles": [],
+   "kami": []
+  },
+  "1578301434523549790": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/players-voice-game-awards-wow-forever/",
+   "title": "Players’ Voice des Game Awards : WoW Forever en lice",
+   "created": "2026-12-03T14:40:58+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1578301441682972728": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/raid-pirate-wow-forever-teaser/",
+   "title": "Raid pirate de WoW Forever : ce que le teaser montre",
+   "created": "2026-12-04T06:30:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -213,7 +251,9 @@
   "2026-12-02T04:00:00+00:00",
   "2026-12-02T13:36:44+00:00",
   "2026-12-02T20:00:00+00:00",
-  "2026-12-02T21:30:00+00:00"
+  "2026-12-02T21:30:00+00:00",
+  "2026-12-03T14:40:58+00:00",
+  "2026-12-04T06:30:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
@@ -247,10 +287,41 @@
   "2026-11-25T23:26:25.845Z",
   "2026-12-01T21:58:48.088Z",
   "2026-12-01T22:00:18.541Z",
-  "2026-11-24T02:06:52.713Z"
+  "2026-11-24T02:06:52.713Z",
+  "2026-12-03T18:02:05.737Z",
+  "2026-12-03T18:02:20.555Z",
+  "2026-12-04T00:06:30.650Z",
+  "2026-12-04T00:07:49.538Z"
  ],
  "initialized": true,
- "noms_fr": {},
+ "noms_fr": {
+  "Mind Vision": "Vision télépathique",
+  "Dark Inspiration": "Sombre inspiration",
+  "Obsidian Sentinel": "Sentinelle d'obsidienne",
+  "Boiled Clams": "Palourdes bouillies",
+  "Clam Chowder": "Soupe de palourdes",
+  "Goblin Deviled Clams": "Palourdes gobelines",
+  "Giant Clam Scorcho": "Ardeur de palourde géante",
+  "Undermine Clam Chowder": "Soupe de palourdes d'Undermine",
+  "Clam Linguine": "Linguines aux palourdes",
+  "Well Fed": "Bien nourri",
+  "Stamina Food": null,
+  "Murloc Fin Soup": "Soupe aux ailerons de murloc",
+  "Goblin Engineer": "Ingénieur gobelin",
+  "Renewal Gift": null,
+  "Gnome Engineer": "Ingénieur gnome",
+  "Goblin Mortar": "Mortier des gobelins",
+  "Centaur Hoofwarmers": "Cache-sabots de centaure",
+  "Dunston Willis": "Dunston Willis",
+  "Dunston Checks Out": "L’évasion de Dunston",
+  "For Further Study": "Études approfondies",
+  "Uncovering the Past": "Découverte du passé",
+  "Gleaning Our Future": "Entrevoir notre avenir",
+  "Wisp Form": null,
+  "World Buffs": null,
+  "Spell Power": "Puissance des sorts",
+  "Darkmoon Faire": null
+ },
  "jh_init": true,
  "jh_done": [
   "https://wowforever.judgehype.com/news/correctifs-du-10-novembre-2026-hotel-des-ventes-classes-ennemis-et-pnjs-objets-metiers-quetes-et-monde-186802",
@@ -263,21 +334,23 @@
   "https://wowforever.judgehype.com/news/correctifs-du-23-novembre-2026-classes-donjons-objets-metiers-quetes-races-et-sorts-186922",
   "https://wowforever.judgehype.com/news/correctifs-du-25-novembre-2026-classes-donjons-ennemis-et-pnjs-objets-heritage-pvp-186950"
  ],
- "posted_dates": [],
+ "posted_dates": [
+  "1-12"
+ ],
  "pending": {
-  "1-12": {
-   "url": "https://us.forums.blizzard.com/en/wow/t/2403040/15",
-   "since": "2026-12-03T06:59:47.041053+00:00",
+  "3-12": {
+   "url": "https://eu.forums.blizzard.com/en/wow/t/639885/17",
+   "since": "2026-12-04T06:46:02.196934+00:00",
    "it": {
-    "key": "US:2403040:15",
-    "region": "US",
+    "key": "EU:639885:17",
+    "region": "EU",
     "author": "Kaivax",
-    "title": "WoW: Forever Hotfixes - December 1, 2026",
-    "created": "2026-11-24T02:06:52.713Z",
-    "topic": 2403040,
-    "n": 15,
-    "url": "https://us.forums.blizzard.com/en/wow/t/2403040/15",
-    "base": "https://us.forums.blizzard.com/en/wow"
+    "title": "WoW: Forever Hotfixes - December 3, 2026",
+    "created": "2026-12-04T00:07:49.538Z",
+    "topic": 639885,
+    "n": 17,
+    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/17",
+    "base": "https://eu.forums.blizzard.com/en/wow"
    }
   }
  }
