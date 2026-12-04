@@ -19,6 +19,7 @@
   "EU:645966:1",
   "EU:647931:1",
   "EU:648194:1",
+  "EU:648194:197",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/biomes-wow-forever-guide/",
   "KAMI:https://kami-labs.fr/wow-forever/boss-des-raids-wow-forever-podcast/",
@@ -70,7 +71,8 @@
   "US:2429007:1",
   "US:2429074:567",
   "US:2437758:1",
-  "US:2438971:1"
+  "US:2438971:1",
+  "US:2438971:537"
  ],
  "messages": {
   "1577241813138538598": {
@@ -365,7 +367,9 @@
   "2026-12-04T00:06:30.650Z",
   "2026-12-04T00:07:49.538Z",
   "2026-12-04T19:36:21.017Z",
-  "2026-12-04T19:37:03.390Z"
+  "2026-12-04T19:37:03.390Z",
+  "2026-12-04T21:13:07.038Z",
+  "2026-12-04T21:13:46.713Z"
  ],
  "initialized": true,
  "noms_fr": {
