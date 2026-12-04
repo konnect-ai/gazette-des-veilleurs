@@ -18,6 +18,7 @@
   "EU:645939:1",
   "EU:645966:1",
   "EU:647931:1",
+  "EU:648194:1",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/biomes-wow-forever-guide/",
   "KAMI:https://kami-labs.fr/wow-forever/boss-des-raids-wow-forever-podcast/",
@@ -68,7 +69,8 @@
   "US:2426335:4",
   "US:2429007:1",
   "US:2429074:567",
-  "US:2437758:1"
+  "US:2437758:1",
+  "US:2438971:1"
  ],
  "messages": {
   "1577241813138538598": {
@@ -278,6 +280,14 @@
    "created": "2026-12-04T18:30:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1578496457651261543": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2438971/1",
+   "title": "Class Tuning Incoming – December 4, 7",
+   "created": "2026-12-04T19:36:21.017Z",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -353,7 +363,9 @@
   "2026-12-03T18:02:05.737Z",
   "2026-12-03T18:02:20.555Z",
   "2026-12-04T00:06:30.650Z",
-  "2026-12-04T00:07:49.538Z"
+  "2026-12-04T00:07:49.538Z",
+  "2026-12-04T19:36:21.017Z",
+  "2026-12-04T19:37:03.390Z"
  ],
  "initialized": true,
  "noms_fr": {
@@ -412,7 +424,27 @@
   "Don Rodrigo": null,
   "Don Julio": null,
   "Plated Armorfish": "Poisson cuirassé",
-  "Barman Shanker": "Tesson du tavernier"
+  "Barman Shanker": "Tesson du tavernier",
+  "Natural Reaction Dodge": null,
+  "Thick Hide": "Peau épaisse",
+  "Primal Bite": "Morsure primordiale",
+  "Strider Kick": "Coup de trotteur",
+  "Ranged Attack Power": null,
+  "Lone Wolf": "Loup solitaire",
+  "Summon Hawk": "Invocation de faucon",
+  "Seal of Fury": "Sceau de fureur",
+  "Judgement of Fury": "Jugement de fureur",
+  "Improved Righteous Fury": "Fureur vertueuse améliorée",
+  "Oath of Light": "Serment de lumière",
+  "Improved Mind Flay": "Fouet mental amélioré",
+  "Boot Knife": "Couteau de jet",
+  "Finishing Move": null,
+  "Death Mark": "Marque de mort",
+  "Call of Thunder": "Appel de la foudre",
+  "Lightning Mastery": "Maîtrise de la foudre",
+  "Maelstrom Weapon": "Arme du Maelström",
+  "Spell Hit": null,
+  "Class Tuning Incoming": null
  },
  "jh_init": true,
  "jh_done": [
