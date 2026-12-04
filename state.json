@@ -19,6 +19,7 @@
   "EU:645966:1",
   "EU:647931:1",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
+  "KAMI:https://kami-labs.fr/wow-forever/boss-des-raids-wow-forever-podcast/",
   "KAMI:https://kami-labs.fr/wow-forever/butin-des-raids-wow-forever-reservations/",
   "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
   "KAMI:https://kami-labs.fr/wow-forever/coffre-du-tribut-hache-tripes-wow-forever/",
@@ -231,6 +232,14 @@
    "created": "2026-12-04T07:15:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1578328124578336770": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/boss-des-raids-wow-forever-podcast/",
+   "title": "Boss des raids de WoW Forever : trois combats présentés",
+   "created": "2026-12-04T08:30:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -263,7 +272,8 @@
   "2026-12-02T21:30:00+00:00",
   "2026-12-03T14:40:58+00:00",
   "2026-12-04T06:30:00+00:00",
-  "2026-12-04T07:15:00+00:00"
+  "2026-12-04T07:15:00+00:00",
+  "2026-12-04T08:30:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
