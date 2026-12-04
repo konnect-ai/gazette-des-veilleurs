@@ -334,9 +334,7 @@
   "https://wowforever.judgehype.com/news/correctifs-du-23-novembre-2026-classes-donjons-objets-metiers-quetes-races-et-sorts-186922",
   "https://wowforever.judgehype.com/news/correctifs-du-25-novembre-2026-classes-donjons-ennemis-et-pnjs-objets-heritage-pvp-186950"
  ],
- "posted_dates": [
-  "1-12"
- ],
+ "posted_dates": [],
  "pending": {
   "3-12": {
    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/17",
@@ -350,6 +348,21 @@
     "topic": 639885,
     "n": 17,
     "url": "https://eu.forums.blizzard.com/en/wow/t/639885/17",
+    "base": "https://eu.forums.blizzard.com/en/wow"
+   }
+  },
+  "1-12": {
+   "url": "https://eu.forums.blizzard.com/en/wow/t/639885/16",
+   "since": "2026-12-02T06:05:47.064605+00:00",
+   "it": {
+    "key": "EU:639885:16",
+    "region": "EU",
+    "author": "Kaivax",
+    "title": "WoW: Forever Hotfixes - December 1, 2026",
+    "created": "2026-12-01T22:00:18.541Z",
+    "topic": 639885,
+    "n": 16,
+    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/16",
     "base": "https://eu.forums.blizzard.com/en/wow"
    }
   }
