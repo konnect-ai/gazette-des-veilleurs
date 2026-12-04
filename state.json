@@ -26,6 +26,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/coffre-du-tribut-hache-tripes-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/composition-de-raid-wow-forever-10-20/",
   "KAMI:https://kami-labs.fr/wow-forever/correctifs-wow-forever-25-novembre-familiers/",
+  "KAMI:https://kami-labs.fr/wow-forever/coups-critiques-monstres-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/deblocage-des-raids-wow-forever-schema/",
   "KAMI:https://kami-labs.fr/wow-forever/druide-equilibre-wow-forever-nouveaux-talents/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
@@ -258,6 +259,16 @@
    "created": "2026-12-04T10:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1578458169607323809": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/coups-critiques-monstres-wow-forever/",
+   "title": "Coups critiques des monstres : presque absents en jeu",
+   "created": "2026-12-04T17:00:00+00:00",
+   "roles": [
+    "1571934417096806530"
+   ],
+   "kami": []
   }
  },
  "kami_times": [
@@ -293,7 +304,8 @@
   "2026-12-04T07:15:00+00:00",
   "2026-12-04T08:30:00+00:00",
   "2026-12-04T09:00:00+00:00",
-  "2026-12-04T10:00:00+00:00"
+  "2026-12-04T10:00:00+00:00",
+  "2026-12-04T17:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
