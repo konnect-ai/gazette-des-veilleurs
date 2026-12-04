@@ -23,6 +23,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
   "KAMI:https://kami-labs.fr/wow-forever/coffre-du-tribut-hache-tripes-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/correctifs-wow-forever-25-novembre-familiers/",
+  "KAMI:https://kami-labs.fr/wow-forever/deblocage-des-raids-wow-forever-schema/",
   "KAMI:https://kami-labs.fr/wow-forever/druide-equilibre-wow-forever-nouveaux-talents/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-passif-wow-forever-calcul/",
@@ -222,6 +223,14 @@
    "created": "2026-12-04T06:30:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1578318510927384678": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/deblocage-des-raids-wow-forever-schema/",
+   "title": "Déblocage des raids WoW Forever : le schéma complet",
+   "created": "2026-12-04T07:15:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -253,7 +262,8 @@
   "2026-12-02T20:00:00+00:00",
   "2026-12-02T21:30:00+00:00",
   "2026-12-03T14:40:58+00:00",
-  "2026-12-04T06:30:00+00:00"
+  "2026-12-04T06:30:00+00:00",
+  "2026-12-04T07:15:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
@@ -354,8 +364,5 @@
    }
   }
  },
- "rewrite": {
-  "1578301411005829231": "# 🔵 Correctifs WoW Forever du 1 décembre\n🎙️ **Kaivax** · forum Blizzard US · [message original](<https://us.forums.blizzard.com/en/wow/t/2403040/15>)\n───────────────\n\n## ⚔️ Classes\n\n## 🌿 <@&1571935304837894144>\n\n▸ L'ensemble 4 pièces **Cœur-sauvage** des druides rend désormais correctement 4 points d'énergie par seconde pendant 5 secondes.\n\n## ✨ <@&1571934606662303836>\n\n▸ **Vision télépathique** ne déclenche plus d'effets.\n\n### Ombre\n\n▸ **Sombre inspiration** n'accordait pas le bon bonus d'Esprit (%) quand elle était déclenchée par **Fouet mental** : corrigé.\n▸ **Chastise** (nom VO) est de nouveau utilisable en **Forme d'Ombre**.\n\n## 😈 <@&1571935238823739462>\n\n### Destruction\n\n▸ Le talent **Intensité** fonctionne de nouveau sur **Incinérer**.\n\n## ⚔️ <@&1571934417096806530>\n\n▸ Les joueurs pouvaient utiliser **Frappe mortelle** depuis leur grimoire sans avoir le talent. Le sort reste dans le grimoire, mais il est désormais inutilisable sans le point de talent investi.\n\n## 🏰 Donjons\n\n### Uldaman\n\n▸ La **Sentinelle d'obsidienne** donne bien son butin.\n\n## 🎒 Objets\n\n▸ **Filcher's Cowl** (nom VO) n'a plus de niveau requis.\n\n## 🔨 Métiers\n\n### Cuisine\n\n▸ **Palourdes bouillies**, **Soupe de palourdes**, **Palourdes gobelines**, **Ardeur de palourde géante**, **Soupe de palourdes d'Undermine** et **Linguines aux palourdes** donnent désormais le bon bonus **Bien nourri**. Elles sont reclassées dans la liste des recettes sous « Nourriture d'endurance ».\n▸ **Soupe aux ailerons de murloc** : récupération et bonus **Bien nourri** relevés au palier de nourriture suivant, pour se rapprocher des plats du même niveau.\n\n### Ingénierie\n\n▸ Le **Renewal Gift** (nom VO) de l'**Ingénieur gobelin** et de l'**Ingénieur gnome** n'apparaît plus comme un point d'interrogation inutilisable dans les sacs.",
-  "1578301416320008333": "▸ La recette **The Mortar: Reloaded** (nom VO) s'apprend de nouveau après avoir appris la recette **Mortier des gobelins**.\n\n### Travail du cuir\n\n▸ Le **Patron : Cache-sabots de centaure** peut de nouveau être appris.\n\n## 📜 Quêtes\n\n▸ Riverglades : **Dunston Willis** court de nouveau vers la fin de l'escorte « L'évasion de Dunston ».\n▸ Les Paluns : la quête « Études approfondies » donne enfin des récompenses.\n▸ Les Paluns : les quêtes « Découverte du passé » et « Entrevoir notre avenir » rapportent désormais de la réputation auprès de Forgefer.\n\n## 🧬 Races\n\n▸ **Forme de feu follet** ne peut plus s'appliquer à un joueur vivant.\n\n## ✨ Sorts\n\n▸ Quelques sorts et techniques déclenchaient plus d'effets d'arme que prévu : corrigé.\n▸ Les bonus mondiaux ne disparaissent plus en changeant de zone. Ils disparaissent toujours en entrant dans une instance de raid.\n▸ **Férocité de Fengus** accordait deux fois trop de **Puissance des sorts** : corrigé.\n▸ Les bonus de la **Foire de Sombrelune** accordaient deux fois trop de puissance : corrigé.\n───────────────\n-# 🇫🇷 Traduit en français par la Gazette · le décryptage Kami Labs suivra dans un message à part"
- }
+ "rewrite": {}
 }
