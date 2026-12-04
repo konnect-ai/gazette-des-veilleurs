@@ -40,6 +40,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/passe-de-celebration-wow-prix-france/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-1er-decembre-endurance/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-25-novembre-druide-equilibre/",
+  "KAMI:https://kami-labs.fr/wow-forever/patch-notes-4-decembre-equilibrage-classes/",
   "KAMI:https://kami-labs.fr/wow-forever/pierres-de-rencontre-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/players-voice-game-awards-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/profondeurs-des-saisons-wow-forever-reputation/",
@@ -290,6 +291,16 @@
    "created": "2026-12-04T19:36:21.017Z",
    "roles": [],
    "kami": []
+  },
+  "1578534640531017971": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/patch-notes-4-decembre-equilibrage-classes/",
+   "title": "Patch WoW Forever du 4 décembre : Tir des arcanes −30 %, le Chasseur nerfé",
+   "created": "2026-12-04T22:05:41+00:00",
+   "roles": [
+    "1571934601461506060"
+   ],
+   "kami": []
   }
  },
  "kami_times": [
@@ -327,7 +338,8 @@
   "2026-12-04T09:00:00+00:00",
   "2026-12-04T10:00:00+00:00",
   "2026-12-04T17:00:00+00:00",
-  "2026-12-04T18:30:00+00:00"
+  "2026-12-04T18:30:00+00:00",
+  "2026-12-04T22:05:41+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
