@@ -148,28 +148,61 @@ def translate(text):
     return rendre_sorts(fr, used), ok
 
 
-def _translate(text):
-    """Traduction gratuite EN -> FR (Google Translate, point d'accès public). Repli : texte anglais."""
-    out = []
-    chunk = ""
+def _chunks(text, n):
+    out, chunk = [], ""
     for line in text.split("\n"):
-        if len(chunk) + len(line) > 1500:
+        while len(line) > n:  # ligne trop longue : coupe au dernier espace
+            cut_at = line.rfind(" ", 0, n) if " " in line[:n] else n
+            if chunk:
+                out.append(chunk)
+                chunk = ""
+            out.append(line[:cut_at] + "\n")
+            line = line[cut_at:].lstrip()
+        if len(chunk) + len(line) > n:
             out.append(chunk)
             chunk = ""
         chunk += line + "\n"
     if chunk:
         out.append(chunk)
-    res = []
-    for c in out:
+    return out
+
+
+def _google(c):
+    q = urllib.parse.urlencode({"client": "gtx", "sl": "en", "tl": "fr", "dt": "t", "q": c})
+    j = get("https://translate.googleapis.com/translate_a/single?" + q, as_json=True)
+    return "".join(seg[0] for seg in j[0] if seg and seg[0])
+
+
+def _mymemory(c):
+    q = urllib.parse.urlencode({"q": c, "langpair": "en|fr", "de": "gazette-bot@users.noreply.github.com"})
+    j = get("https://api.mymemory.translated.net/get?" + q, as_json=True)
+    if str(j.get("responseStatus")) != "200":
+        raise RuntimeError(j.get("responseDetails"))
+    return html.unescape(j["responseData"]["translatedText"]) + "\n"
+
+
+def _translate(text):
+    """Traduction gratuite EN -> FR : Google (3 essais) puis MyMemory en secours.
+    Échec complet -> (texte anglais, False) : l'appelant NE publie PAS et réessaie plus tard."""
+    if not text.strip():
+        return text, True
+    for name, fn, size in (("Google", _google, 1500), ("MyMemory", _mymemory, 450)):
+        res = []
         try:
-            q = urllib.parse.urlencode({"client": "gtx", "sl": "en", "tl": "fr", "dt": "t", "q": c})
-            j = get("https://translate.googleapis.com/translate_a/single?" + q, as_json=True)
-            res.append("".join(seg[0] for seg in j[0] if seg and seg[0]))
+            for c in _chunks(text, size):
+                for essai in range(3):
+                    try:
+                        res.append(fn(c) if c.strip() else c)
+                        break
+                    except Exception:  # noqa: BLE001
+                        if essai == 2:
+                            raise
+                        time.sleep(2 * (essai + 1))
+                time.sleep(0.5)
+            return "".join(res).strip(), True
         except Exception as e:  # noqa: BLE001
-            print("traduction impossible :", e)
-            return text, False
-        time.sleep(0.5)
-    return "".join(res).strip(), True
+            print(f"traduction {name} impossible :", e)
+    return text, False
 
 
 def classes_in(text):
@@ -382,6 +415,8 @@ def format_blue(it, fr, translated):
     title = it["title"] or "Annonce Blizzard"
     if d and "hotfix" in title.lower():
         title = f"Correctifs WoW Forever du {d[0]} {MONTHS_FR[d[1]-1]}"
+    elif it.get("title_fr"):
+        title = it["title_fr"]
     who = "Kaivax" if it["author"].lower() == "kaivax" else it["author"]
     head = (f"# 🔵 {title}\n"
             f"🎙️ **{who}** · forum Blizzard {it['region']} · [message original](<{it['url']}>)\n"
@@ -624,7 +659,8 @@ def main():
             continue
         seen.add(it["key"])
         changed = True
-        state["blue_times"].append(it["created"])
+        if it["created"] not in state["blue_times"]:
+            state["blue_times"].append(it["created"])
         if first_run:
             continue
         d0 = hotfix_date(it["title"])
@@ -634,11 +670,30 @@ def main():
                 state.setdefault("pending", {})[key] = {"url": it["url"], "since": now.isoformat(), "it": it}
             print("En attente de la version française :", it["title"])
             continue
+        # même annonce sur les forums US et EU : une seule publication
+        dup = (it["title"] or "").strip().lower()
+        if dup and any((v.get("title") or "").strip().lower() == dup
+                       for v in state["messages"].values() if v.get("kind") == "blue"):
+            print("Doublon US/EU ignoré :", it["title"])
+            continue
         en = blue_full_text(it)
-        fr, ok = translate(en) if en else ("", False)
-        msgs = format_blue(it, fr or en, ok)
+        fr, ok = translate(en) if en else ("", True)
+        tfr, ok_t = translate(it["title"]) if it["title"] else ("", True)
+        if not (ok and ok_t):
+            # pas de texte anglais dans #gazette : on réessaie au prochain passage (48 h max)
+            age = now - datetime.fromisoformat(it["created"].replace("Z", "+00:00"))
+            if age < timedelta(hours=48):
+                seen.discard(it["key"])
+                print("Traduction indisponible, nouvel essai plus tard :", it["title"])
+            else:
+                print("Abandon (traduction impossible depuis 48 h) :", it["title"])
+            continue
+        it = dict(it, title_fr=tfr.strip())
+        msgs = format_blue(it, fr, True)
+        mid = None
         for msg in msgs:
-            mid = discord_send(msg)
+            m = discord_send(msg)
+            mid = mid or m
             time.sleep(1)
         state["messages"][mid] = {"kind": "blue", "url": it["url"], "title": it["title"],
                                   "created": it["created"], "roles": msgs[0]["roles"], "kami": []}
@@ -685,7 +740,10 @@ def main():
         it = pend["it"]
         en = blue_full_text(it)
         fr, ok = translate(en) if en else ("", False)
-        for msg in format_blue(it, fr or en, ok):
+        if not ok:
+            print("Secours reporté (traduction indisponible) :", it["title"])
+            continue
+        for msg in format_blue(it, fr, True):
             discord_send(msg)
             time.sleep(1)
         del state["pending"][key]
