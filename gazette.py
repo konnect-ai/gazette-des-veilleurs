@@ -666,8 +666,11 @@ def main():
         d0 = hotfix_date(it["title"])
         if d0 and "hotfix" in it["title"].lower():
             key = f"{d0[0]}-{d0[1]}"
-            if key not in state.setdefault("posted_dates", []):
-                state.setdefault("pending", {})[key] = {"url": it["url"], "since": now.isoformat(), "it": it}
+            old = state.setdefault("pending", {}).get(key)
+            # un ancien message du fil (titre du sujet = dernier correctif) ne remplace jamais le bon
+            if key not in state.setdefault("posted_dates", []) and (
+                    not old or old["it"]["created"] < it["created"]):
+                state["pending"][key] = {"url": it["url"], "since": old["since"] if old else now.isoformat(), "it": it}
             print("En attente de la version française :", it["title"])
             continue
         # même annonce sur les forums US et EU : une seule publication
