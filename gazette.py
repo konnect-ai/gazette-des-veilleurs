@@ -261,6 +261,13 @@ def discord_send(msg):
     return _post(WEBHOOK + "?wait=true", payload, "POST")["id"]
 
 
+def discord_delete(msg_id):
+    if DRY or not WEBHOOK or msg_id.startswith("dry-"):
+        print(f"[ESSAI] suppression {msg_id}")
+        return
+    get(WEBHOOK + "/messages/" + msg_id, method="DELETE")
+
+
 def discord_edit(msg_id, msg):
     if DRY or not WEBHOOK or msg_id.startswith("dry-"):
         print(f"[ESSAI] modification {msg_id} :\n" + json.dumps(msg, ensure_ascii=False, indent=1))
@@ -411,7 +418,7 @@ def split_msgs(text, n=1900):
 def format_blue(it, fr, translated):
     """Renvoie une LISTE de messages texte (taille normale, pas d'embed)."""
     found = classes_in(fr + " " + it["title"])
-    d = hotfix_date(it["title"])
+    d = tuple(it["date"]) if it.get("date") else hotfix_date(it["title"])
     title = it["title"] or "Annonce Blizzard"
     if d and "hotfix" in title.lower():
         title = f"Correctifs WoW Forever du {d[0]} {MONTHS_FR[d[1]-1]}"
@@ -422,7 +429,9 @@ def format_blue(it, fr, translated):
             f"🎙️ **{who}** · forum Blizzard {it['region']} · [message original](<{it['url']}>)\n"
             "───────────────")
     body = pretty_body(fr)
+    vf = wowgg_fr(d) if d and "hotfix" in (it["title"] or "").lower() else None
     foot = ("\n───────────────\n-# 🌐 " + ("Traduction automatique" if translated else "Texte original")
+            + (f" · 🇫🇷 [version française soignée sur wow.gg](<{vf}>)" if vf else "")
             + " · le décryptage Kami Labs suivra dans un message à part")
     parts = split_msgs(head + "\n" + body + foot)
     roles = [rid for _, rid in found]
@@ -431,6 +440,88 @@ def format_blue(it, fr, translated):
         out.append({"content": "📣 Correctifs du jour pour : " + " ".join(f"<@&{r}>" for r in roles), "embeds": [], "roles": roles})
     return out
 
+
+
+def post_date(it, body=None):
+    """Date réelle d'un correctif : la 1re ligne du message (« December 1, 2026 »).
+    Le titre du fil Blizzard change à chaque nouveau correctif : il ne sert qu'en dernier recours."""
+    body = body if body is not None else blue_full_text(it)
+    for line in (body or "").split("\n")[:3]:
+        d = hotfix_date(line) if len(line) < 40 else None
+        if d:
+            return d
+    return hotfix_date(it["title"])
+
+
+def wowgg_fr(d):
+    """Lien vers la traduction française de wow.gg si elle existe (sinon None)."""
+    url = f"https://wow.gg/fr/guides/wow-forever-hotfixes-{d[0]:02d}-{d[1]:02d}-26"
+    try:
+        get(url, headers={"User-Agent": JH_UA})
+        return url
+    except Exception:  # noqa: BLE001
+        return None
+
+
+# ---------------------------------------------------------------- Blizzard (version française officielle)
+BLIZZ_FR_PAGES = ["https://news.blizzard.com/fr-fr/article/24315281"]
+BLIZZ_FR_LISTES = ["https://worldofwarcraft.blizzard.com/fr-fr/content-update-notes",
+                   "https://news.blizzard.com/fr-fr/world-of-warcraft"]
+
+
+def blizz_fr_pages():
+    pages = list(BLIZZ_FR_PAGES)
+    for liste in BLIZZ_FR_LISTES:
+        try:
+            page = get(liste, headers={"User-Agent": JH_UA, "Accept-Language": "fr-FR,fr;q=0.9"})
+        except Exception as e:  # noqa: BLE001
+            print("Blizzard FR (liste) illisible :", e)
+            continue
+        for m in re.finditer(r'href="((?:https://[a-z.]+blizzard\.com)?/fr-fr/(?:news|article)/\d+[^"#]*)"[^>]*>(.{0,300}?)</a>',
+                             page, flags=re.S | re.I):
+            url, txt = m.group(1), strip_html(m.group(2)).lower()
+            if "forever" in (url + txt).lower():
+                url = url if url.startswith("http") else "https://worldofwarcraft.blizzard.com" + url
+                if url not in pages:
+                    pages.append(url)
+    return pages
+
+
+def blizz_fr_section(d):
+    """Texte officiel français de Blizzard pour le correctif du jour d (jour, mois), ou None."""
+    date_re = re.compile(r"^(\d{1,2})(?:er)?\s+(" + "|".join(MONTHS_FR) + r")\s+\d{4}$", re.I)
+    for url in blizz_fr_pages():
+        try:
+            txt = strip_html(get(url, headers={"User-Agent": JH_UA, "Accept-Language": "fr-FR,fr;q=0.9"}))
+        except Exception as e:  # noqa: BLE001
+            print("Blizzard FR illisible :", url, e)
+            continue
+        lines, keep = [], False
+        for line in txt.split("\n"):
+            m = date_re.match(line.strip())
+            if m:
+                keep = (int(m.group(1)), MONTHS_FR.index(m.group(2).lower()) + 1) == tuple(d)
+                continue
+            if keep:
+                lines.append(line)
+        if len(lines) > 2:
+            return url, "\n".join(lines)
+    return None
+
+
+def format_blizz_fr(d, url, texte, blue_url=None):
+    titre = f"Correctifs WoW Forever du {d[0]} {MONTHS_FR[d[1] - 1]}"
+    sources = f"📰 Version officielle française : [Blizzard](<{url}>)"
+    if blue_url:
+        sources += f" · 🎙️ [message original de Kaivax](<{blue_url}>)"
+    found = classes_in(texte)
+    parts = split_msgs(f"# 🔵 {titre}\n{sources}\n───────────────\n" + pretty_body(texte)
+                       + "\n───────────────\n-# 🇫🇷 Texte officiel Blizzard en français · le décryptage Kami Labs suivra dans un message à part")
+    out = [{"content": p, "embeds": [], "roles": [], "silent": True} for p in parts]
+    if found:
+        out.append({"content": "📣 Correctifs du jour pour : " + " ".join(f"<@&{r}>" for _, r in found),
+                    "embeds": [], "roles": [r for _, r in found]})
+    return out
 
 
 # ---------------------------------------------------------------- JudgeHype (version française)
@@ -658,6 +749,44 @@ def main():
         except Exception as e:  # noqa: BLE001
             print("Réécriture impossible :", mid, e)
 
+    # 0 bis) remplacer des messages publiés par erreur par le bon correctif (traduit)
+    for job in list(state.get("rewrite_from", [])):
+        it = job["it"]
+        src = None
+        d = tuple(it["date"]) if it.get("date") else None
+        try:
+            src = blizz_fr_section(d) if d else None
+        except Exception as e:  # noqa: BLE001
+            print("Blizzard FR :", e)
+        if src:
+            msgs = format_blizz_fr(d, src[0], src[1], it["url"])
+        else:
+            en = blue_full_text(it)
+            fr, ok = translate(en) if en else ("", False)
+            if not ok:
+                print("Remplacement reporté (traduction indisponible) :", it["title"])
+                continue
+            msgs = format_blue(it, fr, True)
+        texts = [m for m in msgs if not m.get("roles")]
+        ping = next((m for m in msgs if m.get("roles")), None)
+        ids = job["ids"]
+        for i, msg in enumerate(texts):
+            if i < len(ids):
+                discord_edit(ids[i], msg)
+            else:
+                discord_send(msg)
+            time.sleep(1)
+        for extra in ids[len(texts):]:
+            discord_delete(extra)
+        if job.get("ping_id"):
+            if ping:
+                discord_edit(job["ping_id"], ping)
+            else:
+                discord_delete(job["ping_id"])
+        state["rewrite_from"].remove(job)
+        changed = True
+        print("Messages remplacés par :", it["title"], it.get("date"))
+
     # 1) Kaivax
     try:
         blues = sorted(blue_posts(), key=lambda x: x["created"])
@@ -673,8 +802,9 @@ def main():
             state["blue_times"].append(it["created"])
         if first_run:
             continue
-        d0 = hotfix_date(it["title"])
-        if d0 and "hotfix" in it["title"].lower():
+        d0 = post_date(it) if "hotfix" in it["title"].lower() else None
+        if d0:
+            it = dict(it, date=list(d0))
             key = f"{d0[0]}-{d0[1]}"
             old = state.setdefault("pending", {}).get(key)
             # un ancien message du fil (titre du sujet = dernier correctif) ne remplace jamais le bon
@@ -712,7 +842,25 @@ def main():
                                   "created": it["created"], "roles": msgs[0]["roles"], "kami": []}
         print("Publié (Blizzard) :", it["title"])
 
-    # 1 bis) JudgeHype : version française des correctifs (prioritaire)
+    # 1 bis-0) version française OFFICIELLE de Blizzard (prioritaire sur tout le reste)
+    for key, pend in list(state.get("pending", {}).items()):
+        d = tuple(int(x) for x in key.split("-"))
+        try:
+            src = blizz_fr_section(d)
+        except Exception as e:  # noqa: BLE001
+            print("Blizzard FR :", e)
+            src = None
+        if not src:
+            continue
+        for msg in format_blizz_fr(d, src[0], src[1], pend["url"]):
+            discord_send(msg)
+            time.sleep(1)
+        del state["pending"][key]
+        state.setdefault("posted_dates", []).append(key)
+        changed = True
+        print("Publié (Blizzard FR officiel) :", key)
+
+    # 1 bis) JudgeHype : version française des correctifs
     try:
         arts = jh_articles()
     except Exception as e:  # noqa: BLE001
@@ -727,6 +875,10 @@ def main():
         if url in done:
             continue
         key = f"{date[0]}-{date[1]}"
+        if key in state.get("posted_dates", []):
+            done.add(url)
+            changed = True
+            continue
         pend = state.setdefault("pending", {}).pop(key, None)
         try:
             msgs = format_jh(date, url, pend["url"] if pend else None)
