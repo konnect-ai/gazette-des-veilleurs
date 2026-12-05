@@ -20,6 +20,7 @@
   "EU:647931:1",
   "EU:648194:1",
   "EU:648194:197",
+  "EU:648322:1",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/biomes-wow-forever-guide/",
   "KAMI:https://kami-labs.fr/wow-forever/boss-des-raids-wow-forever-podcast/",
@@ -73,7 +74,8 @@
   "US:2429074:567",
   "US:2437758:1",
   "US:2438971:1",
-  "US:2438971:537"
+  "US:2438971:537",
+  "US:2439601:1"
  ],
  "messages": {
   "1577241813138538598": {
@@ -301,6 +303,22 @@
     "1571934601461506060"
    ],
    "kami": []
+  },
+  "1578593278964793346": {
+   "kind": "blue",
+   "url": "https://eu.forums.blizzard.com/en/wow/t/648322/1",
+   "title": "Subscription Purchase Issue - 5 December",
+   "created": "2026-12-05T02:01:08.943Z",
+   "roles": [],
+   "kami": []
+  },
+  "1578593388863688704": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2439601/1",
+   "title": "Subscription Purchase Issue - December 4",
+   "created": "2026-12-05T02:01:39.472Z",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -381,7 +399,9 @@
   "2026-12-04T19:36:21.017Z",
   "2026-12-04T19:37:03.390Z",
   "2026-12-04T21:13:07.038Z",
-  "2026-12-04T21:13:46.713Z"
+  "2026-12-04T21:13:46.713Z",
+  "2026-12-05T02:01:08.943Z",
+  "2026-12-05T02:01:39.472Z"
  ],
  "initialized": true,
  "noms_fr": {
@@ -460,7 +480,9 @@
   "Lightning Mastery": "Maîtrise de la foudre",
   "Maelstrom Weapon": "Arme du Maelström",
   "Spell Hit": null,
-  "Class Tuning Incoming": null
+  "Class Tuning Incoming": null,
+  "World of Warcraft": null,
+  "Subscription Purchase Issue": null
  },
  "jh_init": true,
  "jh_done": [
