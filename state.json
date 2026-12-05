@@ -50,6 +50,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/raid-pirate-wow-forever-teaser/",
   "KAMI:https://kami-labs.fr/wow-forever/refonte-du-voleur-classes-podcast-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/region-bloquee-wow-forever-latence/",
+  "KAMI:https://kami-labs.fr/wow-forever/reputation-factions-marchandes-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/restedxp-mise-a-jour-50-60-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/taille-des-raids-wow-forever-depart-de-joueurs/",
   "KAMI:https://kami-labs.fr/wow-forever/talents-d-heritage-mort-wow-forever/",
@@ -321,6 +322,14 @@
    "created": "2026-12-05T02:01:39.472Z",
    "roles": [],
    "kami": []
+  },
+  "1578713256686649356": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/reputation-factions-marchandes-wow-forever/",
+   "title": "Factions marchandes WoW Forever : la réputation à 15 Faveurs",
+   "created": "2026-12-05T10:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -359,7 +368,8 @@
   "2026-12-04T10:00:00+00:00",
   "2026-12-04T17:00:00+00:00",
   "2026-12-04T18:30:00+00:00",
-  "2026-12-04T22:05:41+00:00"
+  "2026-12-04T22:05:41+00:00",
+  "2026-12-05T10:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
