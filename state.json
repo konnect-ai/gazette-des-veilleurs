@@ -507,7 +507,10 @@
   "Discombobulator Ray": "Rayon discombobulateur",
   "Stranglethorn Fishing Extravaganza": null,
   "Up Note": null,
-  "Blackrock Depths": null
+  "Blackrock Depths": null,
+  "Elder Bloodmane": null,
+  "Reginald Windsor": "Reginald Windsor",
+  "Great Masquerade": null
  },
  "jh_init": true,
  "jh_done": [
@@ -523,29 +526,10 @@
  ],
  "posted_dates": [
   "1-12",
-  "3-12"
+  "3-12",
+  "4-12"
  ],
- "pending": {
-  "4-12": {
-   "url": "https://eu.forums.blizzard.com/en/wow/t/639885/18",
-   "since": "2026-12-05T02:16:38.493871+00:00",
-   "it": {
-    "key": "EU:639885:18",
-    "region": "EU",
-    "author": "Kaivax",
-    "title": "WoW: Forever Hotfixes - December 4, 2026",
-    "created": "2026-12-05T02:14:09.807Z",
-    "topic": 639885,
-    "n": 18,
-    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/18",
-    "base": "https://eu.forums.blizzard.com/en/wow",
-    "date": [
-     4,
-     12
-    ]
-   }
-  }
- },
+ "pending": {},
  "rewrite": {},
  "rewrite_from": []
 }
