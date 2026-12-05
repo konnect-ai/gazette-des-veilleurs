@@ -486,7 +486,18 @@
   "Spell Hit": null,
   "Class Tuning Incoming": null,
   "World of Warcraft": null,
-  "Subscription Purchase Issue": null
+  "Subscription Purchase Issue": null,
+  "Dire Maul Tribute": null,
+  "Sanctified Judgements": null,
+  "Demonic Aegis": "Égide démoniaque",
+  "Stormwind Crier": "Crieur de Hurlevent",
+  "Rend Blackhand": null,
+  "Dark Horde": null,
+  "Major Mattingly": "Major Mattingly",
+  "Discombobulator Ray": "Rayon discombobulateur",
+  "Stranglethorn Fishing Extravaganza": null,
+  "Up Note": null,
+  "Blackrock Depths": null
  },
  "jh_init": true,
  "jh_done": [
@@ -501,28 +512,10 @@
   "https://wowforever.judgehype.com/news/correctifs-du-25-novembre-2026-classes-donjons-ennemis-et-pnjs-objets-heritage-pvp-186950"
  ],
  "posted_dates": [
-  "1-12"
+  "1-12",
+  "3-12"
  ],
  "pending": {
-  "3-12": {
-   "url": "https://eu.forums.blizzard.com/en/wow/t/639885/17",
-   "since": "2026-12-04T06:46:02.196934+00:00",
-   "it": {
-    "key": "EU:639885:17",
-    "region": "EU",
-    "author": "Kaivax",
-    "title": "WoW: Forever Hotfixes - December 3, 2026",
-    "created": "2026-12-04T00:07:49.538Z",
-    "topic": 639885,
-    "n": 17,
-    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/17",
-    "base": "https://eu.forums.blizzard.com/en/wow",
-    "date": [
-     3,
-     12
-    ]
-   }
-  },
   "4-12": {
    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/18",
    "since": "2026-12-05T02:16:38.493871+00:00",
