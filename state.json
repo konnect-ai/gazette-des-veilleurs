@@ -54,6 +54,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/restedxp-mise-a-jour-50-60-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/taille-des-raids-wow-forever-depart-de-joueurs/",
   "KAMI:https://kami-labs.fr/wow-forever/talents-d-heritage-mort-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/temps-de-jeu-wow-forever-bug-achat/",
   "KAMI:https://kami-labs.fr/wow-forever/totem-furie-des-vents-correctif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/vallee-d-alterac-rush-general-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/voile-d-hiver-wow-forever/",
@@ -330,6 +331,14 @@
    "created": "2026-12-05T10:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1579033987819507713": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/temps-de-jeu-wow-forever-bug-achat/",
+   "title": "Temps de jeu WoW Forever : le bug d’achat du 4 décembre",
+   "created": "2026-12-06T07:15:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -369,7 +378,8 @@
   "2026-12-04T17:00:00+00:00",
   "2026-12-04T18:30:00+00:00",
   "2026-12-04T22:05:41+00:00",
-  "2026-12-05T10:00:00+00:00"
+  "2026-12-05T10:00:00+00:00",
+  "2026-12-06T07:15:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
