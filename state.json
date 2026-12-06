@@ -27,6 +27,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/boss-des-raids-wow-forever-podcast/",
   "KAMI:https://kami-labs.fr/wow-forever/butin-des-raids-wow-forever-reservations/",
   "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
+  "KAMI:https://kami-labs.fr/wow-forever/classement-dps-wow-forever-apres-nerf-chasseur/",
   "KAMI:https://kami-labs.fr/wow-forever/coffre-du-tribut-hache-tripes-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/composition-de-raid-wow-forever-10-20/",
   "KAMI:https://kami-labs.fr/wow-forever/correctifs-wow-forever-25-novembre-familiers/",
@@ -348,6 +349,16 @@
    "created": "2026-12-06T08:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1579061926833430729": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/classement-dps-wow-forever-apres-nerf-chasseur/",
+   "title": "Classement DPS WoW Forever : deux Chasseurs en tête",
+   "created": "2026-12-06T09:00:00+00:00",
+   "roles": [
+    "1571934601461506060"
+   ],
+   "kami": []
   }
  },
  "kami_times": [
@@ -389,7 +400,8 @@
   "2026-12-04T22:05:41+00:00",
   "2026-12-05T10:00:00+00:00",
   "2026-12-06T07:15:00+00:00",
-  "2026-12-06T08:00:00+00:00"
+  "2026-12-06T08:00:00+00:00",
+  "2026-12-06T09:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
