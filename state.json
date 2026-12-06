@@ -24,6 +24,7 @@
   "EU:648322:1",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/biomes-wow-forever-guide/",
+  "KAMI:https://kami-labs.fr/wow-forever/bonus-de-set-wow-forever-t1-modifies/",
   "KAMI:https://kami-labs.fr/wow-forever/boss-des-raids-wow-forever-podcast/",
   "KAMI:https://kami-labs.fr/wow-forever/butin-des-raids-wow-forever-reservations/",
   "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
@@ -359,6 +360,17 @@
     "1571934601461506060"
    ],
    "kami": []
+  },
+  "1579077167008976917": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/bonus-de-set-wow-forever-t1-modifies/",
+   "title": "Bonus de set WoW Forever : ce qui change sur le Tier 1",
+   "created": "2026-12-06T10:00:00+00:00",
+   "roles": [
+    "1571934417096806530",
+    "1571935304837894144"
+   ],
+   "kami": []
   }
  },
  "kami_times": [
@@ -401,7 +413,8 @@
   "2026-12-05T10:00:00+00:00",
   "2026-12-06T07:15:00+00:00",
   "2026-12-06T08:00:00+00:00",
-  "2026-12-06T09:00:00+00:00"
+  "2026-12-06T09:00:00+00:00",
+  "2026-12-06T10:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
