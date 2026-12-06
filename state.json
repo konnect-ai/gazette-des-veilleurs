@@ -39,6 +39,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/harmonisation-onyxia-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/ion-hazzikostas-producteur-executif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-date/",
+  "KAMI:https://kami-labs.fr/wow-forever/ouverture-des-raids-wow-forever-heure/",
   "KAMI:https://kami-labs.fr/wow-forever/passe-de-celebration-wow-prix-france/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-1er-decembre-endurance/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-25-novembre-druide-equilibre/",
@@ -339,6 +340,14 @@
    "created": "2026-12-06T07:15:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1579046689292025877": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/ouverture-des-raids-wow-forever-heure/",
+   "title": "Ouverture des raids WoW Forever : minuit à Paris",
+   "created": "2026-12-06T08:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -379,7 +388,8 @@
   "2026-12-04T18:30:00+00:00",
   "2026-12-04T22:05:41+00:00",
   "2026-12-05T10:00:00+00:00",
-  "2026-12-06T07:15:00+00:00"
+  "2026-12-06T07:15:00+00:00",
+  "2026-12-06T08:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
