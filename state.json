@@ -27,6 +27,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/bonus-de-set-wow-forever-t1-modifies/",
   "KAMI:https://kami-labs.fr/wow-forever/boss-des-raids-wow-forever-podcast/",
   "KAMI:https://kami-labs.fr/wow-forever/butin-des-raids-wow-forever-reservations/",
+  "KAMI:https://kami-labs.fr/wow-forever/champ-de-bataille-wow-forever-role-tank/",
   "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
   "KAMI:https://kami-labs.fr/wow-forever/classement-dps-wow-forever-apres-nerf-chasseur/",
   "KAMI:https://kami-labs.fr/wow-forever/coffre-du-tribut-hache-tripes-wow-forever/",
@@ -400,6 +401,14 @@
    "created": "2026-12-07T17:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1579558217531527189": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/champ-de-bataille-wow-forever-role-tank/",
+   "title": "Champ de bataille bloqué : le rôle JcJ en cause",
+   "created": "2026-12-07T18:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -446,7 +455,8 @@
   "2026-12-06T10:00:00+00:00",
   "2026-12-07T11:48:18+00:00",
   "2026-12-07T14:30:00+00:00",
-  "2026-12-07T17:00:00+00:00"
+  "2026-12-07T17:00:00+00:00",
+  "2026-12-07T18:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
