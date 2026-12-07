@@ -38,6 +38,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-passif-wow-forever-calcul/",
   "KAMI:https://kami-labs.fr/wow-forever/flacon-des-titans-oublis-patch-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/groupe-de-donjon-wow-forever-dungeon-finder/",
   "KAMI:https://kami-labs.fr/wow-forever/harmonisation-onyxia-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/ion-hazzikostas-producteur-executif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-date/",
@@ -382,6 +383,14 @@
     "1571934601461506060"
    ],
    "kami": []
+  },
+  "1579507275306115193": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/groupe-de-donjon-wow-forever-dungeon-finder/",
+   "title": "Groupe de donjon WoW Forever : sans Dungeon Finder",
+   "created": "2026-12-07T14:30:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -426,7 +435,8 @@
   "2026-12-06T08:00:00+00:00",
   "2026-12-06T09:00:00+00:00",
   "2026-12-06T10:00:00+00:00",
-  "2026-12-07T11:48:18+00:00"
+  "2026-12-07T11:48:18+00:00",
+  "2026-12-07T14:30:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
