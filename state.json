@@ -56,6 +56,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/reputation-factions-marchandes-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/restedxp-mise-a-jour-50-60-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/taille-des-raids-wow-forever-depart-de-joueurs/",
+  "KAMI:https://kami-labs.fr/wow-forever/talents-caches-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/talents-d-heritage-mort-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/temps-de-jeu-wow-forever-bug-achat/",
   "KAMI:https://kami-labs.fr/wow-forever/totem-furie-des-vents-correctif-wow-forever/",
@@ -371,6 +372,16 @@
     "1571935304837894144"
    ],
    "kami": []
+  },
+  "1579466561205575782": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/talents-caches-wow-forever/",
+   "title": "Talents cachés WoW Forever : un bug avant les raids",
+   "created": "2026-12-07T11:48:18+00:00",
+   "roles": [
+    "1571934601461506060"
+   ],
+   "kami": []
   }
  },
  "kami_times": [
@@ -414,7 +425,8 @@
   "2026-12-06T07:15:00+00:00",
   "2026-12-06T08:00:00+00:00",
   "2026-12-06T09:00:00+00:00",
-  "2026-12-06T10:00:00+00:00"
+  "2026-12-06T10:00:00+00:00",
+  "2026-12-07T11:48:18+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
