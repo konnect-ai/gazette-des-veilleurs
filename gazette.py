@@ -520,7 +520,7 @@ def format_blizz_fr(d, url, texte, blue_url=None):
     out = [{"content": p, "embeds": [], "roles": [], "silent": True} for p in parts]
     if found:
         out.append({"content": "📣 Correctifs du jour pour : " + " ".join(f"<@&{r}>" for _, r in found),
-                    "embeds": [], "roles": [r for _, r in found]})
+                    "embeds": [], "roles": [r for _, r in found], "ping": True})
     return out
 
 
@@ -587,9 +587,19 @@ def jh_articles():
     for m in re.finditer(r'href="((?:https://wowforever\.judgehype\.com)?/news/correctifs-du-[^"#]+)"', page):
         url = m.group(1) if m.group(1).startswith("http") else JH_BASE + m.group(1)
         d = re.search(r"correctifs-du-(\d{1,2})(?:er)?-([a-zéû]+)-(\d{4})", url)
-        if d and d.group(2) in MONTHS_FR and url not in [u for _, u in out]:
-            out.append(((int(d.group(1)), MONTHS_FR.index(d.group(2)) + 1), url))
+        sans = [m_.translate(str.maketrans("éû", "eu")) for m_ in MONTHS_FR]  # « decembre » dans les adresses
+        mois = d.group(2).translate(str.maketrans("éû", "eu")) if d else ""
+        if d and mois in sans and url not in [u for _, u in out]:
+            out.append(((int(d.group(1)), sans.index(mois) + 1), url))
     return out
+
+
+def jh_pour_date(d):
+    try:
+        return next((u for dt, u in jh_articles() if dt == tuple(d)), None)
+    except Exception as e:  # noqa: BLE001
+        print("JudgeHype illisible :", e)
+        return None
 
 
 class _Arbre(html.parser.HTMLParser):
@@ -784,7 +794,7 @@ def patch_tree(html_text):
                 sections[-1]["items"] += [noeud(x) for x in k["kids"] if not isinstance(x, str) and x["tag"] == "li"]
             elif tag == "p" and t:
                 if not sections:
-                    sections.append({"titre": "Général", "items": []})
+                    continue  # paragraphe d'introduction (JudgeHype) : on l'ignore
                 note = bool(NOTE_RE.match(t))
                 sections[-1]["items"].append({"t": NOTE_RE.sub("", t) if note else t, "kids": [], "note": note})
             elif tag in ("div", "section", "article", "blockquote"):
@@ -831,7 +841,7 @@ def rendu_patch(titre, sources, sections, pied):
     """Mise en page Discord propre : sommaire de toutes les rubriques, puis chaque rubrique."""
     blocs, classes_vues, rubs = [], [], []
     for s in sections:
-        nom, ico = _rub(s["titre"]) or (s["titre"].strip(":"), "📌")
+        nom, ico = _rub(s["titre"]) or (s["titre"].strip(":"), "🎣" if re.search(r"(?i)p[êe]che|fishing", s["titre"]) else "📌")
         n_items = sum(1 + len(n["kids"]) for n in s["items"] if not n["note"])
         rubs.append(f"{ico} {nom}")
         lignes = [f"## {ico} {nom}"]
@@ -861,7 +871,7 @@ def rendu_patch(titre, sources, sections, pied):
     if autres:
         morceaux.append(("et aussi : " if classes_vues else "au programme : ") + ", ".join(autres))
     out.append({"content": f"📣 **{titre}** — " + " · ".join(morceaux), "embeds": [],
-                "roles": classes_vues, "silent": not classes_vues})
+                "roles": classes_vues, "silent": not classes_vues, "ping": True})
     return out
 
 
@@ -1004,15 +1014,18 @@ def main():
             src = blizz_fr_section(d) if d else None
         except Exception as e:  # noqa: BLE001
             print("Blizzard FR :", e)
+        jh = jh_pour_date(d) if (d and not src) else None
         if src:
             msgs = format_blizz_fr(d, src[0], src[1], it["url"])
+        elif jh:
+            msgs = format_jh(d, jh, it["url"])
         else:
             msgs, ok = format_patch_blizzard(it)
             if not ok:
                 print("Remplacement reporté (traduction indisponible) :", it["title"])
                 continue
-        texts = [m for m in msgs if not m.get("roles")]
-        ping = next((m for m in msgs if m.get("roles")), None)
+        texts = [m for m in msgs if not m.get("ping")]
+        ping = next((m for m in msgs if m.get("ping")), None)
         ids = job["ids"]
         for i, msg in enumerate(texts):
             if i < len(ids):
