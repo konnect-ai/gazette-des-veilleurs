@@ -524,6 +524,49 @@ def format_blizz_fr(d, url, texte, blue_url=None):
     return out
 
 
+# ---------------------------------------------------------------- Blizzard : actualités WoW Forever en français
+BLIZZ_FEED = "https://news.blizzard.com/fr-fr/feed/world-of-warcraft"
+BLIZZ_COLOR = 0x148EFF
+
+
+def blizz_news():
+    """Articles officiels Blizzard en français qui parlent de WoW Forever (hors pages de correctifs)."""
+    page = get(BLIZZ_FEED, headers={"User-Agent": JH_UA, "Accept-Language": "fr-FR,fr;q=0.9"})
+    out = []
+    for m in re.finditer(r"/fr-fr/article/(\d+)/([a-z0-9-]+)", page):
+        aid, slug = m.groups()
+        if "forever" in slug and not slug.startswith("correctifs") and aid not in [a for a, _ in out]:
+            out.append((aid, slug))
+    return out
+
+
+def blizz_article(aid, slug):
+    url = f"https://news.blizzard.com/fr-fr/article/{aid}/{slug}"
+    h = get(url, headers={"User-Agent": JH_UA, "Accept-Language": "fr-FR,fr;q=0.9"})
+
+    def meta(name):
+        m = re.search(r'<meta[^>]+(?:property|name)="' + re.escape(name) + r'"[^>]+content="([^"]*)"', h)
+        return html.unescape(m.group(1)) if m else ""
+    title = re.sub(r"\s+—\s+World of Warcraft\s+—\s+Actualités Blizzard$", "", meta("og:title")).strip()
+    pub = re.search(r'"datePublished"\s*:\s*"([^"]+)"', h)
+    return {"key": "BLIZZFR:" + aid, "url": url, "title": title or slug.replace("-", " "),
+            "desc": meta("og:description"), "img": meta("og:image"),
+            "pub": pub.group(1) if pub else datetime.now(timezone.utc).isoformat()}
+
+
+def format_blizz_news(a):
+    found = classes_in(a["title"] + " " + a["desc"])
+    e = {"color": BLIZZ_COLOR, "author": {"name": "📰 Blizzard · actualité officielle en français"},
+         "title": "🔵 " + a["title"], "url": a["url"],
+         "description": cut(a["desc"], 700) + f"\n\n➡️ **[Lire l'article complet]({a['url']})**",
+         "footer": {"text": "Blizzard · WoW Forever"}, "timestamp": a["pub"]}
+    if a.get("img"):
+        e["image"] = {"url": a["img"]}
+    lead = "🔵 **Nouveau chez Blizzard** sur WoW Forever 👇"
+    return {"content": (lead + "\n" + ping_line(found)).strip(), "embeds": [e],
+            "roles": [r for _, r in found], "silent": not found}
+
+
 # ---------------------------------------------------------------- JudgeHype (version française)
 JH_BASE = "https://wowforever.judgehype.com"
 JH_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
@@ -900,7 +943,7 @@ def main():
     # 1 ter) secours : pas de version française après 20 h -> traduction automatique
     for key, pend in list(state.get("pending", {}).items()):
         since = datetime.fromisoformat(pend["since"])
-        if now - since < timedelta(hours=20):
+        if now - since < timedelta(hours=12):
             continue
         it = pend["it"]
         en = blue_full_text(it)
@@ -915,6 +958,35 @@ def main():
         state.setdefault("posted_dates", []).append(key)
         changed = True
         print("Publié (secours, traduction auto) :", it["title"])
+
+    # 1 quater) actualités officielles Blizzard en français (raids, podcasts, nouvelles, BD…)
+    try:
+        news = blizz_news()
+    except Exception as e:  # noqa: BLE001
+        print("Blizzard FR (actualités) illisible :", e)
+        news = []
+    init_news = not state.get("blizz_news_init")
+    nouveaux = []
+    for aid, slug in news:
+        if "BLIZZFR:" + aid in seen:
+            continue
+        try:
+            nouveaux.append(blizz_article(aid, slug))
+        except Exception as e:  # noqa: BLE001
+            print("Article Blizzard illisible :", aid, e)
+    for a in sorted(nouveaux, key=lambda x: x["pub"]):
+        seen.add(a["key"])
+        changed = True
+        age = now - datetime.fromisoformat(a["pub"].replace("Z", "+00:00"))
+        if first_run or (init_news and age > timedelta(days=6)):
+            continue  # premier passage : on ne republie pas tout l'historique
+        mid = discord_send(format_blizz_news(a))
+        state["messages"][mid] = {"kind": "blizzfr", "url": a["url"], "title": a["title"],
+                                  "created": a["pub"], "roles": [], "kami": []}
+        print("Publié (Blizzard FR) :", a["title"])
+        time.sleep(1)
+    if news:
+        state["blizz_news_init"] = True
 
     # 2) Kami Labs
     try:
