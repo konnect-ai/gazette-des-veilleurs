@@ -682,20 +682,223 @@ def jh_article(url):
 
 
 def format_jh(date, url, blue_url=None):
-    lignes, roles = jh_article(url)
+    sections = patch_tree(jh_get(url))
+    if not sections:
+        raise ValueError("contenu JudgeHype introuvable")
     titre = f"Correctifs WoW Forever du {date[0]} {MONTHS_FR[date[1] - 1]}"
-    sources = f"📰 Version française : [JudgeHype](<{url}>)"
+    sources = f"-# 📰 Version française : [JudgeHype](<{url}>)"
     if blue_url:
-        sources += f" · 🎙️ [message original de Kaivax](<{blue_url}>)"
-    head = f"# 🔵 {titre}\n{sources}\n───────────────"
-    foot = "\n───────────────\n-# 🇫🇷 Texte officiel en français · le décryptage Kami Labs suivra dans un message à part"
-    corps = re.sub(r"\n{3,}", "\n\n", "\n".join(lignes)).strip()
-    parts = split_msgs(head + "\n" + corps + foot)
+        sources += f" · 🎙️ [message original Blizzard](<{blue_url}>)"
+    pied = "-# 🇫🇷 Texte officiel en français · le décryptage Kami Labs suivra dans un message à part"
+    return rendu_patch(titre, sources, sections, pied)
+
+
+# ---------------------------------------------------------------- Mise en page des notes de correctifs (tout le jeu)
+CLASSES_EN = {"warrior": "Guerrier", "paladin": "Paladin", "hunter": "Chasseur", "rogue": "Voleur",
+              "priest": "Prêtre", "shaman": "Chaman", "mage": "Mage", "warlock": "Démoniste", "druid": "Druide",
+              "guerrier": "Guerrier", "chasseur": "Chasseur", "voleur": "Voleur", "prêtre": "Prêtre",
+              "pretre": "Prêtre", "chaman": "Chaman", "démoniste": "Démoniste", "demoniste": "Démoniste",
+              "druide": "Druide"}
+SPECS_EN = {"arms": "Armes", "fury": "Fureur", "protection": "Protection", "holy": "Sacré",
+            "retribution": "Vindicte", "beast mastery": "Maîtrise des bêtes", "marksmanship": "Précision",
+            "survival": "Survie", "assassination": "Assassinat", "combat": "Combat", "subtlety": "Finesse",
+            "discipline": "Discipline", "shadow": "Ombre", "elemental": "Élémentaire",
+            "enhancement": "Amélioration", "restoration": "Restauration", "arcane": "Arcanes", "fire": "Feu",
+            "frost": "Givre", "affliction": "Affliction", "demonology": "Démonologie",
+            "destruction": "Destruction", "balance": "Équilibre", "feral": "Combat farouche",
+            "feral combat": "Combat farouche", "guardian": "Gardien", "tank": "Tank", "healer": "Soigneur"}
+SPECS_EN.update({"tailoring": "Couture", "leatherworking": "Travail du cuir", "blacksmithing": "Forge",
+                 "engineering": "Ingénierie", "alchemy": "Alchimie", "enchanting": "Enchantement",
+                 "cooking": "Cuisine", "first aid": "Secourisme", "fishing": "Pêche", "mining": "Minage",
+                 "herbalism": "Herboristerie", "skinning": "Dépeçage", "jewelcrafting": "Joaillerie"})
+RUBRIQUES = {  # nom (EN ou FR, en minuscules) -> (nom français, icône)
+    "classes": ("Classes", "⚔️"), "general": ("Général", "📌"), "général": ("Général", "📌"),
+    "changements généraux": ("Général", "📌"),
+    "dungeons": ("Donjons", "🏰"), "donjons": ("Donjons", "🏰"), "raids": ("Raids", "🐉"),
+    "dungeons and raids": ("Donjons et raids", "🏰"), "donjons et raids": ("Donjons et raids", "🏰"),
+    "enemies and npcs": ("Ennemis et PNJ", "👹"), "creatures and npcs": ("Ennemis et PNJ", "👹"),
+    "ennemis et pnjs": ("Ennemis et PNJ", "👹"), "ennemis et pnj": ("Ennemis et PNJ", "👹"),
+    "créatures et pnj": ("Ennemis et PNJ", "👹"),
+    "items": ("Objets", "🎒"), "objets": ("Objets", "🎒"),
+    "player versus player": ("JcJ", "🩸"), "pvp": ("JcJ", "🩸"), "joueur contre joueur": ("JcJ", "🩸"),
+    "jcj": ("JcJ", "🩸"),
+    "professions": ("Métiers", "🔨"), "métiers": ("Métiers", "🔨"),
+    "races": ("Races", "🧬"), "races et réputations": ("Races et réputations", "🧬"),
+    "racial abilities": ("Techniques raciales", "🧬"), "techniques raciales": ("Techniques raciales", "🧬"),
+    "quests": ("Quêtes", "📜"), "quêtes": ("Quêtes", "📜"),
+    "user interface": ("Interface", "🖥️"), "interface": ("Interface", "🖥️"),
+    "world": ("Monde", "🌍"), "monde": ("Monde", "🌍"), "spells": ("Sorts", "✨"), "sorts": ("Sorts", "✨"),
+    "achievements": ("Hauts faits", "🏆"), "reputation": ("Réputation", "🤝"), "mounts": ("Montures", "🐎"),
+    "monte": ("Montures", "🐎"), "héritage": ("Héritage", "🏛️"), "legacy": ("Héritage", "🏛️"),
+    "campements": ("Campements", "⛺"), "pêche": ("Pêche", "🎣"), "fishing": ("Pêche", "🎣"),
+    "bug fixes": ("Corrections", "🐞"), "support": ("Support", "🛠️"),
+}
+NOTE_RE = re.compile(r"^(developers?[’'`]? ?notes?|notes? des d[ée]veloppeurs|commentaires? de l[’']équipe de développement)\s*:?\s*", re.I)
+
+
+def _rub(name):
+    k = re.sub(r"\s+", " ", name).strip().strip(":").lower()
+    return RUBRIQUES.get(k)
+
+
+def _classe(name):
+    k = re.sub(r"[/ ].*$", "", name.strip().strip(":").lower())
+    return CLASSES_EN.get(k)
+
+
+def _txt(n):
+    return re.sub(r"\s+", " ", _texte(n, sauf_ul=True)).strip()
+
+
+def patch_tree(html_text):
+    """HTML (Blizzard « cooked » ou JudgeHype) -> [{"titre", "items": [noeud]}] ;
+    noeud = {"t": texte, "kids": [noeud], "note": bool}."""
+    a = _Arbre()
+    a.feed(html_text)
+    racine = _cherche(a.racine, lambda n: "fr-view" in n["attrs"].get("class", "")) or a.racine
+    sections = []
+
+    def noeud(li):
+        sous = [k for k in li["kids"] if not isinstance(k, str) and k["tag"] in ("ul", "ol")]
+        kids = [noeud(x) for u in sous for x in u["kids"] if not isinstance(x, str) and x["tag"] == "li"]
+        t = _txt(li)
+        em = [k for k in li["kids"] if not isinstance(k, str)]
+        note = bool(NOTE_RE.match(t)) or (len(em) == 1 and em[0]["tag"] == "em" and not kids)
+        return {"t": NOTE_RE.sub("", t) if note else t, "kids": kids, "note": note}
+
+    def parcours(n):
+        for k in n["kids"]:
+            if isinstance(k, str):
+                continue
+            tag = k["tag"]
+            t = _txt(k)
+            if tag in ("h1", "h2", "h3", "h4", "h5") or (
+                    tag == "p" and t and len(t) < 60 and _texte(k).strip() == "".join(
+                        _texte(x) for x in k["kids"] if not isinstance(x, str) and x["tag"] in ("strong", "b")).strip()):
+                if hotfix_date(t) and len(t) < 30:
+                    continue
+                sections.append({"titre": t, "items": []})
+            elif tag in ("ul", "ol"):
+                if not sections:
+                    sections.append({"titre": "Général", "items": []})
+                sections[-1]["items"] += [noeud(x) for x in k["kids"] if not isinstance(x, str) and x["tag"] == "li"]
+            elif tag == "p" and t:
+                if not sections:
+                    sections.append({"titre": "Général", "items": []})
+                note = bool(NOTE_RE.match(t))
+                sections[-1]["items"].append({"t": NOTE_RE.sub("", t) if note else t, "kids": [], "note": note})
+            elif tag in ("div", "section", "article", "blockquote"):
+                parcours(k)
+    parcours(racine)
+    return [s for s in sections if s["items"]]
+
+
+def traduire_arbre(sections):
+    """Traduit tous les textes d'un arbre anglais (titres connus via glossaire). Renvoie ok."""
+    textes = []
+
+    def collecte(n, prof, rub):
+        known = (rub == "Classes" and prof == 0 and _classe(n["t"])) or \
+                (n["kids"] and SPECS_EN.get(n["t"].strip(":").lower()))
+        if not known:
+            textes.append(n)
+        for k in n["kids"]:
+            collecte(k, prof + 1, rub)
+    for s in sections:
+        r = _rub(s["titre"])
+        if not r:
+            textes.append(s)
+        for n in s["items"]:
+            collecte(n, 0, r[0] if r else "")
+    src = [(x.get("t") if "t" in x else x["titre"]).replace("\n", " ") for x in textes]
+    fr, ok = translate("\n".join(src))
+    lignes = [l.strip() for l in fr.split("\n") if l.strip()]
+    if not ok:
+        return False
+    if len(lignes) != len(src):  # alignement perdu : traduction ligne par ligne
+        lignes = []
+        for s_ in src:
+            f, ok1 = translate(s_)
+            if not ok1:
+                return False
+            lignes.append(f.strip())
+    for x, f in zip(textes, lignes):
+        x["t" if "t" in x else "titre"] = f
+    return True
+
+
+def rendu_patch(titre, sources, sections, pied):
+    """Mise en page Discord propre : sommaire de toutes les rubriques, puis chaque rubrique."""
+    blocs, classes_vues, rubs = [], [], []
+    for s in sections:
+        nom, ico = _rub(s["titre"]) or (s["titre"].strip(":"), "📌")
+        n_items = sum(1 + len(n["kids"]) for n in s["items"] if not n["note"])
+        rubs.append(f"{ico} {nom}")
+        lignes = [f"## {ico} {nom}"]
+        for n in s["items"]:
+            c = _classe(n["t"]) if (nom == "Classes" and n["kids"]) else None
+            if n["note"]:
+                lignes.append(f"> 💬 *{n['t']}*")
+            elif c:
+                if ROLES[c][0] not in classes_vues:
+                    classes_vues.append(ROLES[c][0])
+                lignes.append(f"\n### {CLASS_ICON[c]} <@&{ROLES[c][0]}>")
+                for k in n["kids"]:
+                    lignes += _rendu_noeud(k, 0, specs=True)
+            else:
+                lignes += _rendu_noeud(n, 0)
+        blocs.append("\n".join(lignes))
+        del n_items
+    tete = (f"# 🔵 {titre}\n{sources}\n"
+            f"> 📋 **Au programme :** {' · '.join(rubs)}\n───────────────")
+    corps = "\n\n".join(blocs)
+    parts = split_msgs(tete + "\n" + corps + "\n───────────────\n" + pied)
     out = [{"content": p, "embeds": [], "roles": [], "silent": True} for p in parts]
-    if roles:
-        out.append({"content": "📣 Correctifs du jour pour : " + " ".join(f"<@&{r}>" for r in roles),
-                    "embeds": [], "roles": roles})
+    autres = [r for r in rubs if not r.endswith("Classes")]
+    morceaux = []
+    if classes_vues:
+        morceaux.append("classes : " + " ".join(f"<@&{r}>" for r in classes_vues))
+    if autres:
+        morceaux.append(("et aussi : " if classes_vues else "au programme : ") + ", ".join(autres))
+    out.append({"content": f"📣 **{titre}** — " + " · ".join(morceaux), "embeds": [],
+                "roles": classes_vues, "silent": not classes_vues})
     return out
+
+
+def _rendu_noeud(n, prof, specs=False):
+    if n["note"]:
+        return [f"> 💬 *{n['t']}*"]
+    if n["kids"]:
+        nom = n["t"].strip(":")
+        if specs:
+            nom = SPECS_EN.get(nom.lower(), nom)
+        nom = SPECS_EN.get(nom.lower(), nom)
+        out = [f"**{nom}**"]
+        for k in n["kids"]:
+            out += _rendu_noeud(k, prof + 1)
+        return out
+    return [("▸ " if prof == 0 else "  ◦ ") + n["t"]]
+
+
+def blue_cooked(it):
+    j = get(f"{it['base']}/posts/by_number/{it['topic']}/{it['n']}.json", as_json=True)
+    return j.get("cooked", "")
+
+
+def format_patch_blizzard(it):
+    """Correctif Kaivax traduit, mis en page sur tout le jeu. Renvoie (messages, ok)."""
+    d = tuple(it["date"]) if it.get("date") else hotfix_date(it["title"])
+    sections = patch_tree(blue_cooked(it))
+    if not sections:
+        return [], False
+    if not traduire_arbre(sections):
+        return [], False
+    vf = wowgg_fr(d) if d else None
+    titre = f"Correctifs WoW Forever du {d[0]} {MONTHS_FR[d[1] - 1]}" if d else "Correctifs WoW Forever"
+    sources = f"-# 🎙️ Kaivax · [message original Blizzard](<{it['url']}>)" + (
+        f" · 🇫🇷 [version française wow.gg](<{vf}>)" if vf else "")
+    pied = "-# 🌐 Traduction automatique du texte officiel · le décryptage Kami Labs suivra dans un message à part"
+    return rendu_patch(titre, sources, sections, pied), True
 
 
 # ---------------------------------------------------------------- Kami Labs
@@ -804,12 +1007,10 @@ def main():
         if src:
             msgs = format_blizz_fr(d, src[0], src[1], it["url"])
         else:
-            en = blue_full_text(it)
-            fr, ok = translate(en) if en else ("", False)
+            msgs, ok = format_patch_blizzard(it)
             if not ok:
                 print("Remplacement reporté (traduction indisponible) :", it["title"])
                 continue
-            msgs = format_blue(it, fr, True)
         texts = [m for m in msgs if not m.get("roles")]
         ping = next((m for m in msgs if m.get("roles")), None)
         ids = job["ids"]
@@ -946,12 +1147,11 @@ def main():
         if now - since < timedelta(hours=12):
             continue
         it = pend["it"]
-        en = blue_full_text(it)
-        fr, ok = translate(en) if en else ("", False)
+        msgs, ok = format_patch_blizzard(it)
         if not ok:
             print("Secours reporté (traduction indisponible) :", it["title"])
             continue
-        for msg in format_blue(it, fr, True):
+        for msg in msgs:
             discord_send(msg)
             time.sleep(1)
         del state["pending"][key]
