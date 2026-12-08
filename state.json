@@ -688,6 +688,72 @@
   }
  },
  "rewrite": {},
- "rewrite_from": [],
+ "rewrite_from": [
+  {
+   "ids": [
+    "1578301411005829231",
+    "1578301416320008333"
+   ],
+   "ping_id": "1578301421466554469",
+   "it": {
+    "key": "EU:639885:16",
+    "region": "EU",
+    "author": "Kaivax",
+    "title": "WoW: Forever Hotfixes - December 1, 2026",
+    "date": [
+     1,
+     12
+    ],
+    "created": "2026-12-01T22:00:18.541Z",
+    "topic": 639885,
+    "n": 16,
+    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/16",
+    "base": "https://eu.forums.blizzard.com/en/wow"
+   }
+  },
+  {
+   "ids": [
+    "1578603648701825127",
+    "1578603653940641876"
+   ],
+   "ping_id": "1578603659267280897",
+   "it": {
+    "key": "EU:639885:17",
+    "region": "EU",
+    "author": "Kaivax",
+    "title": "WoW: Forever Hotfixes - December 3, 2026",
+    "date": [
+     3,
+     12
+    ],
+    "created": "2026-12-04T00:07:49.538Z",
+    "topic": 639885,
+    "n": 17,
+    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/17",
+    "base": "https://eu.forums.blizzard.com/en/wow"
+   }
+  },
+  {
+   "ids": [
+    "1578899055122059467"
+   ],
+   "ping_id": "1578899060671258699",
+   "it": {
+    "key": "EU:639885:18",
+    "region": "EU",
+    "author": "Kaivax",
+    "title": "WoW: Forever Hotfixes - December 4, 2026",
+    "date": [
+     4,
+     12
+    ],
+    "created": "2026-12-05T02:14:09.807Z",
+    "topic": 639885,
+    "n": 18,
+    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/18",
+    "base": "https://eu.forums.blizzard.com/en/wow"
+   }
+  }
+ ],
  "blizz_news_init": true
 }

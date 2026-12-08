@@ -852,7 +852,7 @@ def rendu_patch(titre, sources, sections, pied):
             elif c:
                 if ROLES[c][0] not in classes_vues:
                     classes_vues.append(ROLES[c][0])
-                lignes.append(f"\n### {CLASS_ICON[c]} <@&{ROLES[c][0]}>")
+                lignes.append(f"\n### {CLASS_ICON[c]} {c} <@&{ROLES[c][0]}>")
                 for k in n["kids"]:
                     lignes += _rendu_noeud(k, 0, specs=True)
             else:
