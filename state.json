@@ -645,7 +645,17 @@
   "Elder Bloodmane": null,
   "Reginald Windsor": "Reginald Windsor",
   "Great Masquerade": null,
-  "Blackmaw Hold\nElder Bloodmane": null
+  "Blackmaw Hold\nElder Bloodmane": null,
+  "Potion of Demon Slaying": "Potion de tueur de démons",
+  "Potion of Beast Slaying": "Potion de tueur de bêtes",
+  "Draconic Infused Emblem": "Emblème draconique imprégné",
+  "Cenarion Herb Bag": "Sac d'herbes cénarien",
+  "Burning Steppes": null,
+  "Black Dragonflight Molt": "Cuir de dragon noir",
+  "Frenzied Black Drake": "Drake noir frénétique",
+  "Taste of Flame": null,
+  "Badlands Reagent Run": "Les réactifs des Terres ingrates",
+  "Buzzard Gizzards": null
  },
  "jh_init": true,
  "jh_done": [
@@ -664,29 +674,10 @@
  "posted_dates": [
   "1-12",
   "3-12",
-  "4-12"
+  "4-12",
+  "7-12"
  ],
- "pending": {
-  "7-12": {
-   "url": "https://eu.forums.blizzard.com/en/wow/t/639885/19",
-   "since": "2026-12-08T01:25:18.898645+00:00",
-   "it": {
-    "key": "EU:639885:19",
-    "region": "EU",
-    "author": "Kaivax",
-    "title": "WoW: Forever Hotfixes - December 7, 2026",
-    "created": "2026-12-08T01:20:24.758Z",
-    "topic": 639885,
-    "n": 19,
-    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/19",
-    "base": "https://eu.forums.blizzard.com/en/wow",
-    "date": [
-     7,
-     12
-    ]
-   }
-  }
- },
+ "pending": {},
  "rewrite": {},
  "rewrite_from": [],
  "blizz_news_init": true
