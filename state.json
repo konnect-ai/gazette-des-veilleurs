@@ -1,5 +1,16 @@
 {
  "seen": [
+  "BLIZZFR:24315647",
+  "BLIZZFR:24315648",
+  "BLIZZFR:24316096",
+  "BLIZZFR:24316574",
+  "BLIZZFR:24316981",
+  "BLIZZFR:24317086",
+  "BLIZZFR:24317680",
+  "BLIZZFR:24317681",
+  "BLIZZFR:24317684",
+  "BLIZZFR:24317866",
+  "BLIZZFR:24320506",
   "EU:639885:15",
   "EU:639885:16",
   "EU:639885:17",
@@ -411,6 +422,38 @@
    "created": "2026-12-07T18:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1579792388443082805": {
+   "kind": "blizzfr",
+   "url": "https://news.blizzard.com/fr-fr/article/24317684/decouvrez-le-podcast-wow-forever-preparez-vous-pour-les-raids",
+   "title": "Découvrez le podcast WoW: Forever – Préparez-vous pour les raids",
+   "created": "2026-12-03T17:23:00Z",
+   "roles": [],
+   "kami": []
+  },
+  "1579792394348527628": {
+   "kind": "blizzfr",
+   "url": "https://news.blizzard.com/fr-fr/article/24320506/les-raids-de-world-of-warcraft-forever-arrivent-le-10-decembre",
+   "title": "Les raids de World of Warcraft: Forever arrivent le 10 décembre",
+   "created": "2026-12-03T20:00:00Z",
+   "roles": [],
+   "kami": []
+  },
+  "1579792400166162593": {
+   "kind": "blizzfr",
+   "url": "https://news.blizzard.com/fr-fr/article/24316574/decouvrez-midnight-echos-du-noyau-monde-les-entrelacs-de-lhistoire-le-podcast-wow-forever-et-plus-encore-dans-le-resume-hebdomadaire-de-world-of-warcraft",
+   "title": "Découvrez Midnight: Échos du Noyau-monde, Les entrelacs de l’histoire, le podcast WoW: Forever et plus encore dans le résumé hebdomadaire de World of Warcraft",
+   "created": "2026-12-04T18:00:00Z",
+   "roles": [],
+   "kami": []
+  },
+  "1579792406566539345": {
+   "kind": "blizzfr",
+   "url": "https://news.blizzard.com/fr-fr/article/24315648/decouvrez-la-nouvelle-la-route-vers-leternite-de-wow-forever",
+   "title": "Découvrez la nouvelle « La route vers l’éternité » de WoW: Forever",
+   "created": "2026-12-07T18:00:00Z",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -642,5 +685,6 @@
   }
  },
  "rewrite": {},
- "rewrite_from": []
+ "rewrite_from": [],
+ "blizz_news_init": true
 }
