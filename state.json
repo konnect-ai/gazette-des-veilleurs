@@ -714,5 +714,36 @@
  },
  "rewrite": {},
  "rewrite_from": [],
- "blizz_news_init": true
+ "blizz_news_init": true,
+ "dispatch_from": [
+  {
+   "date": [
+    1,
+    12
+   ],
+   "gz": "1578301411005829231"
+  },
+  {
+   "date": [
+    3,
+    12
+   ],
+   "gz": "1578603648701825127"
+  },
+  {
+   "date": [
+    4,
+    12
+   ],
+   "gz": "1578899055122059467"
+  },
+  {
+   "date": [
+    7,
+    12
+   ],
+   "gz": null
+  }
+ ],
+ "dispatch_init": true
 }
