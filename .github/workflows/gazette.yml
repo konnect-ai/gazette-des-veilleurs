@@ -30,9 +30,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Relais Blizzard (Kaivax) + Kami Labs vers #gazette, toutes les 10 min
+      - name: Relais Blizzard (Kaivax) + Kami Labs vers #gazette (+ salles de classe et ateliers), toutes les 10 min
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          SECRETS_JSON: ${{ toJSON(secrets) }}  # webhooks WH_* des salles de classe et des ateliers
           DEMO: ${{ inputs.demo && '1' || '' }}
           MINUTES: ${{ inputs.demo && '0' || '330' }}
         run: |
