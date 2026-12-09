@@ -871,7 +871,8 @@ def rendu_patch(titre, sources, sections, pied):
     if autres:
         morceaux.append(("et aussi : " if classes_vues else "au programme : ") + ", ".join(autres))
     out.append({"content": f"📣 **{titre}** — " + " · ".join(morceaux), "embeds": [],
-                "roles": classes_vues, "silent": not classes_vues, "ping": True})
+                "roles": classes_vues, "silent": not classes_vues, "ping": True,
+                "dispatch": construire_dispatch(titre, sources, sections)})
     return out
 
 
@@ -888,6 +889,218 @@ def _rendu_noeud(n, prof, specs=False):
             out += _rendu_noeud(k, prof + 1)
         return out
     return [("▸ " if prof == 0 else "  ◦ ") + n["t"]]
+
+
+# ---------------------------------------------------------------- Répartition dans les salles de classe et les ateliers
+# Chaque correctif publié dans #gazette (inchangé) est aussi découpé : la partie de chaque classe va dans sa salle,
+# la partie de chaque métier dans son atelier. Messages silencieux (la notification vient déjà de #gazette).
+# Les webhooks sont des secrets GitHub WH_* (jamais dans le code : dépôt public).
+SERVEUR, SALON_GAZETTE = "1571864662402801854", "1577015374275284992"
+SALLES = {  # clé -> (titre, icône, secret)
+    "Guerrier": ("Guerrier", "⚔️", "WH_GUERRIER"), "Paladin": ("Paladin", "🔨", "WH_PALADIN"),
+    "Chasseur": ("Chasseur", "🏹", "WH_CHASSEUR"), "Voleur": ("Voleur", "🗡️", "WH_VOLEUR"),
+    "Prêtre": ("Prêtre", "✨", "WH_PRETRE"), "Chaman": ("Chaman", "⚡", "WH_CHAMAN"),
+    "Mage": ("Mage", "❄️", "WH_MAGE"), "Démoniste": ("Démoniste", "🔮", "WH_DEMONISTE"),
+    "Druide": ("Druide", "🐻", "WH_DRUIDE"),
+    "alchimie": ("Alchimie", "⚗️", "WH_ALCHIMIE"), "forge": ("Forge", "⚒️", "WH_FORGE"),
+    "enchantement": ("Enchantement", "✨", "WH_ENCHANTEMENT"), "ingenierie": ("Ingénierie", "⚙️", "WH_INGENIERIE"),
+    "herboristerie": ("Herboristerie", "🌿", "WH_HERBORISTERIE"), "cuir": ("Travail du cuir", "🧶", "WH_CUIR"),
+    "minage": ("Minage", "⛏️", "WH_MINAGE"), "depecage": ("Dépeçage", "🔪", "WH_DEPECAGE"),
+    "couture": ("Couture", "🧵", "WH_COUTURE"), "secondaires": ("Métiers secondaires", "🍳", "WH_SECONDAIRES"),
+}
+METIERS_RE = {
+    "alchimie": r"alchimi|alchemy|transmut", "forge": r"\bforgerons?\b|\bforge\b|blacksmith",
+    "enchantement": r"\benchant(?:ement|eur|euse|ing|er)s?\b", "ingenierie": r"ing[ée]nieu?r|engineer",
+    "herboristerie": r"herboris|herbalis", "cuir": r"travail(?:leur|leuse)? du cuir|leatherwork",
+    "minage": r"\bminage\b|\bmineurs?\b|\bmining\b", "depecage": r"d[ée]pe[çc]|skinning|skinner",
+    "couture": r"\bcouture\b|couturi[eè]re?s?|tailor", "secondaires": r"cuisine|cooking|p[êe]che|fishing|secourisme|first aid",
+}
+ATELIERS = [k for k in SALLES if k not in ROLES]
+
+
+def _secrets():
+    try:
+        tout = json.loads(os.environ.get("SECRETS_JSON") or "{}")
+    except Exception:  # noqa: BLE001
+        tout = {}
+    return {k: (tout.get(v[2]) or os.environ.get(v[2]) or "").strip() for k, v in SALLES.items()}
+
+
+HOOKS = _secrets()
+
+
+def dispatch_pret():
+    """Vrai seulement si TOUS les salons ont leur webhook (sinon on met de côté, rien n'est perdu)."""
+    return all(HOOKS.values())
+
+
+def _plat(n):
+    return " ".join([n["t"]] + [_plat(k) for k in n["kids"]])
+
+
+def metiers_dans(texte):
+    t = texte.lower()
+    return [k for k, rx in METIERS_RE.items() if re.search(rx, t)]
+
+
+def construire_dispatch(titre, sources, sections):
+    """{clé de salon: {"main": [lignes], "aussi": [(rubrique, [lignes])]}}"""
+    par = {}
+
+    def p(k):
+        return par.setdefault(k, {"main": [], "aussi": []})
+
+    def aussi(k, rub, lignes):
+        a = p(k)["aussi"]
+        if a and a[-1][0] == rub:
+            a[-1][1].extend(lignes)
+        else:
+            a.append((rub, list(lignes)))
+    for s in sections:
+        nom, ico = _rub(s["titre"]) or (s["titre"].strip(":"), "🎣" if re.search(r"(?i)p[êe]che|fishing", s["titre"]) else "📌")
+        rub = f"{ico} {nom}"
+        for n in s["items"]:
+            if n["note"]:
+                continue
+            txt = _plat(n)
+            lignes = _rendu_noeud(n, 0)
+            c = _classe(n["t"]) if (nom == "Classes" and n["kids"]) else None
+            if c:
+                for k in n["kids"]:
+                    p(c)["main"].extend(_rendu_noeud(k, 0, specs=True))
+                continue
+            if nom == "Classes":
+                for c2, _ in classes_in(txt):
+                    p(c2)["main"].extend(lignes)
+                continue
+            mets = metiers_dans(txt)
+            if nom in ("Métiers", "Pêche"):
+                if not mets:
+                    mets = ["secondaires"] if nom == "Pêche" else ATELIERS
+                    if nom != "Pêche":
+                        lignes = [l.replace("▸ ", "▸ *(tous métiers)* ", 1) for l in lignes]
+                for m in mets:
+                    p(m)["main"].extend(lignes)
+                continue
+            for c2, _ in classes_in(txt):
+                aussi(c2, rub, lignes)
+            for m in mets:
+                aussi(m, rub, lignes)
+    return {"titre": titre, "sources": sources, "par": par}
+
+
+def rendu_salle(cle, d, lien):
+    nom, ico, _ = SALLES[cle]
+    tete = f"# {ico} {nom} — {d['titre'].replace('Correctifs WoW Forever', 'Correctifs')}\n"
+    tete += d["sources"].replace("-# ", "-# ", 1) + f" · 📖 [correctif complet dans #gazette](<{lien}>)\n───────────────"
+    corps = list(d["par"][cle]["main"])
+    if d["par"][cle]["aussi"]:
+        corps.append("\n### 📌 Ailleurs dans le correctif")
+        for rub, lignes in d["par"][cle]["aussi"]:
+            corps.append(f"**{rub}**")
+            corps.extend(lignes)
+    return split_msgs(tete + "\n" + "\n".join(corps))
+
+
+def envoyer_salle(cle, contenu):
+    url = HOOKS.get(cle)
+    if DRY or not url:
+        print(f"[ESSAI] salon {cle} :\n{contenu}")
+        return
+    payload = {"content": contenu, "allowed_mentions": {"parse": []}, "flags": 4096,
+               "username": "Gazette des Veilleurs"}
+    for essai in range(3):
+        try:
+            _post(url + "?wait=true", payload, "POST")
+            return
+        except Exception as e:  # noqa: BLE001
+            print(f"salon {cle} : envoi raté ({e}), nouvel essai")
+            time.sleep(3 * (essai + 1))
+
+
+def repartir(msgs, gazette_id=None):
+    """Envoie chaque partie du correctif dans sa salle / son atelier. Renvoie le nombre de salons servis."""
+    ping = next((m for m in msgs if m.get("dispatch")), None)
+    if not ping:
+        return 0
+    d = ping["dispatch"]
+    lien = f"https://discord.com/channels/{SERVEUR}/{SALON_GAZETTE}" + (f"/{gazette_id}" if gazette_id else "")
+    n = 0
+    for cle in SALLES:
+        if cle not in d["par"] or not (d["par"][cle]["main"] or d["par"][cle]["aussi"]):
+            continue
+        for part in rendu_salle(cle, d, lien):
+            envoyer_salle(cle, part)
+            time.sleep(1)
+        n += 1
+    return n
+
+
+def publier_patch(msgs, key, state):
+    """Publie le correctif dans #gazette (comme avant), puis le répartit dans les salons."""
+    premier = None
+    for msg in msgs:
+        mid = discord_send({k: v for k, v in msg.items() if k != "dispatch"})
+        premier = premier or mid
+        time.sleep(1)
+    if not any(m.get("dispatch") for m in msgs):
+        return
+    if dispatch_pret():
+        n = repartir(msgs, premier if premier and not str(premier).startswith("dry-") else None)
+        state.setdefault("dispatched", []).append(key)
+        print(f"Réparti dans {n} salons :", key)
+    else:  # webhooks pas encore tous en place : on le fera dès qu'ils le seront
+        state.setdefault("dispatch_from", []).append({"date": [int(x) for x in key.split("-")], "gz": premier})
+        print("Répartition mise de côté (webhooks incomplets) :", key)
+
+
+def kaivax_pour_date(d):
+    for b in sorted(blue_posts(), key=lambda x: x["created"], reverse=True):
+        if "hotfix" not in b["title"].lower():
+            continue
+        try:
+            if tuple(post_date(b)) == tuple(d):
+                return dict(b, date=list(d))
+        except Exception:  # noqa: BLE001
+            continue
+    return None
+
+
+def rattrapage(state):
+    """Répartit après coup les correctifs listés dans state["dispatch_from"] ({date, gz})."""
+    jobs = state.get("dispatch_from", [])
+    if not jobs or not dispatch_pret():
+        return False
+    changed = False
+    for job in list(jobs):
+        d = tuple(job["date"])
+        key = f"{d[0]}-{d[1]}"
+        if key in state.get("dispatched", []):
+            jobs.remove(job)
+            changed = True
+            continue
+        jh = jh_pour_date(d)
+        msgs = None
+        if jh:
+            try:
+                msgs = format_jh(d, jh)
+            except Exception as e:  # noqa: BLE001
+                print("Rattrapage JudgeHype illisible :", key, e)
+        if not msgs:
+            it = kaivax_pour_date(d)
+            if it:
+                msgs, ok = format_patch_blizzard(it)
+                if not ok:
+                    msgs = None
+        if not msgs:
+            print("Rattrapage reporté :", key)
+            continue
+        n = repartir(msgs, job.get("gz"))
+        state.setdefault("dispatched", []).append(key)
+        jobs.remove(job)
+        changed = True
+        print(f"Rattrapage : {key} réparti dans {n} salons")
+    return changed
 
 
 def blue_cooked(it):
@@ -1037,7 +1250,7 @@ def main():
             discord_delete(extra)
         if job.get("ping_id"):
             if ping:
-                discord_edit(job["ping_id"], ping)
+                discord_edit(job["ping_id"], {k: v for k, v in ping.items() if k != "dispatch"})
             else:
                 discord_delete(job["ping_id"])
         state["rewrite_from"].remove(job)
@@ -1144,9 +1357,7 @@ def main():
             if pend:
                 state["pending"][key] = pend
             continue
-        for msg in msgs:
-            discord_send(msg)
-            time.sleep(1)
+        publier_patch(msgs, key, state)
         done.add(url)
         state.setdefault("posted_dates", []).append(key)
         changed = True
@@ -1164,9 +1375,7 @@ def main():
         if not ok:
             print("Secours reporté (traduction indisponible) :", it["title"])
             continue
-        for msg in msgs:
-            discord_send(msg)
-            time.sleep(1)
+        publier_patch(msgs, key, state)
         del state["pending"][key]
         state.setdefault("posted_dates", []).append(key)
         changed = True
@@ -1200,6 +1409,18 @@ def main():
         time.sleep(1)
     if news:
         state["blizz_news_init"] = True
+
+    # 1 quinquies) répartition après coup dans les salles de classe / ateliers
+    if not state.get("dispatch_init"):  # rattrapage des correctifs de décembre déjà publiés
+        state.setdefault("dispatch_from", [])[:0] = [
+            {"date": [1, 12], "gz": "1578301411005829231"}, {"date": [3, 12], "gz": "1578603648701825127"},
+            {"date": [4, 12], "gz": "1578899055122059467"}, {"date": [7, 12], "gz": None}]
+        state["dispatch_init"] = True
+        changed = True
+    try:
+        changed = rattrapage(state) or changed
+    except Exception as e:  # noqa: BLE001
+        print("Rattrapage impossible :", e)
 
     # 2) Kami Labs
     try:
