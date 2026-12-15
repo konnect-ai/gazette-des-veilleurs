@@ -1,58 +1,48 @@
 name: Gazette des Veilleurs
 
-# Le robot tourne en continu : une session de ~5 h 30 qui vérifie toutes les 10 min,
-# puis se relance elle-même. Les horaires ci-dessous ne servent que de filet de sécurité
-# (GitHub en saute beaucoup) : si une session est déjà en cours, la suivante attend son tour.
+# Une édition par jour, à 20 h (heure de Paris). GitHub lance souvent les tâches planifiées en retard :
+# plusieurs créneaux sont prévus, le premier qui passe publie et les suivants ne font rien.
 on:
   schedule:
-    - cron: "7 */3 * * *"
-  workflow_dispatch:
-    inputs:
-      demo:
-        description: "Démo : republier le dernier correctif + Kami Labs (sans toucher à la mémoire)"
-        type: boolean
-        default: false
+    - cron: "43 17 * * *"
+    - cron: "23 18 * * *"
+    - cron: "53 18 * * *"
+    - cron: "37 19 * * *"
+    - cron: "37 20 * * *"
+  workflow_dispatch: {}
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: gazette
   cancel-in-progress: false
 
 jobs:
-  relais:
+  edition:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Relais Blizzard (Kaivax) + Kami Labs vers #gazette (+ salles de classe et ateliers), toutes les 10 min
+      - name: Publier l'édition du jour
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-          SECRETS_JSON: ${{ toJSON(secrets) }}  # webhooks WH_* des salles de classe et des ateliers
-          DEMO: ${{ inputs.demo && '1' || '' }}
-          MINUTES: ${{ inputs.demo && '0' || '330' }}
+          WH_CLASSES: ${{ secrets.WH_CLASSES }}
+          WH_ATELIERS: ${{ secrets.WH_ATELIERS }}
+          FORCER: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: python gazette.py
+      - name: Sauvegarder la mémoire
+        if: always()
         run: |
+          [ -z "$(git status --porcelain state.json)" ] && exit 0
           git config user.name "gazette-bot"
           git config user.email "gazette-bot@users.noreply.github.com"
-          fin=$((SECONDS + MINUTES * 60))
-          while :; do
-            git pull -q --rebase origin main || { git rebase --abort; git reset -q --hard origin/main; }
-            python gazette.py || echo "passage en erreur, on continue"
-            if [ -z "$DEMO" ] && [ -n "$(git status --porcelain state.json)" ]; then
-              git add state.json
-              git commit -q -m "Gazette : mémoire mise à jour"
-              git push -q || { git pull -q --rebase origin main && git push -q; } || echo "sauvegarde reportée"
-            fi
-            [ "$SECONDS" -ge "$fin" ] && break
-            sleep 600
-          done
-      - name: Relance de la session suivante
-        if: ${{ always() && !inputs.demo }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run gazette.yml --ref main -R "$GITHUB_REPOSITORY"
+          git add state.json
+          git commit -q -m "Gazette : mémoire mise à jour"
+          git pull -q --rebase origin main
+          git push -q
