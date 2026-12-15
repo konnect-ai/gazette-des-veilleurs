@@ -966,6 +966,24 @@ ATELIERS = [k for k in SALLES if k not in ROLES]
 HOOKS = {k: os.environ.get(v[2], "").strip() for k, v in SALLES.items()}
 
 
+def verifier_webhooks():
+    """Mode essai : lit chaque webhook (sans rien publier) et contrôle qu'il pointe vers le bon salon."""
+    ok = True
+    for nom, url, salon in (("DISCORD_WEBHOOK (#gazette)", WEBHOOK, SALON_GAZETTE),
+                            ("WH_CLASSES (salles-de-classe)", HOOKS["Mage"], "1582029025218527353"),
+                            ("WH_ATELIERS (ateliers)", HOOKS["forge"], "1582042956917903430")):
+        try:
+            w = get(url, as_json=True) if url else None
+            bon = bool(w) and w.get("channel_id") == salon
+            print(("✅" if bon else "❌"), nom, "→", (w.get("name") if bon else "mauvais salon" if w else "absent"))
+        except Exception as e:  # noqa: BLE001
+            bon = False
+            print("❌", nom, "→ illisible :", type(e).__name__, getattr(e, "code", ""))
+        ok = ok and bon
+    print("✅ Les 21 posts sont renseignés" if all(k in FILS for k in SALLES) else "❌ Il manque des posts")
+    return ok
+
+
 def dispatch_pret():
     """Vrai seulement si TOUS les salons ont leur webhook (sinon on met de côté, rien n'est perdu)."""
     return all(HOOKS.values()) and all(k in FILS for k in SALLES)
@@ -1561,6 +1579,8 @@ def demo():
 
 if __name__ == "__main__":
     try:
+        if DRY and not verifier_webhooks():
+            sys.exit("Un webhook est à corriger.")
         demo() if os.environ.get("DEMO") == "1" else main()
     except Exception as e:  # noqa: BLE001
         print("ERREUR :", e)
