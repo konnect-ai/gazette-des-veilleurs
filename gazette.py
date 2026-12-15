@@ -14,10 +14,12 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 UA = "GazetteDesVeilleurs/1.0 (+guilde Veilleurs des Ames, WoW Forever)"
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
@@ -48,7 +50,8 @@ MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "
              "septembre", "octobre", "novembre", "décembre"]
 MONTHS_EN = ["january", "february", "march", "april", "may", "june", "july", "august",
              "september", "october", "november", "december"]
-PARIS = timezone(timedelta(hours=1))  # heure d'hiver ; l'affichage reste indicatif
+PARIS = ZoneInfo("Europe/Paris")  # heure d'été / d'hiver automatique
+HEURE_GAZETTE = 20  # une seule édition par jour, à 20 h (heure de Paris)
 
 
 # ---------------------------------------------------------------- outils
@@ -246,12 +249,42 @@ CLASS_ICON = {"Guerrier": "⚔️", "Paladin": "🛡️", "Chasseur": "🏹", "V
 
 
 def _post(url, payload, method):
-    return get(url, as_json=True, data=json.dumps(payload).encode(), method=method,
-               headers={"Content-Type": "application/json"})
+    for essai in range(5):
+        try:
+            return get(url, as_json=True, data=json.dumps(payload).encode(), method=method,
+                       headers={"Content-Type": "application/json"})
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or essai == 4:  # 429 = Discord demande de ralentir
+                raise
+            time.sleep(min(60, float(e.headers.get("Retry-After") or 3) + 1))
+
+
+EDITION = {"active": False, "id": None}  # message d'ouverture de l'édition de 20 h
+
+
+def titre_edition():
+    j = datetime.now(PARIS)
+    jour = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"][j.weekday()]
+    return f"# 📰 La gazette du {jour} {'1er' if j.day == 1 else j.day} {MONTHS_FR[j.month - 1]}\n"
+
+
+def ouvrir_edition():
+    """Envoyé juste avant la première nouveauté du jour (rien de neuf = aucun message)."""
+    EDITION["active"] = False
+    EDITION["id"] = discord_send({"content": titre_edition() + "Les nouvelles du jour sur WoW Forever 👇", "silent": True})
+    time.sleep(1)
+
+
+def fermer_edition(titres):
+    if EDITION["id"] and titres:
+        texte = titre_edition() + "**📋 Au programme :**\n" + "\n".join("▸ " + cut(t, 150) for t in titres)
+        discord_edit(EDITION["id"], {"content": cut(texte, 1900)})
 
 
 def discord_send(msg):
     """msg = {"content": str, "embeds": [...], "roles": [...]}"""
+    if EDITION["active"]:
+        ouvrir_edition()
     if DRY or not WEBHOOK:
         print("[ESSAI] message :\n" + json.dumps(msg, ensure_ascii=False, indent=1))
         return "dry-" + str(time.time_ns())
@@ -894,44 +927,42 @@ def _rendu_noeud(n, prof, specs=False):
 # ---------------------------------------------------------------- Répartition dans les salles de classe et les ateliers
 # Chaque correctif publié dans #gazette (inchangé) est aussi découpé : la partie de chaque classe va dans sa salle,
 # la partie de chaque métier dans son atelier. Messages silencieux (la notification vient déjà de #gazette).
-# Les webhooks sont des secrets GitHub WH_* (jamais dans le code : dépôt public).
+# Depuis le 14/12 ce sont des posts de 2 forums Discord : un webhook par forum (secrets GitHub WH_CLASSES et
+# WH_ATELIERS, jamais dans le code : dépôt public) + l'identifiant du post (FILS, pas secret).
 SERVEUR, SALON_GAZETTE = "1571864662402801854", "1577015374275284992"
 SALLES = {  # clé -> (titre, icône, secret)
-    "Guerrier": ("Guerrier", "⚔️", "WH_GUERRIER"), "Paladin": ("Paladin", "🔨", "WH_PALADIN"),
-    "Chasseur": ("Chasseur", "🏹", "WH_CHASSEUR"), "Voleur": ("Voleur", "🗡️", "WH_VOLEUR"),
-    "Prêtre": ("Prêtre", "✨", "WH_PRETRE"), "Chaman": ("Chaman", "⚡", "WH_CHAMAN"),
-    "Mage": ("Mage", "❄️", "WH_MAGE"), "Démoniste": ("Démoniste", "🔮", "WH_DEMONISTE"),
-    "Druide": ("Druide", "🐻", "WH_DRUIDE"),
-    "alchimie": ("Alchimie", "⚗️", "WH_ALCHIMIE"), "forge": ("Forge", "⚒️", "WH_FORGE"),
-    "enchantement": ("Enchantement", "✨", "WH_ENCHANTEMENT"), "ingenierie": ("Ingénierie", "⚙️", "WH_INGENIERIE"),
-    "herboristerie": ("Herboristerie", "🌿", "WH_HERBORISTERIE"), "cuir": ("Travail du cuir", "🧶", "WH_CUIR"),
-    "minage": ("Minage", "⛏️", "WH_MINAGE"), "depecage": ("Dépeçage", "🔪", "WH_DEPECAGE"),
-    "couture": ("Couture", "🧵", "WH_COUTURE"), "secondaires": ("Métiers secondaires", "🍳", "WH_SECONDAIRES"),
+    "Guerrier": ("Guerrier", "⚔️", "WH_CLASSES"), "Paladin": ("Paladin", "🔨", "WH_CLASSES"),
+    "Chasseur": ("Chasseur", "🏹", "WH_CLASSES"), "Voleur": ("Voleur", "🗡️", "WH_CLASSES"),
+    "Prêtre": ("Prêtre", "✨", "WH_CLASSES"), "Chaman": ("Chaman", "⚡", "WH_CLASSES"),
+    "Mage": ("Mage", "❄️", "WH_CLASSES"), "Démoniste": ("Démoniste", "🔮", "WH_CLASSES"),
+    "Druide": ("Druide", "🐻", "WH_CLASSES"),
+    "alchimie": ("Alchimie", "⚗️", "WH_ATELIERS"), "forge": ("Forge", "⚒️", "WH_ATELIERS"),
+    "enchantement": ("Enchantement", "✨", "WH_ATELIERS"), "ingenierie": ("Ingénierie", "⚙️", "WH_ATELIERS"),
+    "herboristerie": ("Herboristerie", "🌿", "WH_ATELIERS"), "cuir": ("Travail du cuir", "🧶", "WH_ATELIERS"),
+    "minage": ("Minage", "⛏️", "WH_ATELIERS"), "depecage": ("Dépeçage", "🔪", "WH_ATELIERS"),
+    "couture": ("Couture", "🧵", "WH_ATELIERS"), "cuisine": ("Cuisine", "🍽️", "WH_ATELIERS"),
+    "peche": ("Pêche", "🎣", "WH_ATELIERS"), "secourisme": ("Secourisme", "⛑️", "WH_ATELIERS"),
+}
+FILS = {  # clé -> identifiant du post dans le forum
+    "couture": "1582052779671687199",
 }
 METIERS_RE = {
     "alchimie": r"alchimi|alchemy|transmut", "forge": r"\bforgerons?\b|\bforge\b|blacksmith",
     "enchantement": r"\benchant(?:ement|eur|euse|ing|er)s?\b", "ingenierie": r"ing[ée]nieu?r|engineer",
     "herboristerie": r"herboris|herbalis", "cuir": r"travail(?:leur|leuse)? du cuir|leatherwork",
     "minage": r"\bminage\b|\bmineurs?\b|\bmining\b", "depecage": r"d[ée]pe[çc]|skinning|skinner",
-    "couture": r"\bcouture\b|couturi[eè]re?s?|tailor", "secondaires": r"cuisine|cooking|p[êe]che|fishing|secourisme|first aid",
+    "couture": r"\bcouture\b|couturi[eè]re?s?|tailor", "cuisine": r"cuisine|cooking", "peche": r"p[êe]che|fishing",
+    "secourisme": r"secourisme|first aid",
 }
 ATELIERS = [k for k in SALLES if k not in ROLES]
 
 
-def _secrets():
-    try:
-        tout = json.loads(os.environ.get("SECRETS_JSON") or "{}")
-    except Exception:  # noqa: BLE001
-        tout = {}
-    return {k: (tout.get(v[2]) or os.environ.get(v[2]) or "").strip() for k, v in SALLES.items()}
-
-
-HOOKS = _secrets()
+HOOKS = {k: os.environ.get(v[2], "").strip() for k, v in SALLES.items()}
 
 
 def dispatch_pret():
     """Vrai seulement si TOUS les salons ont leur webhook (sinon on met de côté, rien n'est perdu)."""
-    return all(HOOKS.values())
+    return all(HOOKS.values()) and all(k in FILS for k in SALLES)
 
 
 def _plat(n):
@@ -976,7 +1007,7 @@ def construire_dispatch(titre, sources, sections):
             mets = metiers_dans(txt)
             if nom in ("Métiers", "Pêche"):
                 if not mets:
-                    mets = ["secondaires"] if nom == "Pêche" else ATELIERS
+                    mets = ["peche"] if nom == "Pêche" else ATELIERS
                     if nom != "Pêche":
                         lignes = [l.replace("▸ ", "▸ *(tous métiers)* ", 1) for l in lignes]
                 for m in mets:
@@ -1011,7 +1042,7 @@ def envoyer_salle(cle, contenu):
                "username": "Gazette des Veilleurs"}
     for essai in range(3):
         try:
-            _post(url + "?wait=true", payload, "POST")
+            _post(f"{url}?wait=true&thread_id={FILS[cle]}", payload, "POST")
             return
         except Exception as e:  # noqa: BLE001
             print(f"salon {cle} : envoi raté ({e}), nouvel essai")
@@ -1198,11 +1229,37 @@ def is_hotfix_like(title):
 
 
 # ---------------------------------------------------------------- principal
+def c_est_l_heure(state):
+    """Une édition par jour à 20 h. GitHub lance en avance ou en retard : on patiente, ou on passe son tour."""
+    if os.environ.get("FORCER") == "1":
+        return True
+    j = datetime.now(PARIS)
+    if state.get("derniere_edition") == j.date().isoformat():
+        print("Édition du jour déjà publiée.")
+        return False
+    attente = (j.replace(hour=HEURE_GAZETTE, minute=0, second=0, microsecond=0) - j).total_seconds()
+    if attente > 95 * 60:
+        print("Trop tôt, un prochain passage s'en chargera.")
+        return False
+    if attente > 0:
+        print(f"Attente de 20 h ({int(attente // 60)} min)")
+        time.sleep(attente)
+    return True
+
+
 def main():
     state = {"seen": [], "messages": {}, "kami_times": [], "blue_times": [], "initialized": False}
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE, encoding="utf-8") as f:
             state.update(json.load(f))
+    if not c_est_l_heure(state):
+        return
+    if datetime.now(PARIS).hour >= HEURE_GAZETTE:
+        state["derniere_edition"] = datetime.now(PARIS).date().isoformat()
+        with open(STATE_FILE, "w", encoding="utf-8") as f:  # noté tout de suite : jamais deux éditions le même soir
+            json.dump(state, f, ensure_ascii=False, indent=1)
+    EDITION["active"] = True
+    avant_msgs, avant_dates = set(state["messages"]), set(state.get("posted_dates", []))
     seen = set(state["seen"])
     first_run = not state.get("initialized")
     changed = False
@@ -1308,7 +1365,7 @@ def main():
             m = discord_send(msg)
             mid = mid or m
             time.sleep(1)
-        state["messages"][mid] = {"kind": "blue", "url": it["url"], "title": it["title"],
+        state["messages"][mid] = {"kind": "blue", "url": it["url"], "title": it["title"], "title_fr": it["title_fr"],
                                   "created": it["created"], "roles": msgs[0]["roles"], "kami": []}
         print("Publié (Blizzard) :", it["title"])
 
@@ -1441,6 +1498,16 @@ def main():
         state["messages"][mid] = {"kind": "kami", "url": k["link"], "title": k["title"],
                                   "created": kami_dt(k["pub"]).isoformat(), "roles": msg["roles"], "kami": []}
         print("Publié (Kami Labs) :", k["title"])
+
+    # sommaire de l'édition, ajouté au message d'ouverture
+    titres = [f"🔵 Correctifs du {k.split('-')[0]} {MONTHS_FR[int(k.split('-')[1]) - 1]}"
+              for k in state.get("posted_dates", []) if k not in avant_dates]
+    titres += [("🟠 " if v["kind"] == "kami" else "🔵 ") + (v.get("title_fr") or v["title"])
+               for k, v in state["messages"].items() if k not in avant_msgs]
+    try:
+        fermer_edition(titres)
+    except Exception as e:  # noqa: BLE001
+        print("Sommaire impossible :", e)
 
     # ménage : 60 jours de messages, 500 clés vues, 200 horaires
     cutoff = now - timedelta(days=60)
