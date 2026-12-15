@@ -9,7 +9,12 @@ on:
     - cron: "53 18 * * *"
     - cron: "37 19 * * *"
     - cron: "37 20 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai à blanc : tout vérifier sans rien publier"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -35,9 +40,10 @@ jobs:
           WH_CLASSES: ${{ secrets.WH_CLASSES }}
           WH_ATELIERS: ${{ secrets.WH_ATELIERS }}
           FORCER: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          DRY_RUN: ${{ inputs.essai && '1' || '' }}
         run: python gazette.py
       - name: Sauvegarder la mémoire
-        if: always()
+        if: ${{ always() && !inputs.essai }}
         run: |
           [ -z "$(git status --porcelain state.json)" ] && exit 0
           git config user.name "gazette-bot"
