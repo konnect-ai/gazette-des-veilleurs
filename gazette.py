@@ -1417,13 +1417,13 @@ def main():
         fr, ok = translate(en) if en else ("", True)
         tfr, ok_t = translate(it["title"]) if it["title"] else ("", True)
         if not (ok and ok_t):
-            # pas de texte anglais dans #gazette : on réessaie au prochain passage (48 h max)
+            # pas de texte anglais dans #gazette : on réessaie à la prochaine édition (8 jours max)
             age = now - datetime.fromisoformat(it["created"].replace("Z", "+00:00"))
-            if age < timedelta(hours=48):
+            if age < timedelta(days=8):
                 seen.discard(it["key"])
                 print("Traduction indisponible, nouvel essai plus tard :", it["title"])
             else:
-                print("Abandon (traduction impossible depuis 48 h) :", it["title"])
+                print("Abandon (traduction impossible depuis 8 jours) :", it["title"])
             continue
         it = dict(it, title_fr=tfr.strip())
         msgs = format_blue(it, fr, True)
