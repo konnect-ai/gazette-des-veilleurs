@@ -184,12 +184,17 @@ def _mymemory(c):
     return html.unescape(j["responseData"]["translatedText"]) + "\n"
 
 
+GOOGLE_HS = []  # Google a refusé une fois (429) : on ne l'attend plus pendant ce passage
+
+
 def _translate(text):
     """Traduction gratuite EN -> FR : Google (3 essais) puis MyMemory en secours.
     Échec complet -> (texte anglais, False) : l'appelant NE publie PAS et réessaie plus tard."""
     if not text.strip():
         return text, True
     for name, fn, size in (("Google", _google, 1500), ("MyMemory", _mymemory, 450)):
+        if name == "Google" and GOOGLE_HS:
+            continue
         res = []
         try:
             for c in _chunks(text, size):
@@ -205,6 +210,8 @@ def _translate(text):
             return "".join(res).strip(), True
         except Exception as e:  # noqa: BLE001
             print(f"traduction {name} impossible :", e)
+            if name == "Google":
+                GOOGLE_HS.append(1)
     return text, False
 
 
@@ -262,6 +269,11 @@ def _post(url, payload, method):
 EDITION = {"active": False, "id": None}  # message d'ouverture de l'édition de 20 h
 
 
+def court(t, n):
+    t = " ".join(t.split())
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(" ,;:…") + "…"
+
+
 def titre_edition():
     j = datetime.now(PARIS)
     jour = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"][j.weekday()]
@@ -275,9 +287,13 @@ def ouvrir_edition():
     time.sleep(1)
 
 
-def fermer_edition(titres):
-    if EDITION["id"] and titres:
-        texte = titre_edition() + "**📋 Au programme :**\n" + "\n".join("▸ " + cut(t, 150) for t in titres)
+def fermer_edition(parties):
+    """Sommaire rangé par source : [(titre de partie, [lignes])]"""
+    parties = [(n, ls) for n, ls in parties if ls]
+    if EDITION["id"] and parties:
+        texte = titre_edition() + "\n".join(
+            f"### {n}\n" + "\n".join("▸ " + court(x, 110) for x in ls[:8])
+            + (f"\n▸ … et {len(ls) - 8} de plus" if len(ls) > 8 else "") for n, ls in parties)
         discord_edit(EDITION["id"], {"content": cut(texte, 1900)})
 
 
@@ -1248,6 +1264,30 @@ def format_kami_new(k):
     return {"content": content, "embeds": [kami_embed(k)], "roles": [rid for _, rid in found], "silent": not found}
 
 
+def format_kami_groupe(kamis):
+    """Plus de 3 articles le même jour : une liste de liens au lieu d'une carte géante par article."""
+    roles = {}
+    lignes = ["# 🟠 Kami Labs : les articles du jour"]
+    for k in kamis:
+        for n, rid in classes_in(k["title"]):
+            roles[n] = rid
+        lignes.append(f"▸ **[{k['title']}](<{k['link']}>)**\n-# {court(k['desc'], 160)}")
+    if roles:
+        lignes.append(ping_line(list(roles.items())))
+    textes = split_msgs("\n".join(lignes))
+    return [{"content": t, "embeds": [], "roles": [x for x in roles.values() if x in t],
+             "silent": not any(x in t for x in roles.values())} for t in textes]
+
+
+def repartir_article(titre, lien, source):
+    """Article dont le TITRE cite une classe ou un métier : lien déposé aussi dans le post concerné (silencieux)."""
+    if not dispatch_pret():
+        return
+    for cle in [n for n, _ in classes_in(titre)] + metiers_dans(titre):
+        envoyer_salle(cle, f"{source}\n**[{titre}]({lien})**")
+        time.sleep(1)
+
+
 def is_hotfix_like(title):
     return bool(re.search(r"correctif|hotfix|patch|maintenance|notes de|changement", title.lower()))
 
@@ -1371,6 +1411,9 @@ def main():
             print("Doublon US/EU ignoré :", it["title"])
             continue
         en = blue_full_text(it)
+        if re.search(r"(?i)\bposts? (?:was|were) (?:merged|split|moved)\b|topic was automatically closed", en or "") and len(en) < 250:
+            print("Message de modération ignoré :", it["title"])
+            continue
         fr, ok = translate(en) if en else ("", True)
         tfr, ok_t = translate(it["title"]) if it["title"] else ("", True)
         if not (ok and ok_t):
@@ -1487,6 +1530,7 @@ def main():
         state["messages"][mid] = {"kind": "blizzfr", "url": a["url"], "title": a["title"],
                                   "created": a["pub"], "roles": [], "kami": []}
         print("Publié (Blizzard FR) :", a["title"])
+        repartir_article(a["title"], a["url"], "🔵 **Nouveau chez Blizzard**")
         time.sleep(1)
     if news:
         state["blizz_news_init"] = True
@@ -1509,27 +1553,36 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("Kami Labs illisible :", e)
         kamis = []
-    for k in kamis:
-        if k["key"] in seen:
-            continue
+    neufs = [k for k in kamis if k["key"] not in seen]
+    for k in neufs:
         seen.add(k["key"])
         changed = True
         state["kami_times"].append(kami_dt(k["pub"]).isoformat())
-        if first_run:
-            continue
-        msg = format_kami_new(k)
-        mid = discord_send(msg)
-        state["messages"][mid] = {"kind": "kami", "url": k["link"], "title": k["title"],
-                                  "created": kami_dt(k["pub"]).isoformat(), "roles": msg["roles"], "kami": []}
-        print("Publié (Kami Labs) :", k["title"])
+    if neufs and not first_run:
+        groupe = len(neufs) > 3
+        mid = None
+        if groupe:
+            for msg in format_kami_groupe(neufs):
+                m = discord_send(msg)
+                mid = mid or m
+                time.sleep(1)
+        for i, k in enumerate(neufs):
+            if not groupe:
+                mid = discord_send(format_kami_new(k))
+                time.sleep(1)
+            state["messages"][f"{mid}-{i}"] = {"kind": "kami", "url": k["link"], "title": k["title"],
+                                               "created": kami_dt(k["pub"]).isoformat(), "roles": [], "kami": []}
+            print("Publié (Kami Labs) :", k["title"])
+            repartir_article(k["title"], k["link"], "🟠 **Nouveau chez Kami Labs**")
 
     # sommaire de l'édition, ajouté au message d'ouverture
-    titres = [f"🔵 Correctifs du {k.split('-')[0]} {MONTHS_FR[int(k.split('-')[1]) - 1]}"
-              for k in state.get("posted_dates", []) if k not in avant_dates]
-    titres += [("🟠 " if v["kind"] == "kami" else "🔵 ") + (v.get("title_fr") or v["title"])
-               for k, v in state["messages"].items() if k not in avant_msgs]
+    neuf = [v for k, v in state["messages"].items() if k not in avant_msgs]
     try:
-        fermer_edition(titres)
+        fermer_edition([
+            ("🔵 Blizzard", [v.get("title_fr") or v["title"] for v in neuf if v["kind"] != "kami"]),
+            ("🛠️ Correctifs", [f"Correctifs du {k.split('-')[0]} {MONTHS_FR[int(k.split('-')[1]) - 1]}"
+                               for k in state.get("posted_dates", []) if k not in avant_dates]),
+            ("🟠 Kami Labs", [v["title"] for v in neuf if v["kind"] == "kami"])])
     except Exception as e:  # noqa: BLE001
         print("Sommaire impossible :", e)
 
