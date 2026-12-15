@@ -944,7 +944,13 @@ SALLES = {  # clé -> (titre, icône, secret)
     "peche": ("Pêche", "🎣", "WH_ATELIERS"), "secourisme": ("Secourisme", "⛑️", "WH_ATELIERS"),
 }
 FILS = {  # clé -> identifiant du post dans le forum
-    "couture": "1582052779671687199",
+    "Guerrier": "1582030466972655747", "Paladin": "1582031691873255424", "Chasseur": "1582032755049500854",
+    "Voleur": "1582033610301505647", "Prêtre": "1582035575559430144", "Chaman": "1582036601536647299",
+    "Mage": "1582038302788296855", "Démoniste": "1582040336228946123", "Druide": "1582041557626916966",
+    "alchimie": "1582045829076623431", "forge": "1582046779518488777", "enchantement": "1582047855424831558",
+    "ingenierie": "1582048090850857204", "herboristerie": "1582048313941688341", "cuir": "1582048489322315907",
+    "minage": "1582048871876395112", "depecage": "1582051121151868948", "couture": "1582052779671687199",
+    "cuisine": "1582056638624436316", "secourisme": "1582057191299489933", "peche": "1582059040450809896",
 }
 METIERS_RE = {
     "alchimie": r"alchimi|alchemy|transmut", "forge": r"\bforgerons?\b|\bforge\b|blacksmith",
