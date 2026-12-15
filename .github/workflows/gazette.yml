@@ -1,14 +1,10 @@
 name: Gazette des Veilleurs
 
-# Une édition par jour, à 20 h (heure de Paris). GitHub lance souvent les tâches planifiées en retard :
-# plusieurs créneaux sont prévus, le premier qui passe publie et les suivants ne font rien.
+# Quasi direct : une ronde toutes les 10 min pendant ~3 h. GitHub lance souvent les tâches planifiées en retard,
+# d'où un créneau toutes les 15 min : le suivant attend la fin de la ronde en cours, puis prend le relais.
 on:
   schedule:
-    - cron: "43 17 * * *"
-    - cron: "23 18 * * *"
-    - cron: "53 18 * * *"
-    - cron: "37 19 * * *"
-    - cron: "37 20 * * *"
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
     inputs:
       essai:
@@ -24,9 +20,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  edition:
+  ronde:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 230
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,21 +30,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Publier l'édition du jour
+      - name: Surveiller et publier
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           WH_CLASSES: ${{ secrets.WH_CLASSES }}
           WH_ATELIERS: ${{ secrets.WH_ATELIERS }}
-          FORCER: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
           DRY_RUN: ${{ inputs.essai && '1' || '' }}
-        run: python gazette.py
-      - name: Sauvegarder la mémoire
-        if: ${{ always() && !inputs.essai }}
         run: |
-          [ -z "$(git status --porcelain state.json)" ] && exit 0
           git config user.name "gazette-bot"
           git config user.email "gazette-bot@users.noreply.github.com"
-          git add state.json
-          git commit -q -m "Gazette : mémoire mise à jour"
-          git pull -q --rebase origin main
-          git push -q
+          if [ -n "$DRY_RUN" ]; then python gazette.py; exit $?; fi
+          for passage in $(seq 1 18); do
+            git pull -q --rebase origin main || { git rebase --abort; git reset -q --hard origin/main; }
+            python gazette.py || echo "passage en erreur, on continue"
+            if [ -n "$(git status --porcelain state.json)" ]; then
+              git add state.json
+              git commit -q -m "Gazette : mémoire mise à jour"
+              git push -q || { git pull -q --rebase origin main && git push -q; } || echo "sauvegarde reportée"
+            fi
+            sleep 600
+          done
