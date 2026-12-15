@@ -959,6 +959,12 @@ SALLES = {  # clé -> (titre, icône, secret)
     "couture": ("Couture", "🧵", "WH_ATELIERS"), "cuisine": ("Cuisine", "🍽️", "WH_ATELIERS"),
     "peche": ("Pêche", "🎣", "WH_ATELIERS"), "secourisme": ("Secourisme", "⛑️", "WH_ATELIERS"),
 }
+ROLES_METIERS = {  # rôles Discord gérés par Jeeves (cuisine, pêche et secourisme n'en ont pas)
+    "alchimie": "1577738915316498432", "forge": "1577738916239376485", "enchantement": "1577738916700889162",
+    "ingenierie": "1577738917589819502", "herboristerie": "1577738918084747506", "cuir": "1577738919229792326",
+    "minage": "1577738919913455848", "depecage": "1577738920903450674", "couture": "1577738921692106802",
+}
+DEJA_PREVENUS = set()  # une seule notification par salon et par édition, même avec plusieurs correctifs
 FILS = {  # clé -> identifiant du post dans le forum
     "Guerrier": "1582030466972655747", "Paladin": "1582031691873255424", "Chasseur": "1582032755049500854",
     "Voleur": "1582033610301505647", "Prêtre": "1582035575559430144", "Chaman": "1582036601536647299",
@@ -1073,13 +1079,19 @@ def rendu_salle(cle, d, lien):
     return split_msgs(tete + "\n" + "\n".join(corps))
 
 
-def envoyer_salle(cle, contenu):
+def envoyer_salle(cle, contenu, prevenir=False):
+    """prevenir=True : le post sonne et le rôle de la classe / du métier est mentionné."""
     url = HOOKS.get(cle)
+    role = None
+    if prevenir:
+        role = ROLES[cle][0] if cle in ROLES else ROLES_METIERS.get(cle)
+        if role:
+            contenu += f"\n📣 <@&{role}>"
     if DRY or not url:
         print(f"[ESSAI] salon {cle} :\n{contenu}")
         return
-    payload = {"content": contenu, "allowed_mentions": {"parse": []}, "flags": 4096,
-               "username": "Gazette des Veilleurs"}
+    payload = {"content": contenu, "allowed_mentions": {"parse": [], "roles": [role] if role else []},
+               "flags": 0 if prevenir else 4096, "username": "Gazette des Veilleurs"}
     for essai in range(3):
         try:
             _post(f"{url}?wait=true&thread_id={FILS[cle]}", payload, "POST")
@@ -1089,7 +1101,7 @@ def envoyer_salle(cle, contenu):
             time.sleep(3 * (essai + 1))
 
 
-def repartir(msgs, gazette_id=None):
+def repartir(msgs, gazette_id=None, prevenir=False):
     """Envoie chaque partie du correctif dans sa salle / son atelier. Renvoie le nombre de salons servis."""
     ping = next((m for m in msgs if m.get("dispatch")), None)
     if not ping:
@@ -1100,8 +1112,12 @@ def repartir(msgs, gazette_id=None):
     for cle in SALLES:
         if cle not in d["par"] or not (d["par"][cle]["main"] or d["par"][cle]["aussi"]):
             continue
-        for part in rendu_salle(cle, d, lien):
-            envoyer_salle(cle, part)
+        parts = rendu_salle(cle, d, lien)
+        for i, part in enumerate(parts):
+            sonne = prevenir and i == len(parts) - 1 and cle not in DEJA_PREVENUS
+            if sonne:
+                DEJA_PREVENUS.add(cle)
+            envoyer_salle(cle, part, sonne)
             time.sleep(1)
         n += 1
     return n
@@ -1111,13 +1127,16 @@ def publier_patch(msgs, key, state):
     """Publie le correctif dans #gazette (comme avant), puis le répartit dans les salons."""
     premier = None
     for msg in msgs:
-        mid = discord_send({k: v for k, v in msg.items() if k != "dispatch"})
+        envoi = {k: v for k, v in msg.items() if k != "dispatch"}
+        if msg.get("dispatch") and dispatch_pret():  # les posts de classe / métier préviennent déjà : pas de double notification
+            envoi.update(roles=[], silent=True)
+        mid = discord_send(envoi)
         premier = premier or mid
         time.sleep(1)
     if not any(m.get("dispatch") for m in msgs):
         return
     if dispatch_pret():
-        n = repartir(msgs, premier if premier and not str(premier).startswith("dry-") else None)
+        n = repartir(msgs, premier if premier and not str(premier).startswith("dry-") else None, prevenir=True)
         state.setdefault("dispatched", []).append(key)
         print(f"Réparti dans {n} salons :", key)
     else:  # webhooks pas encore tous en place : on le fera dès qu'ils le seront
@@ -1435,6 +1454,7 @@ def main():
         state["messages"][mid] = {"kind": "blue", "url": it["url"], "title": it["title"], "title_fr": it["title_fr"],
                                   "created": it["created"], "roles": msgs[0]["roles"], "kami": []}
         print("Publié (Blizzard) :", it["title"])
+        repartir_article(it["title_fr"], it["url"], "🔵 **Message de Blizzard sur le forum (en anglais, traduit dans #gazette)**")
 
     # 1 bis-0) version française OFFICIELLE de Blizzard (prioritaire sur tout le reste)
     for key, pend in list(state.get("pending", {}).items()):
