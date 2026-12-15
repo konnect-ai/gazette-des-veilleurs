@@ -51,7 +51,15 @@ MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "
 MONTHS_EN = ["january", "february", "march", "april", "may", "june", "july", "august",
              "september", "october", "november", "december"]
 PARIS = ZoneInfo("Europe/Paris")  # heure d'été / d'hiver automatique
-HEURE_GAZETTE = 20  # une seule édition par jour, à 20 h (heure de Paris)
+PAUSE = {"fin": ""}  # traducteurs épuisés : on les laisse souffler 45 min
+
+
+def nuit():
+    """Entre 23 h et 9 h : on publie tout de suite, mais sans faire sonner les téléphones."""
+    h = datetime.now(PARIS).hour
+    return h >= 23 or h < 9
+
+
 
 
 # ---------------------------------------------------------------- outils
@@ -146,6 +154,8 @@ def rendre_sorts(text, used):
 
 
 def translate(text):
+    if datetime.now(timezone.utc).isoformat() < PAUSE["fin"]:
+        return text, False
     text, used = proteger_sorts(text)
     fr, ok = _translate(text)
     return rendre_sorts(fr, used), ok
@@ -212,6 +222,7 @@ def _translate(text):
             print(f"traduction {name} impossible :", e)
             if name == "Google":
                 GOOGLE_HS.append(1)
+    PAUSE["fin"] = (datetime.now(timezone.utc) + timedelta(minutes=45)).isoformat()
     return text, False
 
 
@@ -305,7 +316,7 @@ def discord_send(msg):
         print("[ESSAI] message :\n" + json.dumps(msg, ensure_ascii=False, indent=1))
         return "dry-" + str(time.time_ns())
     payload = {"content": msg.get("content", ""), "embeds": msg.get("embeds", []),
-               "allowed_mentions": {"parse": [], "roles": msg.get("roles", [])}, "flags": 4096 if msg.get("silent") else 0,
+               "allowed_mentions": {"parse": [], "roles": msg.get("roles", [])}, "flags": 4096 if msg.get("silent") or nuit() else 0,
                "username": "Gazette des Veilleurs"}
     return _post(WEBHOOK + "?wait=true", payload, "POST")["id"]
 
@@ -1079,6 +1090,16 @@ def rendu_salle(cle, d, lien):
     return split_msgs(tete + "\n" + "\n".join(corps))
 
 
+ENVOIS = {}  # clé de salon -> identifiants des messages du correctif en cours
+
+
+def modifier_salle(cle, mid, contenu):
+    if DRY or not HOOKS.get(cle):
+        return
+    _post(f"{HOOKS[cle]}/messages/{mid}?thread_id={FILS[cle]}",
+          {"content": contenu, "allowed_mentions": {"parse": []}}, "PATCH")
+
+
 def envoyer_salle(cle, contenu, prevenir=False):
     """prevenir=True : le post sonne et le rôle de la classe / du métier est mentionné."""
     url = HOOKS.get(cle)
@@ -1091,10 +1112,11 @@ def envoyer_salle(cle, contenu, prevenir=False):
         print(f"[ESSAI] salon {cle} :\n{contenu}")
         return
     payload = {"content": contenu, "allowed_mentions": {"parse": [], "roles": [role] if role else []},
-               "flags": 0 if prevenir else 4096, "username": "Gazette des Veilleurs"}
+               "flags": 0 if prevenir and not nuit() else 4096, "username": "Gazette des Veilleurs"}
     for essai in range(3):
         try:
-            _post(f"{url}?wait=true&thread_id={FILS[cle]}", payload, "POST")
+            ENVOIS.setdefault(cle, []).append(
+                _post(f"{url}?wait=true&thread_id={FILS[cle]}", payload, "POST")["id"])
             return
         except Exception as e:  # noqa: BLE001
             print(f"salon {cle} : envoi raté ({e}), nouvel essai")
@@ -1123,22 +1145,65 @@ def repartir(msgs, gazette_id=None, prevenir=False):
     return n
 
 
-def publier_patch(msgs, key, state):
+def recent(key):
+    """Vrai si le correctif a moins de 3 jours : un vieux correctif rattrapé ne fait sonner personne."""
+    j, m = (int(x) for x in key.split("-"))
+    auj = datetime.now(PARIS).date()
+    an = auj.year - (1 if m > auj.month + 1 else 0)
+    return (auj - auj.replace(year=an, month=m, day=j)).days <= 3
+
+
+FIN = "-# ⬆️ Fin du correctif"
+
+
+def ameliorer(key, msgs, state):
+    """La version française soignée est sortie : elle prend la place de la traduction automatique (silencieux)."""
+    auto = state["auto"].pop(key)
+    lien = f"https://discord.com/channels/{SERVEUR}/{SALON_GAZETTE}/{auto['gz'][0]}"
+    d = next(m["dispatch"] for m in msgs if m.get("dispatch"))
+    lots = [(discord_edit, lambda c: discord_send({"content": c, "silent": True}), auto["gz"],
+             [m["content"] for m in msgs if not m.get("ping")], lambda c: {"content": c})]
+    for cle in SALLES:
+        p = d["par"].get(cle)
+        textes = rendu_salle(cle, d, lien) if p and (p["main"] or p["aussi"]) else []
+        ids = auto["salles"].get(cle, [])
+        if dispatch_pret() and (textes or ids):
+            lots.append((lambda i, c, k=cle: modifier_salle(k, i, c), lambda c, k=cle: envoyer_salle(k, c),
+                         ids, textes, lambda c: c))
+    for modifier, ajouter, ids, textes, forme in lots:
+        for i in range(max(len(ids), len(textes))):
+            try:
+                if i < len(ids):
+                    modifier(ids[i], forme(textes[i] if i < len(textes) else FIN))
+                else:
+                    ajouter(textes[i])
+            except Exception as e:  # noqa: BLE001
+                print("Amélioration impossible :", key, e)
+            time.sleep(1)
+    print("Traduction remplacée par la version française soignée :", key)
+
+
+def publier_patch(msgs, key, state, auto=False):
     """Publie le correctif dans #gazette (comme avant), puis le répartit dans les salons."""
-    premier = None
+    premier, gz = None, []
+    ENVOIS.clear()
     for msg in msgs:
         envoi = {k: v for k, v in msg.items() if k != "dispatch"}
         if msg.get("dispatch") and dispatch_pret():  # les posts de classe / métier préviennent déjà : pas de double notification
             envoi.update(roles=[], silent=True)
         mid = discord_send(envoi)
         premier = premier or mid
+        if not msg.get("ping"):
+            gz.append(mid)
         time.sleep(1)
     if not any(m.get("dispatch") for m in msgs):
         return
     if dispatch_pret():
-        n = repartir(msgs, premier if premier and not str(premier).startswith("dry-") else None, prevenir=True)
+        n = repartir(msgs, premier if premier and not str(premier).startswith("dry-") else None, prevenir=recent(key))
         state.setdefault("dispatched", []).append(key)
         print(f"Réparti dans {n} salons :", key)
+        if auto:
+            state.setdefault("auto", {})[key] = {"gz": gz, "salles": {k: list(v) for k, v in ENVOIS.items()}}
     else:  # webhooks pas encore tous en place : on le fera dès qu'ils le seront
         state.setdefault("dispatch_from", []).append({"date": [int(x) for x in key.split("-")], "gz": premier})
         print("Répartition mise de côté (webhooks incomplets) :", key)
@@ -1312,22 +1377,12 @@ def is_hotfix_like(title):
 
 
 # ---------------------------------------------------------------- principal
-def c_est_l_heure(state):
-    """Une édition par jour à 20 h. GitHub lance en avance ou en retard : on patiente, ou on passe son tour."""
-    if os.environ.get("FORCER") == "1":
-        return True
-    j = datetime.now(PARIS)
-    if state.get("derniere_edition") == j.date().isoformat():
-        print("Édition du jour déjà publiée.")
-        return False
-    attente = (j.replace(hour=HEURE_GAZETTE, minute=0, second=0, microsecond=0) - j).total_seconds()
-    if attente > 95 * 60:
-        print("Trop tôt, un prochain passage s'en chargera.")
-        return False
-    if attente > 0:
-        print(f"Attente de 20 h ({int(attente // 60)} min)")
-        time.sleep(attente)
-    return True
+def sauver(state, seen):
+    """Mémoire écrite après chaque publication : une erreur plus loin ne fait jamais republier."""
+    if DRY:
+        return
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(dict(state, seen=sorted(seen)[-500:]), f, ensure_ascii=False, indent=1)
 
 
 def main():
@@ -1335,13 +1390,8 @@ def main():
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE, encoding="utf-8") as f:
             state.update(json.load(f))
-    if not c_est_l_heure(state):
-        return
-    if datetime.now(PARIS).hour >= HEURE_GAZETTE:
-        state["derniere_edition"] = datetime.now(PARIS).date().isoformat()
-        with open(STATE_FILE, "w", encoding="utf-8") as f:  # noté tout de suite : jamais deux éditions le même soir
-            json.dump(state, f, ensure_ascii=False, indent=1)
-    EDITION["active"] = True
+    EDITION["active"] = os.environ.get("EDITION") == "1"  # publication au fil de l'eau : pas de message d'ouverture
+    PAUSE["fin"] = state.get("pause_traduction", "")
     avant_msgs, avant_dates = set(state["messages"]), set(state.get("posted_dates", []))
     seen = set(state["seen"])
     first_run = not state.get("initialized")
@@ -1453,6 +1503,7 @@ def main():
             time.sleep(1)
         state["messages"][mid] = {"kind": "blue", "url": it["url"], "title": it["title"], "title_fr": it["title_fr"],
                                   "created": it["created"], "roles": msgs[0]["roles"], "kami": []}
+        sauver(state, seen)
         print("Publié (Blizzard) :", it["title"])
         repartir_article(it["title_fr"], it["url"], "🔵 **Message de Blizzard sur le forum (en anglais, traduit dans #gazette)**")
 
@@ -1490,6 +1541,12 @@ def main():
             continue
         key = f"{date[0]}-{date[1]}"
         if key in state.get("posted_dates", []):
+            if key in state.get("auto", {}):
+                try:
+                    ameliorer(key, format_jh(date, url), state)
+                except Exception as e:  # noqa: BLE001
+                    print("Version française illisible, nouvel essai plus tard :", key, e)
+                    continue
             done.add(url)
             changed = True
             continue
@@ -1505,24 +1562,24 @@ def main():
         done.add(url)
         state.setdefault("posted_dates", []).append(key)
         changed = True
+        state["jh_done"] = sorted(done)
+        sauver(state, seen)
         print("Publié (JudgeHype) :", url)
     state["jh_done"] = sorted(done)[-300:]
     state["posted_dates"] = state.get("posted_dates", [])[-100:]
 
-    # 1 ter) secours : pas de version française après 20 h -> traduction automatique
+    # 1 ter) pas encore de version française : traduction automatique tout de suite (améliorée quand JudgeHype sort)
     for key, pend in list(state.get("pending", {}).items()):
-        since = datetime.fromisoformat(pend["since"])
-        if now - since < timedelta(hours=12):
-            continue
         it = pend["it"]
         msgs, ok = format_patch_blizzard(it)
         if not ok:
             print("Secours reporté (traduction indisponible) :", it["title"])
             continue
-        publier_patch(msgs, key, state)
+        publier_patch(msgs, key, state, auto=True)
         del state["pending"][key]
         state.setdefault("posted_dates", []).append(key)
         changed = True
+        sauver(state, seen)
         print("Publié (secours, traduction auto) :", it["title"])
 
     # 1 quater) actualités officielles Blizzard en français (raids, podcasts, nouvelles, BD…)
@@ -1549,6 +1606,7 @@ def main():
         mid = discord_send(format_blizz_news(a))
         state["messages"][mid] = {"kind": "blizzfr", "url": a["url"], "title": a["title"],
                                   "created": a["pub"], "roles": [], "kami": []}
+        sauver(state, seen)
         print("Publié (Blizzard FR) :", a["title"])
         repartir_article(a["title"], a["url"], "🔵 **Nouveau chez Blizzard**")
         time.sleep(1)
@@ -1592,6 +1650,7 @@ def main():
                 time.sleep(1)
             state["messages"][f"{mid}-{i}"] = {"kind": "kami", "url": k["link"], "title": k["title"],
                                                "created": kami_dt(k["pub"]).isoformat(), "roles": [], "kami": []}
+            sauver(state, seen)
             print("Publié (Kami Labs) :", k["title"])
             repartir_article(k["title"], k["link"], "🟠 **Nouveau chez Kami Labs**")
 
@@ -1611,6 +1670,10 @@ def main():
     state["messages"] = {k: v for k, v in state["messages"].items()
                          if datetime.fromisoformat(v["created"].replace("Z", "+00:00")) > cutoff}
     state["seen"] = sorted(seen)[-500:]
+    state["auto"] = dict(list(state.get("auto", {}).items())[-10:])
+    if PAUSE["fin"] != state.get("pause_traduction", ""):
+        state["pause_traduction"] = PAUSE["fin"]
+        changed = True
     state["kami_times"] = state["kami_times"][-200:]
     state["blue_times"] = state["blue_times"][-200:]
     if first_run:
