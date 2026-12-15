@@ -2,6 +2,7 @@
  "seen": [
   "BLIZZFR:24315647",
   "BLIZZFR:24315648",
+  "BLIZZFR:24315649",
   "BLIZZFR:24316096",
   "BLIZZFR:24316574",
   "BLIZZFR:24316981",
@@ -10,6 +11,7 @@
   "BLIZZFR:24317681",
   "BLIZZFR:24317684",
   "BLIZZFR:24317866",
+  "BLIZZFR:24319212",
   "BLIZZFR:24320506",
   "EU:639885:15",
   "EU:639885:16",
@@ -17,6 +19,7 @@
   "EU:639885:18",
   "EU:639885:19",
   "EU:639885:20",
+  "EU:639885:24",
   "EU:640100:1",
   "EU:640380:93",
   "EU:640598:1",
@@ -39,6 +42,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/biomes-wow-forever-guide/",
   "KAMI:https://kami-labs.fr/wow-forever/bonus-de-set-wow-forever-t1-modifies/",
   "KAMI:https://kami-labs.fr/wow-forever/boss-des-raids-wow-forever-podcast/",
+  "KAMI:https://kami-labs.fr/wow-forever/build-druide-farouche-pvp-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/butin-des-raids-wow-forever-reservations/",
   "KAMI:https://kami-labs.fr/wow-forever/champ-de-bataille-wow-forever-role-tank/",
   "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
@@ -48,17 +52,26 @@
   "KAMI:https://kami-labs.fr/wow-forever/correctifs-wow-forever-25-novembre-familiers/",
   "KAMI:https://kami-labs.fr/wow-forever/coups-critiques-monstres-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/course-au-world-first-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/cri-de-ralliement-pourfendeur-de-dragons-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/deblocage-des-raids-wow-forever-schema/",
   "KAMI:https://kami-labs.fr/wow-forever/druide-equilibre-wow-forever-nouveaux-talents/",
+  "KAMI:https://kami-labs.fr/wow-forever/equipement-jcj-wow-forever-niveau-68/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-passif-wow-forever-calcul/",
   "KAMI:https://kami-labs.fr/wow-forever/flacon-des-titans-oublis-patch-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/groupe-de-donjon-wow-forever-dungeon-finder/",
+  "KAMI:https://kami-labs.fr/wow-forever/guide-voile-d-hiver-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/harmonisation-onyxia-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/ion-hazzikostas-producteur-executif-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/logs-wow-forever-premiere-semaine-raids/",
+  "KAMI:https://kami-labs.fr/wow-forever/mise-a-jour-majeure-wow-forever-apres-eclipse/",
   "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-date/",
+  "KAMI:https://kami-labs.fr/wow-forever/objets-de-raid-wow-forever-renforces/",
   "KAMI:https://kami-labs.fr/wow-forever/ouverture-des-raids-wow-forever-heure/",
   "KAMI:https://kami-labs.fr/wow-forever/passe-de-celebration-wow-prix-france/",
+  "KAMI:https://kami-labs.fr/wow-forever/patch-cache-wow-forever-composants-prix-marchand/",
+  "KAMI:https://kami-labs.fr/wow-forever/patch-notes-11-decembre-soigneurs-flacons/",
+  "KAMI:https://kami-labs.fr/wow-forever/patch-notes-14-decembre-objets-de-raid/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-1er-decembre-endurance/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-25-novembre-druide-equilibre/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-4-decembre-equilibrage-classes/",
@@ -86,6 +99,7 @@
   "US:2403040:19",
   "US:2403040:20",
   "US:2403040:21",
+  "US:2403040:25",
   "US:2405161:165",
   "US:2406555:254",
   "US:2408781:174",
@@ -102,7 +116,9 @@
   "US:2438971:1",
   "US:2438971:537",
   "US:2439601:1",
-  "US:2443604:16"
+  "US:2443604:16",
+  "US:2444190:2",
+  "US:2444753:2"
  ],
  "messages": {
   "1577241813138538598": {
@@ -465,6 +481,102 @@
    "created": "2026-12-09T00:14:23.686Z",
    "roles": [],
    "kami": []
+  },
+  "1582396376254382253": {
+   "kind": "blizzfr",
+   "url": "https://news.blizzard.com/fr-fr/article/24315649/decouvrez-le-podcast-wow-forever-philosophie-de-conception-et-plus-encore",
+   "title": "Découvrez le podcast WoW: Forever – Philosophie de conception et plus encore",
+   "created": "2026-12-10T17:15:00Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582396385943359489": {
+   "kind": "blizzfr",
+   "url": "https://news.blizzard.com/fr-fr/article/24319212/explorez-les-raids-de-wow-forever-le-podcast-forever-les-gouffres-de-la-saison-3-de-midnight-et-bien-plus-encore-grace-au-resume-hebdomadaire-de-world-of-warcraft",
+   "title": "Explorez les raids de WoW: Forever, le podcast Forever, les Gouffres de la saison 3 de Midnight et bien plus encore grâce au résumé hebdomadaire de World of Warcraft",
+   "created": "2026-12-11T18:00:00Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582396495372615701-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/patch-notes-11-decembre-soigneurs-flacons/",
+   "title": "Patch WoW Forever du 11 décembre : les soigneurs buffés, flacons moins chers",
+   "created": "2026-12-12T12:33:31+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582396495372615701-1": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/patch-cache-wow-forever-composants-prix-marchand/",
+   "title": "Six composants à 50 pa : le patch caché de WoW Forever",
+   "created": "2026-12-12T15:21:53+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582396495372615701-2": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/build-druide-farouche-pvp-wow-forever/",
+   "title": "Build Druide Farouche PvP (@Spottman) WoW Forever — Talents et équipement",
+   "created": "2026-12-14T09:50:10+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582396495372615701-3": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/objets-de-raid-wow-forever-renforces/",
+   "title": "Objets de raid WoW Forever : la retouche est en ligne",
+   "created": "2026-12-15T09:50:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582396495372615701-4": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/logs-wow-forever-premiere-semaine-raids/",
+   "title": "Logs WoW Forever : le classement de la première semaine",
+   "created": "2026-12-15T09:58:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582396495372615701-5": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/equipement-jcj-wow-forever-niveau-68/",
+   "title": "Équipement JcJ WoW Forever : niveau 68 annoncé",
+   "created": "2026-12-15T10:06:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582396495372615701-6": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/guide-voile-d-hiver-wow-forever/",
+   "title": "Voile d’hiver WoW Forever : le guide des quêtes",
+   "created": "2026-12-15T10:14:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582396495372615701-7": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/mise-a-jour-majeure-wow-forever-apres-eclipse/",
+   "title": "Mise à jour majeure de WoW Forever : après Éclipse",
+   "created": "2026-12-15T10:21:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582396495372615701-8": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/cri-de-ralliement-pourfendeur-de-dragons-forever/",
+   "title": "Cri de ralliement : le buff mondial de WoW Forever",
+   "created": "2026-12-15T10:27:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582396495372615701-9": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/patch-notes-14-decembre-objets-de-raid/",
+   "title": "Patch WoW Forever du 14 décembre : 305 objets de raid renforcés",
+   "created": "2026-12-15T10:35:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -512,7 +624,17 @@
   "2026-12-07T11:48:18+00:00",
   "2026-12-07T14:30:00+00:00",
   "2026-12-07T17:00:00+00:00",
-  "2026-12-07T18:00:00+00:00"
+  "2026-12-07T18:00:00+00:00",
+  "2026-12-12T12:33:31+00:00",
+  "2026-12-12T15:21:53+00:00",
+  "2026-12-14T09:50:10+00:00",
+  "2026-12-15T09:50:00+00:00",
+  "2026-12-15T09:58:00+00:00",
+  "2026-12-15T10:06:00+00:00",
+  "2026-12-15T10:14:00+00:00",
+  "2026-12-15T10:21:00+00:00",
+  "2026-12-15T10:27:00+00:00",
+  "2026-12-15T10:35:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
@@ -563,7 +685,24 @@
   "2026-12-08T01:20:24.758Z",
   "2026-12-09T00:14:23.686Z",
   "2026-12-09T01:09:16.081Z",
-  "2026-12-09T01:10:19.760Z"
+  "2026-12-09T01:10:19.760Z",
+  "2026-12-09T20:57:15.395Z",
+  "2026-12-09T20:57:37.721Z",
+  "2026-12-09T21:04:01.762Z",
+  "2026-12-10T19:08:37.833Z",
+  "2026-12-10T19:10:48.877Z",
+  "2026-12-10T23:20:04.173Z",
+  "2026-12-10T23:24:11.423Z",
+  "2026-12-11T22:06:43.435Z",
+  "2026-12-11T22:07:06.930Z",
+  "2026-12-12T05:56:24.500Z",
+  "2026-12-12T05:57:56.775Z",
+  "2026-12-14T21:12:01.330Z",
+  "2026-12-14T21:12:21.392Z",
+  "2026-12-15T01:09:30.465Z",
+  "2026-12-15T01:11:18.583Z",
+  "2026-12-15T03:21:30.247Z",
+  "2026-12-15T03:21:35.094Z"
  ],
  "initialized": true,
  "noms_fr": {
@@ -674,9 +813,12 @@
  "jh_init": true,
  "jh_done": [
   "https://wowforever.judgehype.com/news/correctifs-du-1-decembre-2026-classes-donjons-ennemis-et-pnjs-objets-pvp-metiers-races-et-quetes-187000",
+  "https://wowforever.judgehype.com/news/correctifs-du-10-decembre-2026-classes-donjons-et-raids-ennemis-objets-et-sorts-pvp-et-quetes-187119",
   "https://wowforever.judgehype.com/news/correctifs-du-10-novembre-2026-hotel-des-ventes-classes-ennemis-et-pnjs-objets-metiers-quetes-et-monde-186802",
+  "https://wowforever.judgehype.com/news/correctifs-du-11-decembre-2026-classes-donjons-et-raids-ennemis-metiers-et-recompenses-187130",
   "https://wowforever.judgehype.com/news/correctifs-du-11-novembre-2026-classes-support-ennemis-et-pnjs-objets-metiers-quetes-et-monde-186810",
   "https://wowforever.judgehype.com/news/correctifs-du-13-novembre-2026-classes-donjons-ennemis-et-pnjs-objets-quetes-peche-et-interface-186838",
+  "https://wowforever.judgehype.com/news/correctifs-du-14-decembre-2026-classes-donjons-et-raids-objets-pnjs-quetes-et-sorts-187147",
   "https://wowforever.judgehype.com/news/correctifs-du-16-novembre-2026-campements-classes-donjons-objets-pvp-et-quetes-186858",
   "https://wowforever.judgehype.com/news/correctifs-du-17-novembre-2026-campements-classes-donjons-ennemis-et-pnjs-objets-heritage-pvp-metiers-186875",
   "https://wowforever.judgehype.com/news/correctifs-du-19-novembre-2026-campements-classes-donjons-ennemis-et-pnjs-objets-quetes-et-races-186898",
@@ -689,7 +831,10 @@
   "1-12",
   "3-12",
   "4-12",
-  "7-12"
+  "7-12",
+  "10-12",
+  "11-12",
+  "14-12"
  ],
  "pending": {
   "8-12": {
@@ -718,20 +863,6 @@
  "dispatch_from": [
   {
    "date": [
-    1,
-    12
-   ],
-   "gz": "1578301411005829231"
-  },
-  {
-   "date": [
-    3,
-    12
-   ],
-   "gz": "1578603648701825127"
-  },
-  {
-   "date": [
     4,
     12
    ],
@@ -745,5 +876,14 @@
    "gz": null
   }
  ],
- "dispatch_init": true
+ "dispatch_init": true,
+ "dispatched": [
+  "10-12",
+  "11-12",
+  "14-12",
+  "1-12",
+  "3-12"
+ ],
+ "auto": {},
+ "pause_traduction": "2026-12-15T14:42:38.147314+00:00"
 }
