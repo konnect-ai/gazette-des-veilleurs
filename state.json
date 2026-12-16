@@ -827,6 +827,7 @@
   "https://wowforever.judgehype.com/news/correctifs-du-11-novembre-2026-classes-support-ennemis-et-pnjs-objets-metiers-quetes-et-monde-186810",
   "https://wowforever.judgehype.com/news/correctifs-du-13-novembre-2026-classes-donjons-ennemis-et-pnjs-objets-quetes-peche-et-interface-186838",
   "https://wowforever.judgehype.com/news/correctifs-du-14-decembre-2026-classes-donjons-et-raids-objets-pnjs-quetes-et-sorts-187147",
+  "https://wowforever.judgehype.com/news/correctifs-du-15-decembre-2026-classes-donjons-et-raids-ennemis-objets-et-quetes-187160",
   "https://wowforever.judgehype.com/news/correctifs-du-16-novembre-2026-campements-classes-donjons-objets-pvp-et-quetes-186858",
   "https://wowforever.judgehype.com/news/correctifs-du-17-novembre-2026-campements-classes-donjons-ennemis-et-pnjs-objets-heritage-pvp-metiers-186875",
   "https://wowforever.judgehype.com/news/correctifs-du-19-novembre-2026-campements-classes-donjons-ennemis-et-pnjs-objets-quetes-et-races-186898",
@@ -842,7 +843,8 @@
   "7-12",
   "10-12",
   "11-12",
-  "14-12"
+  "14-12",
+  "15-12"
  ],
  "pending": {
   "8-12": {
@@ -860,25 +862,6 @@
     "base": "https://eu.forums.blizzard.com/en/wow",
     "date": [
      8,
-     12
-    ]
-   }
-  },
-  "15-12": {
-   "url": "https://eu.forums.blizzard.com/en/wow/t/639885/25",
-   "since": "2026-12-16T06:57:08.600887+00:00",
-   "it": {
-    "key": "EU:639885:25",
-    "region": "EU",
-    "author": "Kaivax",
-    "title": "WoW: Forever Hotfixes - December 15, 2026",
-    "created": "2026-12-15T21:52:20.831Z",
-    "topic": 639885,
-    "n": 25,
-    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/25",
-    "base": "https://eu.forums.blizzard.com/en/wow",
-    "date": [
-     15,
      12
     ]
    }
@@ -909,7 +892,8 @@
   "11-12",
   "14-12",
   "1-12",
-  "3-12"
+  "3-12",
+  "15-12"
  ],
  "auto": {},
  "pause_traduction": "2026-12-16T09:26:49.852242+00:00"
