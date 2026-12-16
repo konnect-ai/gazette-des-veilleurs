@@ -75,11 +75,13 @@
   "KAMI:https://kami-labs.fr/wow-forever/patch-cache-wow-forever-composants-prix-marchand/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-11-decembre-soigneurs-flacons/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-14-decembre-objets-de-raid/",
+  "KAMI:https://kami-labs.fr/wow-forever/patch-notes-15-decembre-raids-soigneurs/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-1er-decembre-endurance/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-25-novembre-druide-equilibre/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-4-decembre-equilibrage-classes/",
   "KAMI:https://kami-labs.fr/wow-forever/pierres-de-rencontre-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/players-voice-game-awards-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/porte-des-profondeurs-des-saisons-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/profondeurs-des-saisons-wow-forever-reputation/",
   "KAMI:https://kami-labs.fr/wow-forever/quatre-semaines-wow-forever-chiffres/",
   "KAMI:https://kami-labs.fr/wow-forever/raid-pirate-wow-forever-teaser/",
@@ -92,6 +94,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/talents-d-heritage-mort-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/temps-de-jeu-wow-forever-bug-achat/",
   "KAMI:https://kami-labs.fr/wow-forever/totem-furie-des-vents-correctif-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/umbrinoth-boss-cache-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/vallee-d-alterac-rush-general-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/voile-d-hiver-wow-forever/",
   "US:2403040:14",
@@ -597,6 +600,30 @@
    "created": "2026-12-16T18:35:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1582831335108513976-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/porte-des-profondeurs-des-saisons-wow-forever/",
+   "title": "Profondeurs des Saisons : ouvrir la porte des derniers boss",
+   "created": "2026-12-16T18:36:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582831348618367178-1": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/umbrinoth-boss-cache-wow-forever/",
+   "title": "Umbrinoth : le boss caché de WoW Forever est tombé",
+   "created": "2026-12-16T18:37:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582831360349970536-2": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/patch-notes-15-decembre-raids-soigneurs/",
+   "title": "Patch WoW Forever du 15 décembre : raids allégés, soigneurs buffés",
+   "created": "2026-12-16T18:38:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -655,7 +682,10 @@
   "2026-12-15T10:21:00+00:00",
   "2026-12-15T10:27:00+00:00",
   "2026-12-15T10:35:00+00:00",
-  "2026-12-16T18:35:00+00:00"
+  "2026-12-16T18:35:00+00:00",
+  "2026-12-16T18:36:00+00:00",
+  "2026-12-16T18:37:00+00:00",
+  "2026-12-16T18:38:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
@@ -915,5 +945,5 @@
   "15-12"
  ],
  "auto": {},
- "pause_traduction": "2026-12-16T18:39:33.284657+00:00"
+ "pause_traduction": "2026-12-16T19:31:22.277646+00:00"
 }
