@@ -64,6 +64,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/course-au-world-first-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/cri-de-ralliement-pourfendeur-de-dragons-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/deblocage-des-raids-wow-forever-schema/",
+  "KAMI:https://kami-labs.fr/wow-forever/derniers-boss-des-profondeurs-des-saisons-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/druide-equilibre-wow-forever-nouveaux-talents/",
   "KAMI:https://kami-labs.fr/wow-forever/equipement-jcj-wow-forever-niveau-68/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
@@ -767,6 +768,14 @@
    "created": "2026-12-16T02:13:33.688Z",
    "roles": [],
    "kami": []
+  },
+  "1582853120894042255-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/derniers-boss-des-profondeurs-des-saisons-wow-forever/",
+   "title": "Les 3 derniers boss des profondeurs des Saisons expliqués",
+   "created": "2026-12-16T20:05:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -828,7 +837,8 @@
   "2026-12-16T18:35:00+00:00",
   "2026-12-16T18:36:00+00:00",
   "2026-12-16T18:37:00+00:00",
-  "2026-12-16T18:38:00+00:00"
+  "2026-12-16T18:38:00+00:00",
+  "2026-12-16T20:05:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
