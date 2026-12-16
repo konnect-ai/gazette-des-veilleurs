@@ -40,6 +40,14 @@
   "EU:648194:1",
   "EU:648194:197",
   "EU:648322:1",
+  "EU:649853:1",
+  "EU:649917:1",
+  "EU:650246:1",
+  "EU:650282:149",
+  "EU:650314:2",
+  "EU:650468:66",
+  "EU:651478:1",
+  "EU:651499:1",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/biomes-wow-forever-guide/",
   "KAMI:https://kami-labs.fr/wow-forever/bonus-de-set-wow-forever-t1-modifies/",
@@ -123,9 +131,18 @@
   "US:2438971:1",
   "US:2438971:537",
   "US:2439601:1",
+  "US:2443444:53",
   "US:2443604:16",
   "US:2444190:2",
-  "US:2444753:2"
+  "US:2444753:2",
+  "US:2446059:1",
+  "US:2446356:1",
+  "US:2447585:1",
+  "US:2447823:389",
+  "US:2447984:2",
+  "US:2450860:2",
+  "US:2452142:1",
+  "US:2452302:1"
  ],
  "messages": {
   "1577241813138538598": {
@@ -624,6 +641,132 @@
    "created": "2026-12-16T18:38:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1582844270149111819": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2443444/53",
+   "title": "Character Gone",
+   "title_fr": "Personnage disparu",
+   "created": "2026-12-09T21:04:01.762Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844287517982763": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2446059/1",
+   "title": "The WoW Forever Podcast: Episode 10 - Game Design and Development Philosophy",
+   "title_fr": "Le podcast WoW Forever : Épisode 10 - Philosophie de conception et de développement de jeux",
+   "created": "2026-12-10T19:08:37.833Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844372876271877": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2446356/1",
+   "title": "WoW Forever Raid Adjustments – December 10",
+   "title_fr": "Ajustements du raid WoW Forever – 10 décembre",
+   "created": "2026-12-10T23:20:04.173Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844424457560158": {
+   "kind": "blue",
+   "url": "https://eu.forums.blizzard.com/en/wow/t/649917/1",
+   "title": "WoW Forever Raid Adjustments – 10 December",
+   "title_fr": "Ajustements du raid WoW Forever – 10 décembre",
+   "created": "2026-12-10T23:24:11.423Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844525997596834": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2447585/1",
+   "title": "Adjustments to Consumables are Now Live - December 11",
+   "title_fr": "Les ajustements des consommables sont désormais en ligne - 11 décembre",
+   "created": "2026-12-11T22:06:43.435Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844560323903632": {
+   "kind": "blue",
+   "url": "https://eu.forums.blizzard.com/en/wow/t/650246/1",
+   "title": "Adjustments to Consumables are Now Live - 11 December",
+   "title_fr": "Les ajustements des consommables sont désormais en ligne - 11 décembre",
+   "created": "2026-12-11T22:07:06.930Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844613872451726": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2447984/2",
+   "title": "WoW Forever Class Tuning Incoming - December 15",
+   "title_fr": "WoW Forever Class Tuning à venir – 15 décembre",
+   "created": "2026-12-12T05:56:24.500Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844639495323659": {
+   "kind": "blue",
+   "url": "https://eu.forums.blizzard.com/en/wow/t/650314/2",
+   "title": "WoW Forever Class Tuning Incoming - 16 December",
+   "title_fr": "WoW Forever Class Tuning à venir - 16 décembre",
+   "created": "2026-12-12T05:57:56.775Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844686094311594": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2447823/389",
+   "title": "WoW Forever Raid Items Update Incoming",
+   "title_fr": "Mise à jour des objets de raid WoW Forever à venir",
+   "created": "2026-12-14T21:12:01.330Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844717048008796": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2450860/2",
+   "title": "Is PvP Gear going to be updated as well?",
+   "title_fr": "L'équipement PvP sera-t-il également mis à jour ?",
+   "created": "2026-12-15T03:21:30.247Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844729593303112": {
+   "kind": "blue",
+   "url": "https://eu.forums.blizzard.com/en/wow/t/650468/66",
+   "title": "PVP Gear also needs to get buffed accordingly",
+   "title_fr": "L'équipement PVP doit également être amélioré en conséquence",
+   "created": "2026-12-15T03:21:35.094Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844755564568576": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2452142/1",
+   "title": "The WoW Forever Patch 1.60.2 Public Test Realm",
+   "title_fr": "Le domaine de test public de WoW Forever Patch 1.60.2",
+   "created": "2026-12-16T00:04:43.476Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844782080819293": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2452302/1",
+   "title": "WoW: Forever Additional Raid Adjustments - December 16",
+   "title_fr": "WoW : Ajustements supplémentaires du raid pour toujours – 16 décembre",
+   "created": "2026-12-16T02:13:28.609Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582844815979061403": {
+   "kind": "blue",
+   "url": "https://eu.forums.blizzard.com/en/wow/t/651499/1",
+   "title": "WoW: Forever Additional Raid Adjustments - 16 December",
+   "title_fr": "WoW : Ajustements supplémentaires du raid pour toujours – 16 décembre",
+   "created": "2026-12-16T02:13:33.688Z",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -865,7 +1008,149 @@
   "Frenzied Black Drake": "Drake noir frénétique",
   "Taste of Flame": null,
   "Badlands Reagent Run": "Les réactifs des Terres ingrates",
-  "Buzzard Gizzards": null
+  "Buzzard Gizzards": null,
+  "Character Gone": null,
+  "Forever Podcast": null,
+  "Game Design": null,
+  "Development Philosophy": null,
+  "Barrow Deeps": null,
+  "Hyjal Summit": null,
+  "Upper Blackrock Spire": null,
+  "Shaper's Terrace": null,
+  "Deepfrost Webspinner": null,
+  "Poison Spray": "Jet de poison",
+  "Deepfrost Matriarch": null,
+  "Poison Charge": "Charge empoisonnée",
+  "Deepscar Wendigo": null,
+  "Frost Breath": "Souffle de givre",
+  "Deepscar Brute": null,
+  "War Stomp": "Choc martial",
+  "Deepscar Hunter's Rend Flesh": null,
+  "Stalagmite Upheaval": null,
+  "Khalith the Dreadspinner": null,
+  "Broodweaver Arrax": null,
+  "Ruinous Blight": null,
+  "Geode Pulse": null,
+  "Elder Tangleclaw": null,
+  "Crushing Waters": null,
+  "Well of Sorrow": null,
+  "Power Overwhelming": "Puissance accablante",
+  "Corrupted Tears": "Larmes corrompues",
+  "Snow Giant Frostbolt Volley": null,
+  "Snow Giant Frost Nova": null,
+  "Lost Battalion": null,
+  "Chaotic Attack": null,
+  "Phasic Rend": null,
+  "Old Gloomlurker": null,
+  "Forgotten Horrors": null,
+  "Forever Raid Adjustments": null,
+  "Gruesome Wail": "Complainte horrible",
+  "Elder Minderel": null,
+  "Elder Minderel's": null,
+  "Ancient of Decay": null,
+  "Boiling Scream": "Cri bouillant",
+  "Anara Chillwind": null,
+  "Winterfall Firewater": "Eau de feu des Tombe-hiver",
+  "Distilled Firewater": "Eau-de-feu distillée",
+  "Stonescale Oil": "Huile de pierre-écaille",
+  "Flask of Distilled Wisdom": "Flacon de sagesse distillée",
+  "Flask of Supreme Power": "Flacon de pouvoir suprême",
+  "Mountain Silversage": "Sauge-argent des montagnes",
+  "Flask of Chromatic Resistance": "Flacon de résistance chromatique",
+  "Greater Mageblood Elixir": "Élixir magesang supérieur",
+  "Elixir of Ferocity": "Élixir de férocité",
+  "Elixir of Cunning": "Élixir de ruse",
+  "Elixir of Sages": "Élixir des sages",
+  "Crystal Vial": "Fiole de cristal",
+  "Imbued Vial": "Fiole imprégnée",
+  "Elixir of Shadow Power": "Elixir de Puissance de l'ombre",
+  "Ghost Mushroom": "Champignon fantôme",
+  "Greater Arcane Elixir": "Elixir des arcanes supérieur",
+  "Elixir of Nature Power": "Élixir de puissance de la nature",
+  "Golden Sansam": "Sansam doré",
+  "Elixir of Wicked Regeneration": "Élixir de régénération maudite",
+  "Elixir of Greater Spirit": "Élixir d’Esprit supérieur",
+  "Greater Cleric": null,
+  "Elixir of Greater Fortitude": "Élixir de robustesse supérieure",
+  "Major Mana Potion": "Potion de mana majeure",
+  "Superior Mana Potion": "Potion de mana excellente",
+  "Mighty Rage Potion": "Potion de rage puissante",
+  "Major Mender": null,
+  "Major Frenzy Potion": "Potion de frénésie majeure",
+  "Major Spellblasting Potion": "Potion d’explosion de sorts majeure",
+  "Damaged Undermine Supply Crate": "Caisse de fournitures de Terremine endommagée",
+  "Dark Rune": "Rune ténébreuse",
+  "Now Live": null,
+  "Death Lotus": "Lotus mortifère",
+  "Raw Winter Squid": "Calmar hivernal cru",
+  "Stonescale Eel": "Anguille pierre-écaille",
+  "Devilsaur Leather": "Cuir de diablosaure",
+  "Huge Emerald": "Énorme émeraude",
+  "Spearing Strike": "Frappe transperçante",
+  "Power Word": null,
+  "Critical Strike": "Coup critique",
+  "Iron Will": "Volonté de fer",
+  "Forever Class Tuning Incoming": null,
+  "Forever Raid Items Update Incoming": null,
+  "Adjusting Rank": null,
+  "High Warlord": null,
+  "Grand Marshal": null,
+  "Forever Patch": null,
+  "Public Test Realm": null,
+  "Forever Development Team": null,
+  "Forever Additional Raid Adjustments": null,
+  "Ranged Hit Chance": null,
+  "All Pet Base Health": null,
+  "All Pet Health Scaling": null,
+  "Iceblade Hacker": "Trancheuse glaciale",
+  "Warblade of Caer Darrow": "Lame de guerre de Caer Darrow",
+  "Dreadfrost Saber": null,
+  "Defias Enforcer": null,
+  "Revelation Enchant": null,
+  "Whipper Root Tuber": "Tubercule de navetille",
+  "Enriched Manna Biscuit": "Biscuit enrichi en manne",
+  "Alterac Manna Biscuit": "Biscuit enrichi en manne d'Alterac",
+  "Lesser Arcanum of Constitution Health": null,
+  "Ankh of Life": "Ankh de vie",
+  "Major Recombobulator": "Recombobulateur majeur",
+  "Minor Recombobulator": "Recombobulateur mineur",
+  "Orb of Noh": null,
+  "Orb of Dar": null,
+  "Arena Grand Master": "Grand maître de l'arène",
+  "Red Flight": "Vol rouge",
+  "Talisman of Arathor": "Talisman d'Arathor",
+  "Gnomish Harm Prevention Belt": "Ceinture de prévention gnome",
+  "Blazing Emblem": "Emblème flamboyant",
+  "Crystal Restore": "Cristal de restauration",
+  "Night Dragon": null,
+  "Razorlash Root": "Racine de Tranchefouet",
+  "Restoring Balm": "Baume de restauration",
+  "Marcy Baker": "Marcy Fournier",
+  "Shipping Label": "Étiquette d’envoi",
+  "Waylaid Crates": null,
+  "Sealed Journeyman Writ": null,
+  "Special Deliveries": null,
+  "Sealed Journeyman": null,
+  "Artisan Writ": null,
+  "Wool Cloth": "Etoffe de laine",
+  "Silk Cloth": "Etoffe de soie",
+  "Mageweave Cloth": "Etoffe de tisse-mage",
+  "Golden Power Cores": null,
+  "Forged Delivery Receipts": null,
+  "Gyrofreeze Ice Reflector": "Réflectoglace gyrogivre",
+  "Xizzer Fizzbolt": "Xizzer Fizzbolt",
+  "Stormshroud Pants": "Pantalon tempétueux",
+  "Leonard Porter": "Leonard Porter",
+  "Werg Thickblade": "Werg Thickblade",
+  "Mooncloth Boots": "Bottes en étoffe lunaire",
+  "Sacred Cloth": "Le vêtement sacré",
+  "More Valuable Than Gold": "Plus précieux que l’or",
+  "Danitha Morr": "Danitha Morr",
+  "Symbol of Life": "Symbole de vie",
+  "Bandarion Keep": "La forteresse de Bandarion",
+  "Moonsilver Blade": "Lame de sélénargent",
+  "Old Fire-": null,
+  "Tarren Mill": null
  },
  "jh_init": true,
  "jh_done": [
@@ -893,29 +1178,10 @@
   "10-12",
   "11-12",
   "14-12",
-  "15-12"
+  "15-12",
+  "8-12"
  ],
- "pending": {
-  "8-12": {
-   "url": "https://eu.forums.blizzard.com/en/wow/t/639885/20",
-   "since": "2026-12-09T01:11:00.623344+00:00",
-   "it": {
-    "key": "EU:639885:20",
-    "region": "EU",
-    "author": "Kaivax",
-    "title": "WoW: Forever Hotfixes - December 8, 2026",
-    "created": "2026-12-09T01:10:19.760Z",
-    "topic": 639885,
-    "n": 20,
-    "url": "https://eu.forums.blizzard.com/en/wow/t/639885/20",
-    "base": "https://eu.forums.blizzard.com/en/wow",
-    "date": [
-     8,
-     12
-    ]
-   }
-  }
- },
+ "pending": {},
  "rewrite": {},
  "rewrite_from": [],
  "blizz_news_init": true,
@@ -942,8 +1208,79 @@
   "14-12",
   "1-12",
   "3-12",
-  "15-12"
+  "15-12",
+  "8-12"
  ],
- "auto": {},
+ "auto": {
+  "8-12": {
+   "gz": [
+    "1582845175917576333",
+    "1582845181164781755",
+    "1582845186818711654",
+    "1582845193525137469",
+    "1582845199397167316",
+    "1582845204594032701"
+   ],
+   "salles": {
+    "Paladin": [
+     "1582845217902432289"
+    ],
+    "Chasseur": [
+     "1582845223526990026"
+    ],
+    "Démoniste": [
+     "1582845228749160589"
+    ],
+    "alchimie": [
+     "1582845236126945486",
+     "1582845242573328669"
+    ],
+    "forge": [
+     "1582845247736774698",
+     "1582845253185183795"
+    ],
+    "enchantement": [
+     "1582845260839518461",
+     "1582845266145316895"
+    ],
+    "ingenierie": [
+     "1582845271346516040",
+     "1582845276291604511"
+    ],
+    "herboristerie": [
+     "1582845281299333281",
+     "1582845286261325879"
+    ],
+    "cuir": [
+     "1582845291734769849",
+     "1582845296793223211"
+    ],
+    "minage": [
+     "1582845303709503489",
+     "1582845309342453792"
+    ],
+    "depecage": [
+     "1582845314514165913",
+     "1582845318989357289"
+    ],
+    "couture": [
+     "1582845324555329656",
+     "1582845330205188189"
+    ],
+    "cuisine": [
+     "1582845336727199878",
+     "1582845341785530483"
+    ],
+    "peche": [
+     "1582845348911653056",
+     "1582845355173613598"
+    ],
+    "secourisme": [
+     "1582845361129529396",
+     "1582845366553026591"
+    ]
+   }
+  }
+ },
  "pause_traduction": "2026-12-16T19:31:22.277646+00:00"
 }
