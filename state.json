@@ -11,6 +11,7 @@
   "BLIZZFR:24317681",
   "BLIZZFR:24317684",
   "BLIZZFR:24317866",
+  "BLIZZFR:24319210",
   "BLIZZFR:24319212",
   "BLIZZFR:24320506",
   "EU:639885:15",
@@ -577,6 +578,14 @@
    "url": "https://kami-labs.fr/wow-forever/patch-notes-14-decembre-objets-de-raid/",
    "title": "Patch WoW Forever du 14 décembre : 305 objets de raid renforcés",
    "created": "2026-12-15T10:35:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1582820846811222097": {
+   "kind": "blizzfr",
+   "url": "https://news.blizzard.com/fr-fr/article/24319210/lensemble-de-regles-extreme-de-world-of-warcraft-forever-sort-le-5-fevrier",
+   "title": "L’ensemble de règles Extrême de World of Warcraft: Forever sort le 5 février",
+   "created": "2026-12-16T18:00:00Z",
    "roles": [],
    "kami": []
   }
