@@ -48,6 +48,8 @@
   "EU:650468:66",
   "EU:651478:1",
   "EU:651499:1",
+  "EU:651739:4",
+  "EU:651768:1",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/biomes-wow-forever-guide/",
   "KAMI:https://kami-labs.fr/wow-forever/bonus-de-set-wow-forever-t1-modifies/",
@@ -142,8 +144,11 @@
   "US:2447823:389",
   "US:2447984:2",
   "US:2450860:2",
+  "US:2452040:25",
   "US:2452142:1",
-  "US:2452302:1"
+  "US:2452302:1",
+  "US:2452857:2",
+  "US:2453136:1"
  ],
  "messages": {
   "1577241813138538598": {
@@ -776,6 +781,33 @@
    "created": "2026-12-16T20:05:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1582909524375765075": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2453136/1",
+   "title": "PTR Patch 1.60.2 Development Notes",
+   "title_fr": "Notes de développement du patch 1.60.2 du PTR",
+   "created": "2026-12-16T21:18:34.986Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582909561839550617": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2452040/25",
+   "title": "Weekly Raid lockout hasn't reset yet",
+   "title_fr": "Le verrouillage du raid hebdomadaire n'a pas encore été réinitialisé",
+   "created": "2026-12-16T23:49:15.699Z",
+   "roles": [],
+   "kami": []
+  },
+  "1582909579451306017": {
+   "kind": "blue",
+   "url": "https://eu.forums.blizzard.com/en/wow/t/651739/4",
+   "title": "Raid lockouts didnt reset after last maintenance",
+   "title_fr": "Les verrouillages de raid n'ont pas été réinitialisés après la dernière maintenance",
+   "created": "2026-12-16T23:50:56.903Z",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -912,7 +944,12 @@
   "2026-12-16T00:04:43.476Z",
   "2026-12-16T00:07:23.068Z",
   "2026-12-16T02:13:28.609Z",
-  "2026-12-16T02:13:33.688Z"
+  "2026-12-16T02:13:33.688Z",
+  "2026-12-16T21:18:34.986Z",
+  "2026-12-16T21:20:06.583Z",
+  "2026-12-16T23:44:58.390Z",
+  "2026-12-16T23:49:15.699Z",
+  "2026-12-16T23:50:56.903Z"
  ],
  "initialized": true,
  "noms_fr": {
@@ -1160,7 +1197,10 @@
   "Bandarion Keep": "La forteresse de Bandarion",
   "Moonsilver Blade": "Lame de sélénargent",
   "Old Fire-": null,
-  "Tarren Mill": null
+  "Tarren Mill": null,
+  "Development Notes": null,
+  "Group Finder": null,
+  "Weekly Raid": null
  },
  "jh_init": true,
  "jh_done": [
