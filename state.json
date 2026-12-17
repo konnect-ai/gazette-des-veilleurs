@@ -56,6 +56,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/bonus-de-set-wow-forever-t1-modifies/",
   "KAMI:https://kami-labs.fr/wow-forever/boss-des-raids-wow-forever-podcast/",
   "KAMI:https://kami-labs.fr/wow-forever/build-druide-farouche-pvp-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/butin-des-derniers-boss-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/butin-des-raids-wow-forever-reservations/",
   "KAMI:https://kami-labs.fr/wow-forever/champ-de-bataille-wow-forever-role-tank/",
   "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
@@ -103,6 +104,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/region-bloquee-wow-forever-latence/",
   "KAMI:https://kami-labs.fr/wow-forever/reputation-factions-marchandes-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/restedxp-mise-a-jour-50-60-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/sac-de-22-places-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/taille-des-raids-wow-forever-depart-de-joueurs/",
   "KAMI:https://kami-labs.fr/wow-forever/talents-caches-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/talents-d-heritage-mort-wow-forever/",
@@ -841,6 +843,22 @@
    "created": "2026-12-17T18:32:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1583193097150398597-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/sac-de-22-places-wow-forever/",
+   "title": "Sac de 22 places WoW Forever : la récompense d’Hyjal",
+   "created": "2026-12-17T18:37:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1583193111042203730-1": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/butin-des-derniers-boss-wow-forever/",
+   "title": "Butin des derniers boss de WoW Forever : les jetons",
+   "created": "2026-12-17T18:42:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -906,7 +924,9 @@
   "2026-12-16T20:05:00+00:00",
   "2026-12-17T14:07:00+00:00",
   "2026-12-17T18:29:00+00:00",
-  "2026-12-17T18:32:00+00:00"
+  "2026-12-17T18:32:00+00:00",
+  "2026-12-17T18:37:00+00:00",
+  "2026-12-17T18:42:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
