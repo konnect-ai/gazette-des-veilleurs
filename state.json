@@ -88,6 +88,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-11-decembre-soigneurs-flacons/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-14-decembre-objets-de-raid/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-15-decembre-raids-soigneurs/",
+  "KAMI:https://kami-labs.fr/wow-forever/patch-notes-16-decembre-nerfs-raids/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-1er-decembre-endurance/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-25-novembre-druide-equilibre/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-4-decembre-equilibrage-classes/",
@@ -814,6 +815,14 @@
    "created": "2026-12-16T23:50:56.903Z",
    "roles": [],
    "kami": []
+  },
+  "1583124201332678677-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/patch-notes-16-decembre-nerfs-raids/",
+   "title": "Patch WoW Forever du 16 décembre : le roi sauvage perd 40 % de vie, pas 60 %",
+   "created": "2026-12-17T14:07:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -876,7 +885,8 @@
   "2026-12-16T18:36:00+00:00",
   "2026-12-16T18:37:00+00:00",
   "2026-12-16T18:38:00+00:00",
-  "2026-12-16T20:05:00+00:00"
+  "2026-12-16T20:05:00+00:00",
+  "2026-12-17T14:07:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
