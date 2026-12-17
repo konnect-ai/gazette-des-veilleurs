@@ -73,6 +73,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/equipement-jcj-wow-forever-niveau-68/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-passif-wow-forever-calcul/",
+  "KAMI:https://kami-labs.fr/wow-forever/files-d-attente-jcj-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/flacon-des-titans-oublis-patch-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/groupe-de-donjon-wow-forever-dungeon-finder/",
   "KAMI:https://kami-labs.fr/wow-forever/guide-voile-d-hiver-wow-forever/",
@@ -859,6 +860,14 @@
    "created": "2026-12-17T18:42:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1583200843321057501-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/files-d-attente-jcj-wow-forever/",
+   "title": "Files d’attente JcJ de WoW Forever : 3 h seul, 5 min à cinq",
+   "created": "2026-12-17T19:09:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -926,7 +935,8 @@
   "2026-12-17T18:29:00+00:00",
   "2026-12-17T18:32:00+00:00",
   "2026-12-17T18:37:00+00:00",
-  "2026-12-17T18:42:00+00:00"
+  "2026-12-17T18:42:00+00:00",
+  "2026-12-17T19:09:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
