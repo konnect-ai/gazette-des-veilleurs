@@ -22,6 +22,7 @@
   "EU:639885:20",
   "EU:639885:24",
   "EU:639885:25",
+  "EU:639885:26",
   "EU:640100:1",
   "EU:640380:93",
   "EU:640598:1",
@@ -118,6 +119,7 @@
   "US:2403040:21",
   "US:2403040:25",
   "US:2403040:26",
+  "US:2403040:27",
   "US:2405161:165",
   "US:2406555:254",
   "US:2408781:174",
@@ -957,7 +959,9 @@
   "2026-12-16T23:44:44.105Z",
   "2026-12-16T23:45:13.141Z",
   "2026-12-16T23:45:27.661Z",
-  "2026-12-16T23:45:47.354Z"
+  "2026-12-16T23:45:47.354Z",
+  "2026-12-17T01:45:41.221Z",
+  "2026-12-17T01:47:28.146Z"
  ],
  "initialized": true,
  "noms_fr": {
@@ -1208,7 +1212,29 @@
   "Tarren Mill": null,
   "Development Notes": null,
   "Group Finder": null,
-  "Weekly Raid": null
+  "Weekly Raid": null,
+  "Fury Warrior Enrage": null,
+  "Barrow Deeps\nAll": null,
+  "Crystal Revenants": null,
+  "Blackmaw Totemics": null,
+  "Fire Nova": "Nova de feu",
+  "Legashi Satyrs": null,
+  "Hungering Felhounds": null,
+  "Khalith\nHealth of Khalith the Dreadspinner": null,
+  "Health of Broodweaver Arrax": null,
+  "Dreadful Pierce": null,
+  "Reduced Amethrax": null,
+  "Jagged Wounds": null,
+  "Unstable Amethyst Periodic Damage": null,
+  "Crystal Breaker": null,
+  "Elder Tangleclaw\nReduced": null,
+  "Reduced Elder Tangleclaw": null,
+  "Reduced the Raging Rumblers": null,
+  "Well of Sorrow\nIncreased the Well of Sorrow": null,
+  "Merciless Flood": null,
+  "Passion Nova": null,
+  "Out With": null,
+  "Ruinic Tempest": null
  },
  "jh_init": true,
  "jh_done": [
@@ -1237,7 +1263,8 @@
   "11-12",
   "14-12",
   "15-12",
-  "8-12"
+  "8-12",
+  "16-12"
  ],
  "pending": {},
  "rewrite": {},
@@ -1267,7 +1294,8 @@
   "1-12",
   "3-12",
   "15-12",
-  "8-12"
+  "8-12",
+  "16-12"
  ],
  "auto": {
   "8-12": {
@@ -1336,6 +1364,32 @@
     "secourisme": [
      "1582845361129529396",
      "1582845366553026591"
+    ]
+   }
+  },
+  "16-12": {
+   "gz": [
+    "1582938364154224712",
+    "1582938369556750519",
+    "1582938374975520809",
+    "1582938380528910377",
+    "1582938385876787221",
+    "1582938391731900427",
+    "1582938398438461557",
+    "1582938404390183033",
+    "1582938410606272634"
+   ],
+   "salles": {
+    "Guerrier": [
+     "1582938421779898510"
+    ],
+    "Druide": [
+     "1582938427383615573",
+     "1582938432882081795",
+     "1582938438393405653",
+     "1582938443779022879",
+     "1582938449739251885",
+     "1582938456982814801"
     ]
    }
   }
