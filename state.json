@@ -79,6 +79,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/ion-hazzikostas-producteur-executif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/logs-wow-forever-premiere-semaine-raids/",
   "KAMI:https://kami-labs.fr/wow-forever/mise-a-jour-majeure-wow-forever-apres-eclipse/",
+  "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-5-fevrier/",
   "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-date/",
   "KAMI:https://kami-labs.fr/wow-forever/nerf-des-boss-de-raid-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/objets-de-raid-wow-forever-renforces/",
@@ -109,6 +110,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/totem-furie-des-vents-correctif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/umbrinoth-boss-cache-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/vallee-d-alterac-rush-general-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/verrous-de-raid-wow-forever-ddos/",
   "KAMI:https://kami-labs.fr/wow-forever/voile-d-hiver-wow-forever/",
   "US:2403040:14",
   "US:2403040:15",
@@ -823,6 +825,22 @@
    "created": "2026-12-17T14:07:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1583190494798815265-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/verrous-de-raid-wow-forever-ddos/",
+   "title": "Verrous de raid WoW Forever : bug d’affichage, dit Blizzard",
+   "created": "2026-12-17T18:29:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1583190507872587788-1": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-5-fevrier/",
+   "title": "Mode Hardcore de WoW Forever : ouverture le 5 février",
+   "created": "2026-12-17T18:32:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -886,7 +904,9 @@
   "2026-12-16T18:37:00+00:00",
   "2026-12-16T18:38:00+00:00",
   "2026-12-16T20:05:00+00:00",
-  "2026-12-17T14:07:00+00:00"
+  "2026-12-17T14:07:00+00:00",
+  "2026-12-17T18:29:00+00:00",
+  "2026-12-17T18:32:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
