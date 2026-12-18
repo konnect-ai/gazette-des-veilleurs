@@ -162,7 +162,8 @@
   "US:2452857:2",
   "US:2452872:2",
   "US:2452892:2",
-  "US:2453136:1"
+  "US:2453136:1",
+  "US:2454732:8"
  ],
  "messages": {
   "1577241813138538598": {
@@ -870,6 +871,15 @@
    "created": "2026-12-17T19:09:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1583556792716107918": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2454732/8",
+   "title": "Please change campfire buffs to not get wiped out by blessing of kings",
+   "title_fr": "S'il vous plaît, changez les amateurs de feu de camp pour ne pas être anéanti par la bénédiction des rois.",
+   "created": "2026-12-18T18:30:23.556Z",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1025,7 +1035,8 @@
   "2026-12-17T01:45:41.221Z",
   "2026-12-17T01:47:28.146Z",
   "2026-12-18T01:04:17.609Z",
-  "2026-12-18T01:07:36.872Z"
+  "2026-12-18T01:07:36.872Z",
+  "2026-12-18T18:30:23.556Z"
  ],
  "initialized": true,
  "noms_fr": {
@@ -1325,7 +1336,8 @@
   "Classic Anniversary": null,
   "Black Lotus": "Lotus noir",
   "Season of Discovery": null,
-  "Soaring Pamplona": "Pamplona d’envergure"
+  "Soaring Pamplona": "Pamplona d’envergure",
+  "Mana Well": "Puits de mana"
  },
  "jh_init": true,
  "jh_done": [
