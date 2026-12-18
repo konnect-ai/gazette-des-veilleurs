@@ -13,6 +13,7 @@
   "BLIZZFR:24317866",
   "BLIZZFR:24319210",
   "BLIZZFR:24319212",
+  "BLIZZFR:24319213",
   "BLIZZFR:24320506",
   "EU:639885:15",
   "EU:639885:16",
@@ -878,6 +879,14 @@
    "title": "Please change campfire buffs to not get wiped out by blessing of kings",
    "title_fr": "S'il vous plaît, changez les amateurs de feu de camp pour ne pas être anéanti par la bénédiction des rois.",
    "created": "2026-12-18T18:30:23.556Z",
+   "roles": [],
+   "kami": []
+  },
+  "1583559390571659325": {
+   "kind": "blizzfr",
+   "url": "https://news.blizzard.com/fr-fr/article/24319213/larrivee-de-lensemble-de-regles-extreme-dans-wow-forever-saison-2-de-midnight-la-mise-a-jour-eclipse-et-bien-plus-encore-dans-le-resume-hebdomadaire-de-world-of-warcraft",
+   "title": "L’arrivée de l’ensemble de règles Extrême dans WoW: Forever, saison 2 de Midnight, la mise à jour Éclipse et bien plus encore dans le résumé hebdomadaire de World of Warcraft",
+   "created": "2026-12-18T18:00:00Z",
    "roles": [],
    "kami": []
   }
