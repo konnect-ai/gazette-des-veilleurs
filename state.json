@@ -23,6 +23,7 @@
   "EU:639885:24",
   "EU:639885:25",
   "EU:639885:26",
+  "EU:639885:27",
   "EU:640100:1",
   "EU:640380:93",
   "EU:640598:1",
@@ -126,6 +127,7 @@
   "US:2403040:25",
   "US:2403040:26",
   "US:2403040:27",
+  "US:2403040:28",
   "US:2405161:165",
   "US:2406555:254",
   "US:2408781:174",
@@ -1021,7 +1023,9 @@
   "2026-12-16T23:45:27.661Z",
   "2026-12-16T23:45:47.354Z",
   "2026-12-17T01:45:41.221Z",
-  "2026-12-17T01:47:28.146Z"
+  "2026-12-17T01:47:28.146Z",
+  "2026-12-18T01:04:17.609Z",
+  "2026-12-18T01:07:36.872Z"
  ],
  "initialized": true,
  "noms_fr": {
@@ -1294,7 +1298,34 @@
   "Merciless Flood": null,
   "Passion Nova": null,
   "Out With": null,
-  "Ruinic Tempest": null
+  "Ruinic Tempest": null,
+  "Camp Chair": "Chaise du camp",
+  "Arcane Wrath": "Colère des arcanes",
+  "Arcane Subtlety": "Subtilité des arcanes",
+  "Barrow Deeps\nPlayers": null,
+  "Fallen Warden": null,
+  "Mount Hyjal": null,
+  "Legacy Point": null,
+  "Hyjal Summit\nElder Minderel\nHealing": null,
+  "Council of Thorns\nThe Council of Thorns": null,
+  "Emerald Antechamber": null,
+  "Anara Chillwind\nAnara Chillwind": null,
+  "Crushing Brambles": "Ronces écrasantes",
+  "Wild King\nYesterday": null,
+  "Wild King": null,
+  "Holidays\nThe Feast of Winter": null,
+  "Veil\nRed Winter Hat": null,
+  "Green Winter Hat": "Chapeau d'hiver vert",
+  "Winter Revelers": null,
+  "Dead Winter Revelers": null,
+  "Darkmoon Card": null,
+  "Venomhide Ravasaur": "Ravasaure peau-de-venin",
+  "Raptor Riding": "Monte de raptor",
+  "Winterspring Frostsaber": "Sabre-de-givre de Berceau-de-l'Hiver",
+  "Classic Anniversary": null,
+  "Black Lotus": "Lotus noir",
+  "Season of Discovery": null,
+  "Soaring Pamplona": "Pamplona d’envergure"
  },
  "jh_init": true,
  "jh_done": [
@@ -1324,7 +1355,8 @@
   "14-12",
   "15-12",
   "8-12",
-  "16-12"
+  "16-12",
+  "17-12"
  ],
  "pending": {},
  "rewrite": {},
@@ -1355,7 +1387,8 @@
   "3-12",
   "15-12",
   "8-12",
-  "16-12"
+  "16-12",
+  "17-12"
  ],
  "auto": {
   "8-12": {
@@ -1450,6 +1483,57 @@
      "1582938443779022879",
      "1582938449739251885",
      "1582938456982814801"
+    ]
+   }
+  },
+  "17-12": {
+   "gz": [
+    "1583294104157028375",
+    "1583294110322794639",
+    "1583294116903522408"
+   ],
+   "salles": {
+    "Mage": [
+     "1583294126785564803"
+    ],
+    "Démoniste": [
+     "1583294132577640530"
+    ],
+    "alchimie": [
+     "1583294138550587463"
+    ],
+    "forge": [
+     "1583294143676027104"
+    ],
+    "enchantement": [
+     "1583294148759257310"
+    ],
+    "ingenierie": [
+     "1583294153788231742"
+    ],
+    "herboristerie": [
+     "1583294162684354571"
+    ],
+    "cuir": [
+     "1583294172272529419"
+    ],
+    "minage": [
+     "1583294177960140903"
+    ],
+    "depecage": [
+     "1583294183991681096"
+    ],
+    "couture": [
+     "1583294191755067423"
+    ],
+    "cuisine": [
+     "1583294196817723543"
+    ],
+    "peche": [
+     "1583294202173853806"
+    ],
+    "secourisme": [
+     "1583294207240708239"
     ]
    }
   }
