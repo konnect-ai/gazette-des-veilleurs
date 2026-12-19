@@ -89,6 +89,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-5-fevrier/",
   "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-date/",
   "KAMI:https://kami-labs.fr/wow-forever/nerf-des-boss-de-raid-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/nerfs-des-raids-wow-forever-avis-des-joueurs/",
   "KAMI:https://kami-labs.fr/wow-forever/objets-de-raid-wow-forever-renforces/",
   "KAMI:https://kami-labs.fr/wow-forever/ouverture-des-raids-wow-forever-heure/",
   "KAMI:https://kami-labs.fr/wow-forever/passe-de-celebration-wow-prix-france/",
@@ -920,6 +921,14 @@
    "created": "2026-12-19T08:30:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1583833746824499201-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/nerfs-des-raids-wow-forever-avis-des-joueurs/",
+   "title": "Nerfs des raids WoW Forever : trois camps sur le forum",
+   "created": "2026-12-19T12:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -990,7 +999,8 @@
   "2026-12-17T18:42:00+00:00",
   "2026-12-17T19:09:00+00:00",
   "2026-12-18T21:30:00+00:00",
-  "2026-12-19T08:30:00+00:00"
+  "2026-12-19T08:30:00+00:00",
+  "2026-12-19T12:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
