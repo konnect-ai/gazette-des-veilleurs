@@ -25,6 +25,7 @@
   "EU:639885:25",
   "EU:639885:26",
   "EU:639885:27",
+  "EU:639885:28",
   "EU:640100:1",
   "EU:640380:93",
   "EU:640598:1",
@@ -130,6 +131,7 @@
   "US:2403040:26",
   "US:2403040:27",
   "US:2403040:28",
+  "US:2403040:29",
   "US:2405161:165",
   "US:2406555:254",
   "US:2408781:174",
@@ -1055,7 +1057,9 @@
   "2026-12-17T01:47:28.146Z",
   "2026-12-18T01:04:17.609Z",
   "2026-12-18T01:07:36.872Z",
-  "2026-12-18T18:30:23.556Z"
+  "2026-12-18T18:30:23.556Z",
+  "2026-12-19T01:17:20.721Z",
+  "2026-12-19T01:18:37.284Z"
  ],
  "initialized": true,
  "noms_fr": {
@@ -1356,7 +1360,25 @@
   "Black Lotus": "Lotus noir",
   "Season of Discovery": null,
   "Soaring Pamplona": "Pamplona d’envergure",
-  "Mana Well": "Puits de mana"
+  "Mana Well": "Puits de mana",
+  "Blackmaw Hold\nThe": null,
+  "Reliquary of Tyr": "Reliquaire de Tyr",
+  "Mauraudon\nShadowshard Fragments": null,
+  "Barrow Deeps\nSonya Darkhallow": null,
+  "Powderfuse Port": null,
+  "Winter Wonderform": null,
+  "Attack Power": null,
+  "Forsaken Paladins": null,
+  "Lord Grayson Shadowbreaker": "Seigneur Grayson Shadowbreaker",
+  "Stormwind Cathedral": null,
+  "Alliance Paladins": null,
+  "Cleft of Shadow": null,
+  "Horde Warlocks": null,
+  "Ursula Deline": "Ursula Deline",
+  "Slaughtered Lamb": null,
+  "Alliance Warlocks": null,
+  "Shadowshard Fragments": "Fragments d'Ombréclat",
+  "Sonya Darkhallow": null
  },
  "jh_init": true,
  "jh_done": [
@@ -1388,7 +1410,8 @@
   "15-12",
   "8-12",
   "16-12",
-  "17-12"
+  "17-12",
+  "18-12"
  ],
  "pending": {},
  "rewrite": {},
@@ -1420,7 +1443,8 @@
   "15-12",
   "8-12",
   "16-12",
-  "17-12"
+  "17-12",
+  "18-12"
  ],
  "auto": {
   "8-12": {
@@ -1515,6 +1539,23 @@
      "1582938443779022879",
      "1582938449739251885",
      "1582938456982814801"
+    ]
+   }
+  },
+  "18-12": {
+   "gz": [
+    "1583656728434704486",
+    "1583656734302670950"
+   ],
+   "salles": {
+    "Guerrier": [
+     "1583656744758812693"
+    ],
+    "Paladin": [
+     "1583656750278516787"
+    ],
+    "Démoniste": [
+     "1583656755970445333"
     ]
    }
   }
