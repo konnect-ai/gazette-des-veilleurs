@@ -82,6 +82,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/groupe-de-donjon-wow-forever-dungeon-finder/",
   "KAMI:https://kami-labs.fr/wow-forever/guide-voile-d-hiver-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/harmonisation-onyxia-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/herboristerie-wow-forever-lotus-noir/",
   "KAMI:https://kami-labs.fr/wow-forever/ion-hazzikostas-producteur-executif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/logs-wow-forever-premiere-semaine-raids/",
   "KAMI:https://kami-labs.fr/wow-forever/mise-a-jour-majeure-wow-forever-apres-eclipse/",
@@ -911,6 +912,14 @@
    "created": "2026-12-19T01:26:25.028Z",
    "roles": [],
    "kami": []
+  },
+  "1583764563080380467-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/herboristerie-wow-forever-lotus-noir/",
+   "title": "Herboristerie WoW Forever : herbes doublées, Lotus noir",
+   "created": "2026-12-19T08:30:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -980,7 +989,8 @@
   "2026-12-17T18:37:00+00:00",
   "2026-12-17T18:42:00+00:00",
   "2026-12-17T19:09:00+00:00",
-  "2026-12-18T21:30:00+00:00"
+  "2026-12-18T21:30:00+00:00",
+  "2026-12-19T08:30:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
@@ -1408,6 +1418,7 @@
   "https://wowforever.judgehype.com/news/correctifs-du-16-novembre-2026-campements-classes-donjons-objets-pvp-et-quetes-186858",
   "https://wowforever.judgehype.com/news/correctifs-du-17-decembre-2026-campements-classes-donjons-et-raids-evenements-187198",
   "https://wowforever.judgehype.com/news/correctifs-du-17-novembre-2026-campements-classes-donjons-ennemis-et-pnjs-objets-heritage-pvp-metiers-186875",
+  "https://wowforever.judgehype.com/news/correctifs-du-18-decembre-2026-campements-classes-donjons-et-raids-evenements-objets-et-montures-187219",
   "https://wowforever.judgehype.com/news/correctifs-du-19-novembre-2026-campements-classes-donjons-ennemis-et-pnjs-objets-quetes-et-races-186898",
   "https://wowforever.judgehype.com/news/correctifs-du-20-novembre-2026-classes-donjons-ennemis-et-pnjs-objets-metiers-quetes-et-interface-186906",
   "https://wowforever.judgehype.com/news/correctifs-du-23-novembre-2026-classes-donjons-objets-metiers-quetes-races-et-sorts-186922",
@@ -1554,23 +1565,6 @@
      "1582938443779022879",
      "1582938449739251885",
      "1582938456982814801"
-    ]
-   }
-  },
-  "18-12": {
-   "gz": [
-    "1583656728434704486",
-    "1583656734302670950"
-   ],
-   "salles": {
-    "Guerrier": [
-     "1583656744758812693"
-    ],
-    "Paladin": [
-     "1583656750278516787"
-    ],
-    "Démoniste": [
-     "1583656755970445333"
     ]
    }
   }
