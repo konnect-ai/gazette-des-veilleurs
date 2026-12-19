@@ -54,6 +54,7 @@
   "EU:651499:1",
   "EU:651739:4",
   "EU:651768:1",
+  "EU:652370:1",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/biomes-wow-forever-guide/",
   "KAMI:https://kami-labs.fr/wow-forever/bonus-de-set-wow-forever-t1-modifies/",
@@ -167,7 +168,8 @@
   "US:2452872:2",
   "US:2452892:2",
   "US:2453136:1",
-  "US:2454732:8"
+  "US:2454732:8",
+  "US:2455660:1"
  ],
  "messages": {
   "1577241813138538598": {
@@ -900,6 +902,15 @@
    "created": "2026-12-18T21:30:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1583659350109724673": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2455660/1",
+   "title": "A Letter From the WoW Forever Team",
+   "title_fr": "Une lettre de l'équipe WoW Forever",
+   "created": "2026-12-19T01:26:25.028Z",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1059,7 +1070,9 @@
   "2026-12-18T01:07:36.872Z",
   "2026-12-18T18:30:23.556Z",
   "2026-12-19T01:17:20.721Z",
-  "2026-12-19T01:18:37.284Z"
+  "2026-12-19T01:18:37.284Z",
+  "2026-12-19T01:26:25.028Z",
+  "2026-12-19T01:26:38.588Z"
  ],
  "initialized": true,
  "noms_fr": {
@@ -1378,7 +1391,9 @@
   "Slaughtered Lamb": null,
   "Alliance Warlocks": null,
   "Shadowshard Fragments": "Fragments d'Ombréclat",
-  "Sonya Darkhallow": null
+  "Sonya Darkhallow": null,
+  "Letter From": null,
+  "Forever Team": null
  },
  "jh_init": true,
  "jh_done": [
