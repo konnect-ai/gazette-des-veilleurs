@@ -116,6 +116,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/region-bloquee-wow-forever-latence/",
   "KAMI:https://kami-labs.fr/wow-forever/reputation-factions-marchandes-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/restedxp-mise-a-jour-50-60-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/rives-claires-wow-forever-burning-crusade-pc-gamer/",
   "KAMI:https://kami-labs.fr/wow-forever/sac-de-22-places-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/taille-des-raids-wow-forever-depart-de-joueurs/",
   "KAMI:https://kami-labs.fr/wow-forever/talents-caches-wow-forever/",
@@ -965,6 +966,14 @@
    "created": "2026-12-20T10:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1584164725770559630-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/rives-claires-wow-forever-burning-crusade-pc-gamer/",
+   "title": "PC Gamer voit dans les Rives Claires un Burning Crusade+",
+   "created": "2026-12-20T11:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1040,7 +1049,8 @@
   "2026-12-19T16:30:00+00:00",
   "2026-12-19T21:00:00+00:00",
   "2026-12-19T21:30:00+00:00",
-  "2026-12-20T10:00:00+00:00"
+  "2026-12-20T10:00:00+00:00",
+  "2026-12-20T11:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
