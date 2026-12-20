@@ -62,6 +62,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/build-druide-farouche-pvp-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/butin-des-derniers-boss-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/butin-des-raids-wow-forever-reservations/",
+  "KAMI:https://kami-labs.fr/wow-forever/calendrier-wow-forever-janvier/",
   "KAMI:https://kami-labs.fr/wow-forever/champ-de-bataille-wow-forever-role-tank/",
   "KAMI:https://kami-labs.fr/wow-forever/changements-wow-forever-lettre-blizzard/",
   "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
@@ -956,6 +957,14 @@
    "created": "2026-12-19T21:30:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1584149333643628715-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/calendrier-wow-forever-janvier/",
+   "title": "Calendrier WoW Forever : du 19 décembre au 5 février",
+   "created": "2026-12-20T10:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1030,7 +1039,8 @@
   "2026-12-19T12:00:00+00:00",
   "2026-12-19T16:30:00+00:00",
   "2026-12-19T21:00:00+00:00",
-  "2026-12-19T21:30:00+00:00"
+  "2026-12-19T21:30:00+00:00",
+  "2026-12-20T10:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
