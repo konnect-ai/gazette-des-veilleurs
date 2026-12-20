@@ -63,6 +63,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/butin-des-derniers-boss-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/butin-des-raids-wow-forever-reservations/",
   "KAMI:https://kami-labs.fr/wow-forever/champ-de-bataille-wow-forever-role-tank/",
+  "KAMI:https://kami-labs.fr/wow-forever/changements-wow-forever-lettre-blizzard/",
   "KAMI:https://kami-labs.fr/wow-forever/chasseurs-en-jcj-wow-forever-nerf/",
   "KAMI:https://kami-labs.fr/wow-forever/classement-dps-wow-forever-apres-nerf-chasseur/",
   "KAMI:https://kami-labs.fr/wow-forever/coffre-du-tribut-hache-tripes-wow-forever/",
@@ -100,6 +101,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-15-decembre-raids-soigneurs/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-16-decembre-nerfs-raids/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-17-decembre-herboristerie/",
+  "KAMI:https://kami-labs.fr/wow-forever/patch-notes-18-decembre-camping/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-1er-decembre-endurance/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-25-novembre-druide-equilibre/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-4-decembre-equilibrage-classes/",
@@ -938,6 +940,22 @@
    "created": "2026-12-19T16:30:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1583997493694304398-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/patch-notes-18-decembre-camping/",
+   "title": "Patch WoW Forever du 18 décembre : neuf épiques de plus aux Profondeurs",
+   "created": "2026-12-19T21:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1583997507162341517-1": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/changements-wow-forever-lettre-blizzard/",
+   "title": "Changements de WoW Forever : la lettre sans date",
+   "created": "2026-12-19T21:30:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1010,7 +1028,9 @@
   "2026-12-18T21:30:00+00:00",
   "2026-12-19T08:30:00+00:00",
   "2026-12-19T12:00:00+00:00",
-  "2026-12-19T16:30:00+00:00"
+  "2026-12-19T16:30:00+00:00",
+  "2026-12-19T21:00:00+00:00",
+  "2026-12-19T21:30:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
