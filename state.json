@@ -87,6 +87,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/harmonisation-onyxia-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/herboristerie-wow-forever-lotus-noir/",
   "KAMI:https://kami-labs.fr/wow-forever/ion-hazzikostas-producteur-executif-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/le-prix-de-l-honneur-nouvelle-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/logs-wow-forever-premiere-semaine-raids/",
   "KAMI:https://kami-labs.fr/wow-forever/mise-a-jour-majeure-wow-forever-apres-eclipse/",
   "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-5-fevrier/",
@@ -111,6 +112,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/porte-des-profondeurs-des-saisons-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/profondeurs-des-saisons-wow-forever-reputation/",
   "KAMI:https://kami-labs.fr/wow-forever/quatre-semaines-wow-forever-chiffres/",
+  "KAMI:https://kami-labs.fr/wow-forever/quete-secrete-wow-forever-quel-shalla/",
   "KAMI:https://kami-labs.fr/wow-forever/raid-pirate-wow-forever-teaser/",
   "KAMI:https://kami-labs.fr/wow-forever/refonte-du-voleur-classes-podcast-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/region-bloquee-wow-forever-latence/",
@@ -974,6 +976,22 @@
    "created": "2026-12-20T11:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1584222525980938395-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/le-prix-de-l-honneur-nouvelle-wow-forever/",
+   "title": "Lire ou écouter Le prix de l’honneur, nouvelle de WoW Forever",
+   "created": "2026-12-20T12:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1584222536105721928-1": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/quete-secrete-wow-forever-quel-shalla/",
+   "title": "Quête secrète WoW Forever : du glaive de Sonya à Quel’Shalla",
+   "created": "2026-12-20T14:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1050,7 +1068,9 @@
   "2026-12-19T21:00:00+00:00",
   "2026-12-19T21:30:00+00:00",
   "2026-12-20T10:00:00+00:00",
-  "2026-12-20T11:00:00+00:00"
+  "2026-12-20T11:00:00+00:00",
+  "2026-12-20T12:00:00+00:00",
+  "2026-12-20T14:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
