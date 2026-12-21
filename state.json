@@ -55,6 +55,7 @@
   "EU:651739:4",
   "EU:651768:1",
   "EU:652370:1",
+  "EU:653109:1",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/biomes-wow-forever-guide/",
   "KAMI:https://kami-labs.fr/wow-forever/bonus-de-set-wow-forever-t1-modifies/",
@@ -180,7 +181,8 @@
   "US:2452892:2",
   "US:2453136:1",
   "US:2454732:8",
-  "US:2455660:1"
+  "US:2455660:1",
+  "US:2457893:1"
  ],
  "messages": {
   "1577241813138538598": {
@@ -1010,6 +1012,24 @@
    "created": "2026-12-21T15:16:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1584647072009818185": {
+   "kind": "blue",
+   "url": "https://us.forums.blizzard.com/en/wow/t/2457893/1",
+   "title": "Mage Tuning Incoming - December 22",
+   "title_fr": "Mage Tuning à venir – 22 décembre",
+   "created": "2026-12-21T18:54:02.650Z",
+   "roles": [],
+   "kami": []
+  },
+  "1584647106571018464": {
+   "kind": "blue",
+   "url": "https://eu.forums.blizzard.com/en/wow/t/653109/1",
+   "title": "Mage Tuning Incoming - 23 December",
+   "title_fr": "Mage Tuning entrant - 23 décembre",
+   "created": "2026-12-21T18:54:05.303Z",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1182,7 +1202,9 @@
   "2026-12-19T01:17:20.721Z",
   "2026-12-19T01:18:37.284Z",
   "2026-12-19T01:26:25.028Z",
-  "2026-12-19T01:26:38.588Z"
+  "2026-12-19T01:26:38.588Z",
+  "2026-12-21T18:54:02.650Z",
+  "2026-12-21T18:54:05.303Z"
  ],
  "initialized": true,
  "noms_fr": {
@@ -1503,7 +1525,8 @@
   "Shadowshard Fragments": "Fragments d'Ombréclat",
   "Sonya Darkhallow": null,
   "Letter From": null,
-  "Forever Team": null
+  "Forever Team": null,
+  "Mage Tuning Incoming": null
  },
  "jh_init": true,
  "jh_done": [
