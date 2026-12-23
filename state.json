@@ -89,6 +89,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/guide-voile-d-hiver-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/harmonisation-onyxia-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/herboristerie-wow-forever-lotus-noir/",
+  "KAMI:https://kami-labs.fr/wow-forever/huiles-chili-wow-forever-puissance-des-sorts/",
   "KAMI:https://kami-labs.fr/wow-forever/ion-hazzikostas-producteur-executif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/jeton-wow-forever-wow-token/",
   "KAMI:https://kami-labs.fr/wow-forever/le-prix-de-l-honneur-nouvelle-wow-forever/",
@@ -1048,6 +1049,14 @@
    "created": "2026-12-23T07:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1585197103003607196-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/huiles-chili-wow-forever-puissance-des-sorts/",
+   "title": "WoW Forever : huiles et chili sans puissance des sorts",
+   "created": "2026-12-23T07:25:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1130,7 +1139,8 @@
   "2026-12-21T09:00:00+00:00",
   "2026-12-21T15:16:00+00:00",
   "2026-12-22T09:25:00+00:00",
-  "2026-12-23T07:00:00+00:00"
+  "2026-12-23T07:00:00+00:00",
+  "2026-12-23T07:25:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
