@@ -95,6 +95,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/ion-hazzikostas-producteur-executif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/jeton-wow-forever-wow-token/",
   "KAMI:https://kami-labs.fr/wow-forever/le-prix-de-l-honneur-nouvelle-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/leveling-wow-forever-elixirs-potions/",
   "KAMI:https://kami-labs.fr/wow-forever/logs-wow-forever-premiere-semaine-raids/",
   "KAMI:https://kami-labs.fr/wow-forever/mise-a-jour-majeure-wow-forever-apres-eclipse/",
   "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-5-fevrier/",
@@ -1076,6 +1077,14 @@
    "created": "2026-12-23T09:55:16+00:00",
    "roles": [],
    "kami": []
+  },
+  "1585674560391483393-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/leveling-wow-forever-elixirs-potions/",
+   "title": "Leveling WoW Forever : ce que décembre a changé pour vous",
+   "created": "2026-12-24T13:20:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1161,7 +1170,8 @@
   "2026-12-23T07:00:00+00:00",
   "2026-12-23T07:25:00+00:00",
   "2026-12-23T07:50:00+00:00",
-  "2026-12-23T09:55:16+00:00"
+  "2026-12-23T09:55:16+00:00",
+  "2026-12-24T13:20:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
