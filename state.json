@@ -139,6 +139,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/totem-furie-des-vents-correctif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/umbrinoth-boss-cache-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/vallee-d-alterac-rush-general-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/verrou-de-raid-wow-forever-groupe/",
   "KAMI:https://kami-labs.fr/wow-forever/verrous-de-raid-wow-forever-ddos/",
   "KAMI:https://kami-labs.fr/wow-forever/voile-d-hiver-wow-forever/",
   "US:2403040:14",
@@ -1112,6 +1113,14 @@
    "created": "2026-12-25T13:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1586052734354858028-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/verrou-de-raid-wow-forever-groupe/",
+   "title": "Verrou de raid WoW Forever : à qui êtes-vous lié ?",
+   "created": "2026-12-25T16:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1201,7 +1210,8 @@
   "2026-12-24T13:20:00+00:00",
   "2026-12-25T08:00:00+00:00",
   "2026-12-25T10:00:00+00:00",
-  "2026-12-25T13:00:00+00:00"
+  "2026-12-25T13:00:00+00:00",
+  "2026-12-25T16:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
