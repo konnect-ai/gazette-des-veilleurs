@@ -7,6 +7,7 @@ le message Blizzard est MODIFIÉ au lieu d'en publier un second.
 Bibliothèque standard Python uniquement. Secret requis : DISCORD_WEBHOOK (URL du webhook).
 État conservé dans state.json (commité par le workflow).
 """
+import email.utils
 import html
 import html.parser
 import json
@@ -395,10 +396,58 @@ def og_image(url):
 
 # ---------------------------------------------------------------- Blizzard (Kaivax)
 def forever_categories(base):
-    site = get(base + "/site.json", as_json=True)
+    site = get_patient(base + "/site.json")
     cats = site.get("categories", [])
     parents = {c["id"] for c in cats if any(k in c["name"].lower() for k in FOREVER_PARENT_NAMES)}
     return parents | {c["id"] for c in cats if c.get("parent_category_id") in parents}
+
+
+LECTURE = {"echec": set()}  # forums Blizzard illisibles pendant ce passage (« US », « EU »)
+
+
+def get_patient(url, essais=3):
+    """Lecture JSON avec nouveaux essais : un hoquet de Blizzard ne fait pas rater un passage."""
+    for essai in range(essais):
+        try:
+            return get(url, as_json=True)
+        except Exception:  # noqa: BLE001
+            if essai == essais - 1:
+                raise
+            time.sleep(5 * (essai + 1))
+
+
+def blue_par_categories(region, base, cats, blue):
+    """Secours si la recherche du forum ne répond pas : sujets ouverts par Kaivax, lus catégorie par catégorie."""
+    items, lus, ok = [], set(), False
+    for cat in sorted(cats):
+        try:
+            j = get(f"{base}/c/{cat}/l/latest.json", as_json=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"{region} : catégorie {cat} illisible ({e})")
+            continue
+        ok = True
+        noms = {u["id"]: u.get("username", "") for u in j.get("users", [])}
+        sujets = [t for t in j.get("topic_list", {}).get("topics", []) if t.get("posters")
+                  and noms.get(t["posters"][0].get("user_id"), "").lower() == blue.lower()]
+        for t in sujets[:6]:
+            if t["id"] in lus:
+                continue
+            lus.add(t["id"])
+            try:
+                fil = get(f"{base}/t/{t['id']}/{t.get('highest_post_number', 1)}.json", as_json=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"{region} : sujet {t['id']} illisible ({e})")
+                continue
+            for p in fil.get("post_stream", {}).get("posts", []):
+                if p.get("username", "").lower() == blue.lower():
+                    items.append({"key": f"{region}:{t['id']}:{p['post_number']}", "region": region,
+                                  "author": p["username"], "title": t.get("title", ""), "created": p["created_at"],
+                                  "topic": t["id"], "n": p["post_number"],
+                                  "url": f"{base}/t/{t['id']}/{p['post_number']}", "base": base})
+    if not ok:
+        raise RuntimeError("aucune catégorie lisible")
+    limite = (datetime.now(timezone.utc) - timedelta(days=4)).isoformat()
+    return [i for i in items if i["created"] > limite]  # le secours ne ressort jamais de vieux messages
 
 
 def blue_posts():
@@ -408,13 +457,19 @@ def blue_posts():
             cats = forever_categories(base)
         except Exception as e:  # noqa: BLE001
             print(f"{region} : catégories illisibles ({e})")
+            LECTURE["echec"].add(region)
             continue
         for blue in BLUES:
             try:
                 q = urllib.parse.quote(f"@{blue} order:latest")
-                s = get(f"{base}/search.json?q={q}", as_json=True)
+                s = get_patient(f"{base}/search.json?q={q}")
             except Exception as e:  # noqa: BLE001
-                print(f"{region} : recherche {blue} impossible ({e})")
+                print(f"{region} : recherche {blue} impossible ({e}), lecture par catégories")
+                try:
+                    items += blue_par_categories(region, base, cats, blue)
+                except Exception as e2:  # noqa: BLE001
+                    print(f"{region} : secours impossible ({e2})")
+                    LECTURE["echec"].add(region)
                 continue
             tcat = {t["id"]: (t.get("category_id"), t.get("title", "")) for t in s.get("topics", [])}
             for p in s.get("posts", [])[:15]:
@@ -1279,6 +1334,140 @@ def format_patch_blizzard(it):
     return rendu_patch(titre, sources, sections, pied), True
 
 
+# ---------------------------------------------------------------- ForeverChanges
+# Changements lus dans les données du jeu : ce que Blizzard n'annonce pas, et relais si Blizzard est illisible.
+FC_FEED = "https://foreverchanges.pro/fr/patch-notes/feed.xml"
+FC_COLOR = 0x9B59B6
+FC_OFFICIEL = re.compile(r"Blizzard (?:a|avait) (?:publié|annoncé)|(?:annoncée?s?|publiée?s?) par Blizzard|notes? de Blizzard", re.I)
+FC_SANS_NOTE = re.compile(r"n[’'](?:a|avait) publié aucune note", re.I)
+
+
+def fc_items():
+    root = ET.fromstring(get(FC_FEED, headers={"User-Agent": JH_UA}).encode("utf-8"))
+    out = []
+    for i in root.iter("item"):
+        guid = (i.findtext("guid") or "").strip()
+        desc = strip_html(i.findtext("description") or "")
+        if not guid or not desc:
+            continue
+        m = re.search(r"hotfix-\d{4}-(\d\d)-(\d\d)", guid)
+        out.append({"key": "FC:" + guid.replace("foreverchanges-", ""), "title": (i.findtext("title") or "").strip(),
+                    "link": (i.findtext("link") or "").strip(), "desc": desc, "pub": email.utils.parsedate_to_datetime(i.findtext("pubDate")).astimezone(timezone.utc),
+                    "jour": (int(m.group(2)), int(m.group(1))) if m else None, "ptr": "ptr-" in guid,
+                    "sans_note": bool(FC_SANS_NOTE.search(desc)),
+                    "officiel": bool(FC_OFFICIEL.search(desc)) and not FC_SANS_NOTE.search(desc)})
+    return out
+
+
+def fc_couvert(k, state):
+    """Le changement officiel décrit par ForeverChanges est-il déjà passé (ou en attente) dans #gazette ?"""
+    if k["jour"]:
+        d = datetime(k["pub"].year, k["jour"][1], k["jour"][0])
+        for ecart in (0, -1):
+            j = d + timedelta(days=ecart)
+            cle = f"{j.day}-{j.month}"
+            if cle in state.get("posted_dates", []) or cle in state.get("pending", {}):
+                return True
+    for v in state["messages"].values():
+        if v.get("kind") == "blue":
+            c = datetime.fromisoformat(v["created"].replace("Z", "+00:00"))
+            if timedelta(hours=-12) <= k["pub"] - c <= timedelta(hours=60):
+                return True
+    return False
+
+
+def fc_etiquette(k):
+    if k["officiel"]:
+        return "🛟 Annonce Blizzard relayée par ForeverChanges"
+    return ("🧪 Royaume de test · " if k["ptr"] else "") + (
+        "🕵️ Changement non annoncé par Blizzard" if k["sans_note"] else "🕵️ Changement repéré dans les données du jeu")
+
+
+def format_fc(ks):
+    """Jusqu'à 5 cartes par message (Discord limite le total de texte)."""
+    out = []
+    for n in range(0, len(ks), 5):
+        out.append({"content": "🕵️ **Repéré par ForeverChanges** sur WoW Forever 👇" if not n else "",
+                    "embeds": [{"color": FC_COLOR, "author": {"name": fc_etiquette(k)}, "title": k["title"][:250],
+                                "url": k["link"], "description": court(k["desc"], 950),
+                                "footer": {"text": "ForeverChanges · source non officielle"},
+                                "timestamp": k["pub"].isoformat()} for k in ks[n:n + 5]],
+                    "roles": [], "silent": True})
+    return out
+
+
+def publier_fc(state, seen, now):
+    """Renvoie True si la mémoire a changé."""
+    items = sorted(fc_items(), key=lambda k: k["pub"])
+    if not items:
+        return False
+    init = not state.get("fc_init")
+    attente = state.setdefault("fc_attente", {})
+    a_publier, changed = [], False
+    for k in items:
+        if k["key"] in seen:
+            continue
+        if now - k["pub"] > timedelta(days=4):  # trop vieux : mémorisé, pas publié
+            seen.add(k["key"])
+            changed = True
+            continue
+        if k["officiel"]:
+            if fc_couvert(k, state):
+                seen.add(k["key"])
+                attente.pop(k["key"], None)
+                changed = True
+                continue
+            # Blizzard passe d'abord : on n'utilise le relais que s'il est illisible, ou muet depuis 3 h
+            if k["key"] not in attente:
+                attente[k["key"]] = now.isoformat()
+                changed = True
+            if len(LECTURE["echec"]) < len(FORUMS) and now - datetime.fromisoformat(attente[k["key"]]) < timedelta(hours=3):
+                continue
+        a_publier.append(k)
+    for n in range(0, len(a_publier), 5):
+        lot = a_publier[n:n + 5]
+        mid = discord_send(format_fc(lot)[0])
+        for i, k in enumerate(lot):
+            seen.add(k["key"])
+            attente.pop(k["key"], None)
+            state["messages"][f"{mid}-fc{i}"] = {"kind": "fc", "url": k["link"], "title": k["title"],
+                                                 "created": k["pub"].isoformat(), "roles": [], "kami": []}
+        state["fc_init"] = True
+        sauver(state, seen)
+        changed = True
+        print("Publié (ForeverChanges) :", ", ".join(k["title"] for k in lot))
+        time.sleep(1)
+    if init:
+        state["fc_init"] = True
+        changed = True
+    return changed
+
+
+# ---------------------------------------------------------------- « tout est calme »
+def message_calme(state, now):
+    """Rien chez Blizzard depuis 3 jours : un mot pour dire que le robot veille (rappel tous les 7 jours au plus).
+    Jamais si Blizzard était illisible pendant ce passage : silence ne veut pas dire panne."""
+    if LECTURE["echec"] or LECTURE.get("actu_ko") or nuit():
+        return False
+    dates = list(state.get("blue_times", [])) + [v["created"] for v in state["messages"].values()
+                                                 if v.get("kind") in ("blue", "blizzfr")]
+    if not dates:
+        return False
+    dernier = max(datetime.fromisoformat(d.replace("Z", "+00:00")) for d in dates)
+    if now - dernier < timedelta(days=3):
+        return False
+    calme = state.get("calme", {})
+    if calme.get("dernier") == dernier.isoformat() and now - datetime.fromisoformat(calme["envoye"]) < timedelta(days=7):
+        return False
+    j = dernier.astimezone(PARIS)
+    discord_send({"content": f"😴 **Rien de neuf chez Blizzard** sur WoW Forever depuis le {'1er' if j.day == 1 else j.day} "
+                             f"{MONTHS_FR[j.month - 1]}. Le robot veille : dès que ça bouge, c'est ici.",
+                  "roles": [], "silent": True})
+    state["calme"] = {"dernier": dernier.isoformat(), "envoye": now.isoformat()}
+    print("Publié : message de calme")
+    return True
+
+
 # ---------------------------------------------------------------- Kami Labs
 def kami_items():
     xml_text = get(KAMI_FEED)
@@ -1587,6 +1776,7 @@ def main():
         news = blizz_news()
     except Exception as e:  # noqa: BLE001
         print("Blizzard FR (actualités) illisible :", e)
+        LECTURE["actu_ko"] = True
         news = []
     init_news = not state.get("blizz_news_init")
     nouveaux = []
@@ -1653,6 +1843,18 @@ def main():
             sauver(state, seen)
             print("Publié (Kami Labs) :", k["title"])
             repartir_article(k["title"], k["link"], "🟠 **Nouveau chez Kami Labs**")
+
+    # 3) ForeverChanges, puis « tout est calme » : une erreur ici ne bloque jamais Blizzard ni Kami Labs
+    try:
+        changed = publier_fc(state, seen, now) or changed
+    except Exception as e:  # noqa: BLE001
+        print("ForeverChanges illisible :", e)
+    try:
+        if message_calme(state, now):
+            changed = True
+            sauver(state, seen)
+    except Exception as e:  # noqa: BLE001
+        print("Message de calme impossible :", e)
 
     # sommaire de l'édition, ajouté au message d'ouverture
     neuf = [v for k, v in state["messages"].items() if k not in avant_msgs]
