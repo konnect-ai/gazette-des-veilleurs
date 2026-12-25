@@ -105,6 +105,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/nerf-des-boss-de-raid-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/nerfs-des-raids-wow-forever-avis-des-joueurs/",
   "KAMI:https://kami-labs.fr/wow-forever/objets-de-raid-wow-forever-renforces/",
+  "KAMI:https://kami-labs.fr/wow-forever/or-inconnu-courrier-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/ouverture-des-raids-wow-forever-heure/",
   "KAMI:https://kami-labs.fr/wow-forever/passe-de-celebration-wow-prix-france/",
   "KAMI:https://kami-labs.fr/wow-forever/patch-cache-wow-forever-composants-prix-marchand/",
@@ -1103,6 +1104,14 @@
    "created": "2026-12-25T10:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1586039824559906878-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/or-inconnu-courrier-wow-forever/",
+   "title": "Courrier WoW Forever : de l’or d’un inconnu, que faire ?",
+   "created": "2026-12-25T13:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1191,7 +1200,8 @@
   "2026-12-23T09:55:16+00:00",
   "2026-12-24T13:20:00+00:00",
   "2026-12-25T08:00:00+00:00",
-  "2026-12-25T10:00:00+00:00"
+  "2026-12-25T10:00:00+00:00",
+  "2026-12-25T13:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
