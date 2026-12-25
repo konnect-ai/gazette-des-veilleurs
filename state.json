@@ -56,6 +56,46 @@
   "EU:651768:1",
   "EU:652370:1",
   "EU:653109:1",
+  "FC:1.60.1.71091",
+  "FC:1.60.1.71139",
+  "FC:1.60.1.71309",
+  "FC:1.60.1.71346",
+  "FC:1.60.1.71427",
+  "FC:1.60.1.71542",
+  "FC:1.60.1.71619",
+  "FC:hotfix-2026-11-21",
+  "FC:hotfix-2026-11-22",
+  "FC:hotfix-2026-11-23",
+  "FC:hotfix-2026-11-24",
+  "FC:hotfix-2026-11-25",
+  "FC:hotfix-2026-12-01",
+  "FC:hotfix-2026-12-03",
+  "FC:hotfix-2026-12-04",
+  "FC:hotfix-2026-12-07",
+  "FC:hotfix-2026-12-08",
+  "FC:hotfix-2026-12-09",
+  "FC:hotfix-2026-12-10",
+  "FC:hotfix-2026-12-11",
+  "FC:hotfix-2026-12-14",
+  "FC:hotfix-2026-12-15",
+  "FC:hotfix-2026-12-15-2",
+  "FC:hotfix-2026-12-15-3",
+  "FC:hotfix-2026-12-15-4",
+  "FC:hotfix-2026-12-16",
+  "FC:hotfix-2026-12-16-2",
+  "FC:hotfix-2026-12-17",
+  "FC:hotfix-2026-12-18",
+  "FC:hotfix-2026-12-18-2",
+  "FC:hotfix-2026-12-21",
+  "FC:hotfix-2026-12-22",
+  "FC:hotfix-2026-12-22-2",
+  "FC:hotfix-2026-12-22-3",
+  "FC:hotfix-2026-12-22-4",
+  "FC:hotfix-2026-12-22-5",
+  "FC:hotfix-2026-12-22-6",
+  "FC:hotfix-2026-12-23",
+  "FC:ptr-1.60.2.71347",
+  "FC:ptr-1.60.2.71567",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/arcanum-de-rapidite-wow-forever-hate-des-sorts/",
   "KAMI:https://kami-labs.fr/wow-forever/biomes-wow-forever-guide/",
@@ -126,6 +166,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/profondeurs-des-saisons-wow-forever-reputation/",
   "KAMI:https://kami-labs.fr/wow-forever/quatre-semaines-wow-forever-chiffres/",
   "KAMI:https://kami-labs.fr/wow-forever/quete-secrete-wow-forever-quel-shalla/",
+  "KAMI:https://kami-labs.fr/wow-forever/quetes-hebdomadaires-wow-forever-30-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/raid-pirate-wow-forever-teaser/",
   "KAMI:https://kami-labs.fr/wow-forever/refonte-du-voleur-classes-podcast-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/region-bloquee-wow-forever-latence/",
@@ -1130,6 +1171,70 @@
    "created": "2026-12-25T17:30:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1586102969294790687-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/quetes-hebdomadaires-wow-forever-30-decembre/",
+   "title": "Quêtes hebdomadaires WoW Forever : avant le 30 décembre",
+   "created": "2026-12-25T19:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1586102983475863719-fc0": {
+   "kind": "fc",
+   "url": "https://foreverchanges.pro/fr/patch-notes#hotfix-2026-12-22",
+   "title": "Hotfix, 22 décembre 2026, mise à jour 2",
+   "created": "2026-12-22T02:55:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1586102983475863719-fc1": {
+   "kind": "fc",
+   "url": "https://foreverchanges.pro/fr/patch-notes#1.60.1.71619",
+   "title": "Build 1.60.1.71619, 22 décembre 2026",
+   "created": "2026-12-22T12:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1586102983475863719-fc2": {
+   "kind": "fc",
+   "url": "https://foreverchanges.pro/fr/patch-notes#hotfix-2026-12-22",
+   "title": "Hotfix, 22 décembre 2026",
+   "created": "2026-12-22T12:00:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1586102983475863719-fc3": {
+   "kind": "fc",
+   "url": "https://foreverchanges.pro/fr/patch-notes#hotfix-2026-12-22",
+   "title": "Hotfix, 22 décembre 2026, mise à jour 4",
+   "created": "2026-12-22T18:50:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1586102983475863719-fc4": {
+   "kind": "fc",
+   "url": "https://foreverchanges.pro/fr/patch-notes#hotfix-2026-12-22",
+   "title": "Hotfix, 22 décembre 2026, mise à jour 5",
+   "created": "2026-12-22T23:10:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1586102988882055382-fc0": {
+   "kind": "fc",
+   "url": "https://foreverchanges.pro/fr/patch-notes#hotfix-2026-12-22",
+   "title": "Hotfix, 22 décembre 2026, mise à jour 6",
+   "created": "2026-12-23T00:10:00+00:00",
+   "roles": [],
+   "kami": []
+  },
+  "1586102988882055382-fc1": {
+   "kind": "fc",
+   "url": "https://foreverchanges.pro/fr/patch-notes#hotfix-2026-12-23",
+   "title": "Hotfix, 23 décembre 2026",
+   "created": "2026-12-23T12:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1221,7 +1326,8 @@
   "2026-12-25T10:00:00+00:00",
   "2026-12-25T13:00:00+00:00",
   "2026-12-25T16:00:00+00:00",
-  "2026-12-25T17:30:00+00:00"
+  "2026-12-25T17:30:00+00:00",
+  "2026-12-25T19:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
@@ -1804,5 +1910,11 @@
    }
   }
  },
- "pause_traduction": "2026-12-16T19:31:22.277646+00:00"
+ "pause_traduction": "2026-12-16T19:31:22.277646+00:00",
+ "fc_attente": {},
+ "fc_init": true,
+ "calme": {
+  "dernier": "2026-12-21T18:54:05.303000+00:00",
+  "envoye": "2026-12-25T19:26:40.460621+00:00"
+ }
 }
