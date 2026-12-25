@@ -1,7 +1,7 @@
 name: Gazette des Veilleurs
 
-# Quasi direct : une ronde toutes les 10 min pendant ~3 h. GitHub lance souvent les tâches planifiées en retard,
-# d'où un créneau toutes les 15 min : le suivant attend la fin de la ronde en cours, puis prend le relais.
+# Quasi direct : une vérification toutes les 10 min. GitHub n'honore en réalité que ~4 créneaux par jour,
+# d'où deux rondes de ~5 h 30 à la suite : le créneau suivant attend la fin, puis prend le relais sans trou.
 on:
   schedule:
     - cron: "4,19,34,49 * * * *"
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   ronde:
     runs-on: ubuntu-latest
-    timeout-minutes: 230
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,7 +40,40 @@ jobs:
           git config user.name "gazette-bot"
           git config user.email "gazette-bot@users.noreply.github.com"
           if [ -n "$DRY_RUN" ]; then python gazette.py; exit $?; fi
-          for passage in $(seq 1 18); do
+          for passage in $(seq 1 32); do
+            git pull -q --rebase origin main || { git rebase --abort; git reset -q --hard origin/main; }
+            python gazette.py || echo "passage en erreur, on continue"
+            if [ -n "$(git status --porcelain state.json)" ]; then
+              git add state.json
+              git commit -q -m "Gazette : mémoire mise à jour"
+              git push -q || { git pull -q --rebase origin main && git push -q; } || echo "sauvegarde reportée"
+            fi
+            sleep 600
+          done
+
+  relais:
+    needs: ronde
+    if: ${{ !cancelled() && !inputs.essai }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Surveiller et publier
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          WH_CLASSES: ${{ secrets.WH_CLASSES }}
+          WH_ATELIERS: ${{ secrets.WH_ATELIERS }}
+          DRY_RUN: ${{ inputs.essai && '1' || '' }}
+        run: |
+          git config user.name "gazette-bot"
+          git config user.email "gazette-bot@users.noreply.github.com"
+          if [ -n "$DRY_RUN" ]; then python gazette.py; exit $?; fi
+          for passage in $(seq 1 32); do
             git pull -q --rebase origin main || { git rebase --abort; git reset -q --hard origin/main; }
             python gazette.py || echo "passage en erreur, on continue"
             if [ -n "$(git status --porcelain state.json)" ]; then
