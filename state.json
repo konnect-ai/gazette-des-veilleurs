@@ -175,6 +175,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/restedxp-mise-a-jour-50-60-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/rives-claires-wow-forever-burning-crusade-pc-gamer/",
   "KAMI:https://kami-labs.fr/wow-forever/sac-de-22-places-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/sonya-sanctombre-nerf-monture-hyjal/",
   "KAMI:https://kami-labs.fr/wow-forever/taille-des-raids-wow-forever-depart-de-joueurs/",
   "KAMI:https://kami-labs.fr/wow-forever/talents-caches-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/talents-d-heritage-mort-wow-forever/",
@@ -1244,6 +1245,14 @@
    "created": "2026-12-26T08:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1586325094635016204-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/sonya-sanctombre-nerf-monture-hyjal/",
+   "title": "Sonya Sanctombre affaiblie, et une monture rare à Hyjal",
+   "created": "2026-12-26T10:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1337,7 +1346,8 @@
   "2026-12-25T16:00:00+00:00",
   "2026-12-25T17:30:00+00:00",
   "2026-12-25T19:00:00+00:00",
-  "2026-12-26T08:00:00+00:00"
+  "2026-12-26T08:00:00+00:00",
+  "2026-12-26T10:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
