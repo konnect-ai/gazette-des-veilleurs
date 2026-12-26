@@ -163,6 +163,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/pierres-de-rencontre-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/players-voice-game-awards-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/porte-des-profondeurs-des-saisons-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/prix-des-herbes-wow-forever-une-semaine-apres/",
   "KAMI:https://kami-labs.fr/wow-forever/profondeurs-des-saisons-wow-forever-reputation/",
   "KAMI:https://kami-labs.fr/wow-forever/quatre-semaines-wow-forever-chiffres/",
   "KAMI:https://kami-labs.fr/wow-forever/quete-secrete-wow-forever-quel-shalla/",
@@ -1235,6 +1236,14 @@
    "created": "2026-12-23T12:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1586294218719236179-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/prix-des-herbes-wow-forever-une-semaine-apres/",
+   "title": "Prix des herbes WoW Forever : la baisse continue",
+   "created": "2026-12-26T08:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1327,7 +1336,8 @@
   "2026-12-25T13:00:00+00:00",
   "2026-12-25T16:00:00+00:00",
   "2026-12-25T17:30:00+00:00",
-  "2026-12-25T19:00:00+00:00"
+  "2026-12-25T19:00:00+00:00",
+  "2026-12-26T08:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
