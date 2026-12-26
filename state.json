@@ -98,6 +98,7 @@
   "FC:ptr-1.60.2.71567",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/arcanum-de-rapidite-wow-forever-hate-des-sorts/",
+  "KAMI:https://kami-labs.fr/wow-forever/avantages-heritage-wow-forever-inutilises/",
   "KAMI:https://kami-labs.fr/wow-forever/biomes-wow-forever-guide/",
   "KAMI:https://kami-labs.fr/wow-forever/boite-a-assistant-vert-wow-forever-bug/",
   "KAMI:https://kami-labs.fr/wow-forever/bonus-de-set-wow-forever-t1-modifies/",
@@ -1253,6 +1254,14 @@
    "created": "2026-12-26T10:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1586330257873702933-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/avantages-heritage-wow-forever-inutilises/",
+   "title": "Avantages d’héritage WoW Forever : 16 bonus inutilisés",
+   "created": "2026-12-26T10:23:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1347,7 +1356,8 @@
   "2026-12-25T17:30:00+00:00",
   "2026-12-25T19:00:00+00:00",
   "2026-12-26T08:00:00+00:00",
-  "2026-12-26T10:00:00+00:00"
+  "2026-12-26T10:00:00+00:00",
+  "2026-12-26T10:23:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
