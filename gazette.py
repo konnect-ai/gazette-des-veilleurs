@@ -548,7 +548,7 @@ def format_blue(it, fr, translated):
     vf = wowgg_fr(d) if d and "hotfix" in (it["title"] or "").lower() else None
     foot = ("\n───────────────\n-# 🌐 " + ("Traduction automatique" if translated else "Texte original")
             + (f" · 🇫🇷 [version française soignée sur wow.gg](<{vf}>)" if vf else "")
-            + " · la version illustrée de Kami Labs s'ajoutera ici dès sa sortie")
+            + " · l'explication de Kami Labs s'ajoutera en tête dès sa sortie")
     parts = split_msgs(head + "\n" + body + foot)
     roles = [rid for _, rid in found]
     out = [{"content": p, "embeds": [], "roles": [], "silent": True} for p in parts]
@@ -632,7 +632,7 @@ def format_blizz_fr(d, url, texte, blue_url=None):
         sources += f" · 🎙️ [message original de Kaivax](<{blue_url}>)"
     found = classes_in(texte)
     parts = split_msgs(f"# 🔵 {titre}\n{sources}\n───────────────\n" + pretty_body(texte)
-                       + "\n───────────────\n-# 🇫🇷 Texte officiel Blizzard en français · la version illustrée de Kami Labs s'ajoutera ici dès sa sortie")
+                       + "\n───────────────\n-# 🇫🇷 Texte officiel Blizzard en français · l'explication de Kami Labs s'ajoutera en tête dès sa sortie")
     out = [{"content": p, "embeds": [], "roles": [], "silent": True} for p in parts]
     if found:
         out.append({"content": "📣 Correctifs du jour pour : " + " ".join(f"<@&{r}>" for _, r in found),
@@ -815,7 +815,7 @@ def format_jh(date, url, blue_url=None):
     sources = f"-# 📰 Version française : [JudgeHype](<{url}>)"
     if blue_url:
         sources += f" · 🎙️ [message original Blizzard](<{blue_url}>)"
-    pied = "-# 🇫🇷 Texte officiel en français · la version illustrée de Kami Labs s'ajoutera ici dès sa sortie"
+    pied = "-# 🇫🇷 Texte officiel en français · l'explication de Kami Labs s'ajoutera en tête dès sa sortie"
     return rendu_patch(titre, sources, sections, pied)
 
 
@@ -953,6 +953,10 @@ def traduire_arbre(sections):
     return True
 
 
+def court_tete(tete, n=1900):
+    return tete if len(tete) <= n else tete[:n - 1] + "…"
+
+
 def rendu_patch(titre, sources, sections, pied):
     """Mise en page Discord propre : sommaire de toutes les rubriques, puis chaque rubrique."""
     blocs, classes_vues, rubs = [], [], []
@@ -978,7 +982,8 @@ def rendu_patch(titre, sources, sections, pied):
     tete = (f"# 🔵 {titre}\n{sources}\n"
             f"> 📋 **Au programme :** {' · '.join(rubs)}\n───────────────")
     corps = "\n\n".join(blocs)
-    parts = split_msgs(tete + "\n" + corps + "\n───────────────\n" + pied)
+    # titre + sommaire seuls dans le 1er message : la carte Kami Labs s'y pose, donc AVANT le détail Blizzard
+    parts = [court_tete(tete)] + split_msgs(corps + "\n───────────────\n" + pied)
     out = [{"content": p, "embeds": [], "roles": [], "silent": True} for p in parts]
     autres = [r for r in rubs if not r.endswith("Classes")]
     morceaux = []
@@ -1333,7 +1338,7 @@ def format_patch_blizzard(it):
     titre = f"Correctifs WoW Forever du {d[0]} {MONTHS_FR[d[1] - 1]}" if d else "Correctifs WoW Forever"
     sources = f"-# 🎙️ Kaivax · [message original Blizzard](<{it['url']}>)" + (
         f" · 🇫🇷 [version française wow.gg](<{vf}>)" if vf else "")
-    pied = "-# 🌐 Traduction automatique du texte officiel · la version illustrée de Kami Labs s'ajoutera ici dès sa sortie"
+    pied = "-# 🌐 Traduction automatique du texte officiel · l'explication de Kami Labs s'ajoutera en tête dès sa sortie"
     return rendu_patch(titre, sources, sections, pied), True
 
 
@@ -1578,7 +1583,9 @@ def poser_kami(k, state):
     mid = state.get("patch_gz", {}).get(key) if key else None
     if not mid:
         return None
-    discord_edit(mid, {"embeds": [kami_embed(k)]})
+    e = kami_embed(k)
+    e["author"] = {"name": "📖 À lire en premier : l'explication de Kami Labs"}
+    discord_edit(mid, {"embeds": [e]})
     return mid
 
 
