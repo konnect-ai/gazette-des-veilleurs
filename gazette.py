@@ -333,7 +333,8 @@ def discord_edit(msg_id, msg):
     if DRY or not WEBHOOK or msg_id.startswith("dry-"):
         print(f"[ESSAI] modification {msg_id} :\n" + json.dumps(msg, ensure_ascii=False, indent=1))
         return
-    payload = {"content": msg.get("content", ""), "embeds": msg.get("embeds", []),
+    # champ absent = laissé tel quel par Discord (la carte Kami Labs survit à une correction du texte, et inversement)
+    payload = {**{c: msg[c] for c in ("content", "embeds") if c in msg},
                "allowed_mentions": {"parse": []}}
     _post(WEBHOOK + "/messages/" + msg_id, payload, "PATCH")
 
@@ -547,7 +548,7 @@ def format_blue(it, fr, translated):
     vf = wowgg_fr(d) if d and "hotfix" in (it["title"] or "").lower() else None
     foot = ("\n───────────────\n-# 🌐 " + ("Traduction automatique" if translated else "Texte original")
             + (f" · 🇫🇷 [version française soignée sur wow.gg](<{vf}>)" if vf else "")
-            + " · le décryptage Kami Labs suivra dans un message à part")
+            + " · la version illustrée de Kami Labs s'ajoutera ici dès sa sortie")
     parts = split_msgs(head + "\n" + body + foot)
     roles = [rid for _, rid in found]
     out = [{"content": p, "embeds": [], "roles": [], "silent": True} for p in parts]
@@ -631,7 +632,7 @@ def format_blizz_fr(d, url, texte, blue_url=None):
         sources += f" · 🎙️ [message original de Kaivax](<{blue_url}>)"
     found = classes_in(texte)
     parts = split_msgs(f"# 🔵 {titre}\n{sources}\n───────────────\n" + pretty_body(texte)
-                       + "\n───────────────\n-# 🇫🇷 Texte officiel Blizzard en français · le décryptage Kami Labs suivra dans un message à part")
+                       + "\n───────────────\n-# 🇫🇷 Texte officiel Blizzard en français · la version illustrée de Kami Labs s'ajoutera ici dès sa sortie")
     out = [{"content": p, "embeds": [], "roles": [], "silent": True} for p in parts]
     if found:
         out.append({"content": "📣 Correctifs du jour pour : " + " ".join(f"<@&{r}>" for _, r in found),
@@ -814,7 +815,7 @@ def format_jh(date, url, blue_url=None):
     sources = f"-# 📰 Version française : [JudgeHype](<{url}>)"
     if blue_url:
         sources += f" · 🎙️ [message original Blizzard](<{blue_url}>)"
-    pied = "-# 🇫🇷 Texte officiel en français · le décryptage Kami Labs suivra dans un message à part"
+    pied = "-# 🇫🇷 Texte officiel en français · la version illustrée de Kami Labs s'ajoutera ici dès sa sortie"
     return rendu_patch(titre, sources, sections, pied)
 
 
@@ -1251,6 +1252,8 @@ def publier_patch(msgs, key, state, auto=False):
         if not msg.get("ping"):
             gz.append(mid)
         time.sleep(1)
+    if gz:  # pour y poser la carte illustrée de Kami Labs quand l'article sort
+        state["patch_gz"] = dict(list({**state.get("patch_gz", {}), key: gz[0]}.items())[-15:])
     if not any(m.get("dispatch") for m in msgs):
         return
     if dispatch_pret():
@@ -1330,7 +1333,7 @@ def format_patch_blizzard(it):
     titre = f"Correctifs WoW Forever du {d[0]} {MONTHS_FR[d[1] - 1]}" if d else "Correctifs WoW Forever"
     sources = f"-# 🎙️ Kaivax · [message original Blizzard](<{it['url']}>)" + (
         f" · 🇫🇷 [version française wow.gg](<{vf}>)" if vf else "")
-    pied = "-# 🌐 Traduction automatique du texte officiel · le décryptage Kami Labs suivra dans un message à part"
+    pied = "-# 🌐 Traduction automatique du texte officiel · la version illustrée de Kami Labs s'ajoutera ici dès sa sortie"
     return rendu_patch(titre, sources, sections, pied), True
 
 
@@ -1559,6 +1562,24 @@ def repartir_article(titre, lien, source):
     for cle in [n for n, _ in classes_in(titre)] + metiers_dans(titre):
         envoyer_salle(cle, f"{source}\n**[{titre}]({lien})**")
         time.sleep(1)
+
+
+def kami_patch(k):
+    """« Patch WoW Forever du 18 décembre : … » -> "18-12" ; None pour les autres articles."""
+    if not re.match(r"patch wow forever du \d", k["title"].lower()):
+        return None
+    d = hotfix_date(k["title"])
+    return f"{d[0]}-{d[1]}" if d else None
+
+
+def poser_kami(k, state):
+    """Le correctif est déjà dans #gazette : la carte illustrée de Kami Labs s'ajoute dessus, sans second message."""
+    key = kami_patch(k)
+    mid = state.get("patch_gz", {}).get(key) if key else None
+    if not mid:
+        return None
+    discord_edit(mid, {"embeds": [kami_embed(k)]})
+    return mid
 
 
 def is_hotfix_like(title):
@@ -1827,6 +1848,21 @@ def main():
         changed = True
         state["kami_times"].append(kami_dt(k["pub"]).isoformat())
     if neufs and not first_run:
+        for k in list(neufs):  # correctifs illustrés : posés sur le correctif déjà publié
+            try:
+                mid = poser_kami(k, state)
+            except Exception as e:  # noqa: BLE001
+                print("Carte Kami Labs à part (message d'origine introuvable) :", k["title"], e)
+                mid = None
+            if not mid:
+                continue
+            neufs.remove(k)
+            state["messages"][f"{mid}-kami"] = {"kind": "kami", "url": k["link"], "title": k["title"],
+                                                "created": kami_dt(k["pub"]).isoformat(), "roles": [], "kami": []}
+            sauver(state, seen)
+            print("Correctif illustré par Kami Labs :", k["title"])
+            repartir_article(k["title"], k["link"], "🟠 **La version illustrée de Kami Labs est sortie**")
+            time.sleep(1)
         groupe = len(neufs) > 3
         mid = None
         if groupe:
