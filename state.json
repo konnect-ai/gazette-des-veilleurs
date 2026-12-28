@@ -132,6 +132,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/farms-d-or-solo-wow-forever-fermes/",
   "KAMI:https://kami-labs.fr/wow-forever/feu-de-camp-wow-forever-objets-par-metier/",
   "KAMI:https://kami-labs.fr/wow-forever/files-d-attente-jcj-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/files-jcj-wow-forever-solo-groupes/",
   "KAMI:https://kami-labs.fr/wow-forever/fin-voile-d-hiver-wow-forever-2-janvier/",
   "KAMI:https://kami-labs.fr/wow-forever/flacon-des-titans-oublis-patch-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/foire-de-sombrelune-janvier-wow-forever-prix/",
@@ -1352,6 +1353,14 @@
    "created": "2026-12-28T15:35:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1587145230933565461-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/files-jcj-wow-forever-solo-groupes/",
+   "title": "Files JcJ WoW Forever : quoi lancer seul ou à cinq",
+   "created": "2026-12-28T16:22:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1457,7 +1466,8 @@
   "2026-12-28T14:20:00+00:00",
   "2026-12-28T14:45:00+00:00",
   "2026-12-28T15:10:00+00:00",
-  "2026-12-28T15:35:00+00:00"
+  "2026-12-28T15:35:00+00:00",
+  "2026-12-28T16:22:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
