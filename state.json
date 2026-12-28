@@ -193,6 +193,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/temps-de-jeu-wow-forever-bug-achat/",
   "KAMI:https://kami-labs.fr/wow-forever/totem-furie-des-vents-correctif-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/umbrinoth-boss-cache-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/ursius-balayage-chasseur-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/vallee-d-alterac-rush-general-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/verrou-de-raid-wow-forever-groupe/",
   "KAMI:https://kami-labs.fr/wow-forever/verrous-de-raid-wow-forever-ddos/",
@@ -1361,6 +1362,14 @@
    "created": "2026-12-28T16:22:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1587150418943942890-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/ursius-balayage-chasseur-wow-forever/",
+   "title": "Ursius perd Balayage sur WoW Forever : la parade",
+   "created": "2026-12-28T16:45:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1467,7 +1476,8 @@
   "2026-12-28T14:45:00+00:00",
   "2026-12-28T15:10:00+00:00",
   "2026-12-28T15:35:00+00:00",
-  "2026-12-28T16:22:00+00:00"
+  "2026-12-28T16:22:00+00:00",
+  "2026-12-28T16:45:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
