@@ -173,6 +173,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/prix-appats-hotel-des-ventes-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/prix-des-herbes-wow-forever-une-semaine-apres/",
   "KAMI:https://kami-labs.fr/wow-forever/profondeurs-des-saisons-wow-forever-reputation/",
+  "KAMI:https://kami-labs.fr/wow-forever/provocation-ratee-tank-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/quatre-semaines-wow-forever-chiffres/",
   "KAMI:https://kami-labs.fr/wow-forever/quete-secrete-wow-forever-quel-shalla/",
   "KAMI:https://kami-labs.fr/wow-forever/quetes-hebdomadaires-wow-forever-30-decembre/",
@@ -1343,6 +1344,14 @@
    "created": "2026-12-28T15:10:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1587132295058427985-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/provocation-ratee-tank-wow-forever/",
+   "title": "Provocation ratée en raid WoW Forever : que faire ?",
+   "created": "2026-12-28T15:35:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1447,7 +1456,8 @@
   "2026-12-28T13:55:00+00:00",
   "2026-12-28T14:20:00+00:00",
   "2026-12-28T14:45:00+00:00",
-  "2026-12-28T15:10:00+00:00"
+  "2026-12-28T15:10:00+00:00",
+  "2026-12-28T15:35:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
