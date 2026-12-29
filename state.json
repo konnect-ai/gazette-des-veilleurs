@@ -179,6 +179,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/quete-secrete-wow-forever-quel-shalla/",
   "KAMI:https://kami-labs.fr/wow-forever/quetes-hebdomadaires-wow-forever-30-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/raid-pirate-wow-forever-teaser/",
+  "KAMI:https://kami-labs.fr/wow-forever/rang-14-wow-forever-europe-30-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/refonte-du-voleur-classes-podcast-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/region-bloquee-wow-forever-latence/",
   "KAMI:https://kami-labs.fr/wow-forever/reputation-factions-marchandes-wow-forever/",
@@ -1370,6 +1371,14 @@
    "created": "2026-12-28T16:45:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1587531946055966792-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/rang-14-wow-forever-europe-30-decembre/",
+   "title": "Rang 14 en Europe : possible dès le 30 décembre",
+   "created": "2026-12-29T18:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1477,7 +1486,8 @@
   "2026-12-28T15:10:00+00:00",
   "2026-12-28T15:35:00+00:00",
   "2026-12-28T16:22:00+00:00",
-  "2026-12-28T16:45:00+00:00"
+  "2026-12-28T16:45:00+00:00",
+  "2026-12-29T18:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
