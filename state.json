@@ -190,6 +190,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/restedxp-mise-a-jour-50-60-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/rives-claires-wow-forever-burning-crusade-pc-gamer/",
   "KAMI:https://kami-labs.fr/wow-forever/sac-de-22-places-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/sel-de-fonderoc-raffine-wow-forever-prix/",
   "KAMI:https://kami-labs.fr/wow-forever/sonya-sanctombre-nerf-monture-hyjal/",
   "KAMI:https://kami-labs.fr/wow-forever/suspension-abus-economique-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/taille-des-raids-wow-forever-depart-de-joueurs/",
@@ -1415,6 +1416,14 @@
    "created": "2026-12-30T12:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1587849664148021412-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/sel-de-fonderoc-raffine-wow-forever-prix/",
+   "title": "Sel de Fonderoc raffiné sur WoW Forever : le prix chute",
+   "created": "2026-12-30T15:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1527,7 +1536,8 @@
   "2026-12-29T20:00:00+00:00",
   "2026-12-30T08:00:00+00:00",
   "2026-12-30T10:00:00+00:00",
-  "2026-12-30T12:00:00+00:00"
+  "2026-12-30T12:00:00+00:00",
+  "2026-12-30T15:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
