@@ -148,6 +148,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/le-prix-de-l-honneur-nouvelle-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/leveling-wow-forever-elixirs-potions/",
   "KAMI:https://kami-labs.fr/wow-forever/logs-wow-forever-premiere-semaine-raids/",
+  "KAMI:https://kami-labs.fr/wow-forever/manque-de-quetes-wow-forever-niveau-46-51/",
   "KAMI:https://kami-labs.fr/wow-forever/mise-a-jour-majeure-wow-forever-apres-eclipse/",
   "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-5-fevrier/",
   "KAMI:https://kami-labs.fr/wow-forever/mode-hardcore-wow-forever-date/",
@@ -1388,6 +1389,14 @@
    "created": "2026-12-29T20:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1587743771188134044-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/manque-de-quetes-wow-forever-niveau-46-51/",
+   "title": "Manque de quêtes sur WoW Forever : que faire de 46 à 51",
+   "created": "2026-12-30T08:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1497,7 +1506,8 @@
   "2026-12-28T16:22:00+00:00",
   "2026-12-28T16:45:00+00:00",
   "2026-12-29T18:00:00+00:00",
-  "2026-12-29T20:00:00+00:00"
+  "2026-12-29T20:00:00+00:00",
+  "2026-12-30T08:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
