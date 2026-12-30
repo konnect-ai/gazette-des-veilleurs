@@ -96,6 +96,7 @@
   "FC:hotfix-2026-12-23",
   "FC:ptr-1.60.2.71347",
   "FC:ptr-1.60.2.71567",
+  "KAMI:https://kami-labs.fr/wow-forever/60-000-xp-par-heure-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/arcanum-de-rapidite-wow-forever-hate-des-sorts/",
   "KAMI:https://kami-labs.fr/wow-forever/avantages-heritage-wow-forever-inutilises/",
@@ -1406,6 +1407,14 @@
    "created": "2026-12-30T10:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1587803136305791101-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/60-000-xp-par-heure-wow-forever/",
+   "title": "60 000 XP par heure sur WoW Forever : vrai ou faux ?",
+   "created": "2026-12-30T12:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1517,7 +1526,8 @@
   "2026-12-29T18:00:00+00:00",
   "2026-12-29T20:00:00+00:00",
   "2026-12-30T08:00:00+00:00",
-  "2026-12-30T10:00:00+00:00"
+  "2026-12-30T10:00:00+00:00",
+  "2026-12-30T12:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
