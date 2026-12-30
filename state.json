@@ -128,6 +128,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/druide-equilibre-wow-forever-nouveaux-talents/",
   "KAMI:https://kami-labs.fr/wow-forever/druide-ours-wow-forever-jcj-contrer/",
   "KAMI:https://kami-labs.fr/wow-forever/equipement-jcj-wow-forever-niveau-68/",
+  "KAMI:https://kami-labs.fr/wow-forever/exclu-groupe-de-donjon-wow-forever-trajet/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-passif-wow-forever-calcul/",
   "KAMI:https://kami-labs.fr/wow-forever/farms-d-or-solo-wow-forever-fermes/",
@@ -1397,6 +1398,14 @@
    "created": "2026-12-30T08:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1587774767178448948-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/exclu-groupe-de-donjon-wow-forever-trajet/",
+   "title": "Exclu du groupe sur WoW Forever : la faute au trajet",
+   "created": "2026-12-30T10:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1507,7 +1516,8 @@
   "2026-12-28T16:45:00+00:00",
   "2026-12-29T18:00:00+00:00",
   "2026-12-29T20:00:00+00:00",
-  "2026-12-30T08:00:00+00:00"
+  "2026-12-30T08:00:00+00:00",
+  "2026-12-30T10:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
