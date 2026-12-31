@@ -97,6 +97,7 @@
   "FC:ptr-1.60.2.71347",
   "FC:ptr-1.60.2.71567",
   "KAMI:https://kami-labs.fr/wow-forever/60-000-xp-par-heure-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/addon-tmb-minage-wow-forever-thorium/",
   "KAMI:https://kami-labs.fr/wow-forever/appel-aux-armes-wow-forever-decembre/",
   "KAMI:https://kami-labs.fr/wow-forever/arcanum-de-rapidite-wow-forever-hate-des-sorts/",
   "KAMI:https://kami-labs.fr/wow-forever/avantages-heritage-wow-forever-inutilises/",
@@ -1451,6 +1452,14 @@
    "created": "2026-12-31T09:00:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1588159163337281569-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/addon-tmb-minage-wow-forever-thorium/",
+   "title": "Addon TMB sur WoW Forever : miner avec des minuteurs",
+   "created": "2026-12-31T11:30:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1567,7 +1576,8 @@
   "2026-12-30T15:00:00+00:00",
   "2026-12-30T17:30:00+00:00",
   "2026-12-30T19:30:00+00:00",
-  "2026-12-31T09:00:00+00:00"
+  "2026-12-31T09:00:00+00:00",
+  "2026-12-31T11:30:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
