@@ -132,6 +132,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/druide-ours-wow-forever-jcj-contrer/",
   "KAMI:https://kami-labs.fr/wow-forever/equipement-jcj-bleu-wow-forever-honneur/",
   "KAMI:https://kami-labs.fr/wow-forever/equipement-jcj-wow-forever-niveau-68/",
+  "KAMI:https://kami-labs.fr/wow-forever/erreur-wow51900123-panne-blizzard/",
   "KAMI:https://kami-labs.fr/wow-forever/exclu-groupe-de-donjon-wow-forever-trajet/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-aoe-paladin-protection-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/farm-passif-wow-forever-calcul/",
@@ -1514,6 +1515,14 @@
    "created": "2027-01-02T10:30:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1588871354159992863-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/erreur-wow51900123-panne-blizzard/",
+   "title": "Erreur WOW51900123 : panne Blizzard ou chez vous ?",
+   "created": "2027-01-02T10:40:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1637,7 +1646,8 @@
   "2027-01-02T10:00:00+00:00",
   "2027-01-02T10:10:00+00:00",
   "2027-01-02T10:20:00+00:00",
-  "2027-01-02T10:30:00+00:00"
+  "2027-01-02T10:30:00+00:00",
+  "2027-01-02T10:40:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
