@@ -202,6 +202,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/sac-de-22-places-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/sel-de-fonderoc-raffine-wow-forever-prix/",
   "KAMI:https://kami-labs.fr/wow-forever/sonya-sanctombre-nerf-monture-hyjal/",
+  "KAMI:https://kami-labs.fr/wow-forever/specialisation-forge-wow-forever-armes-armures/",
   "KAMI:https://kami-labs.fr/wow-forever/suspension-abus-economique-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/taille-des-raids-wow-forever-depart-de-joueurs/",
   "KAMI:https://kami-labs.fr/wow-forever/talents-caches-wow-forever/",
@@ -1532,6 +1533,14 @@
    "created": "2027-01-02T10:50:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1588876553704706180-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/specialisation-forge-wow-forever-armes-armures/",
+   "title": "Spécialisation de forge WoW Forever : quête bloquée ?",
+   "created": "2027-01-02T11:00:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1657,7 +1666,8 @@
   "2027-01-02T10:20:00+00:00",
   "2027-01-02T10:30:00+00:00",
   "2027-01-02T10:40:00+00:00",
-  "2027-01-02T10:50:00+00:00"
+  "2027-01-02T10:50:00+00:00",
+  "2027-01-02T11:00:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
