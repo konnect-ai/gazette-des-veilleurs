@@ -208,6 +208,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/verrou-de-raid-wow-forever-groupe/",
   "KAMI:https://kami-labs.fr/wow-forever/verrous-de-raid-wow-forever-ddos/",
   "KAMI:https://kami-labs.fr/wow-forever/voile-d-hiver-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/wuber-wow-forever-arret-que-faire/",
   "KAMI:https://kami-labs.fr/wow-forever/wuber-wow-forever-invocations-bannissement/",
   "US:2403040:14",
   "US:2403040:15",
@@ -1460,6 +1461,14 @@
    "created": "2026-12-31T11:30:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1588837735890821213-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/wuber-wow-forever-arret-que-faire/",
+   "title": "Wuber s’arrête sur WoW Forever : que faire maintenant ?",
+   "created": "2027-01-02T08:25:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1577,7 +1586,8 @@
   "2026-12-30T17:30:00+00:00",
   "2026-12-30T19:30:00+00:00",
   "2026-12-31T09:00:00+00:00",
-  "2026-12-31T11:30:00+00:00"
+  "2026-12-31T11:30:00+00:00",
+  "2027-01-02T08:25:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
