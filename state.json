@@ -177,6 +177,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/patch-notes-4-decembre-equilibrage-classes/",
   "KAMI:https://kami-labs.fr/wow-forever/pierres-de-rencontre-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/players-voice-game-awards-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/points-de-rang-jcj-wow-forever-ou-jouer/",
   "KAMI:https://kami-labs.fr/wow-forever/porte-des-profondeurs-des-saisons-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/prix-appats-hotel-des-ventes-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/prix-des-herbes-wow-forever-une-semaine-apres/",
@@ -1469,6 +1470,14 @@
    "created": "2027-01-02T08:25:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1588858363574353951-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/points-de-rang-jcj-wow-forever-ou-jouer/",
+   "title": "Points de rang WoW Forever : où jouer pour monter",
+   "created": "2027-01-02T09:50:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1587,7 +1596,8 @@
   "2026-12-30T19:30:00+00:00",
   "2026-12-31T09:00:00+00:00",
   "2026-12-31T11:30:00+00:00",
-  "2027-01-02T08:25:00+00:00"
+  "2027-01-02T08:25:00+00:00",
+  "2027-01-02T09:50:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
