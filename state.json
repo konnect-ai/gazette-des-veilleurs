@@ -142,6 +142,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/files-jcj-wow-forever-solo-groupes/",
   "KAMI:https://kami-labs.fr/wow-forever/fin-voile-d-hiver-wow-forever-2-janvier/",
   "KAMI:https://kami-labs.fr/wow-forever/flacon-des-titans-oublis-patch-wow-forever/",
+  "KAMI:https://kami-labs.fr/wow-forever/fleches-epiques-chasseur-wow-forever-prix/",
   "KAMI:https://kami-labs.fr/wow-forever/foire-de-sombrelune-janvier-wow-forever-prix/",
   "KAMI:https://kami-labs.fr/wow-forever/groupe-de-donjon-wow-forever-dungeon-finder/",
   "KAMI:https://kami-labs.fr/wow-forever/guerrier-protection-wow-forever-six-monstres/",
@@ -1523,6 +1524,14 @@
    "created": "2027-01-02T10:40:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1588873953529561273-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/fleches-epiques-chasseur-wow-forever-prix/",
+   "title": "Flèches épiques WoW Forever : le prix pour un raid",
+   "created": "2027-01-02T10:50:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1647,7 +1656,8 @@
   "2027-01-02T10:10:00+00:00",
   "2027-01-02T10:20:00+00:00",
   "2027-01-02T10:30:00+00:00",
-  "2027-01-02T10:40:00+00:00"
+  "2027-01-02T10:40:00+00:00",
+  "2027-01-02T10:50:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
