@@ -143,6 +143,7 @@
   "KAMI:https://kami-labs.fr/wow-forever/flacon-des-titans-oublis-patch-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/foire-de-sombrelune-janvier-wow-forever-prix/",
   "KAMI:https://kami-labs.fr/wow-forever/groupe-de-donjon-wow-forever-dungeon-finder/",
+  "KAMI:https://kami-labs.fr/wow-forever/guerrier-protection-wow-forever-six-monstres/",
   "KAMI:https://kami-labs.fr/wow-forever/guide-voile-d-hiver-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/harmonisation-onyxia-wow-forever/",
   "KAMI:https://kami-labs.fr/wow-forever/hauts-faits-hardcore-wow-forever-cinq-boss/",
@@ -1505,6 +1506,14 @@
    "created": "2027-01-02T10:20:00+00:00",
    "roles": [],
    "kami": []
+  },
+  "1588868753511292941-0": {
+   "kind": "kami",
+   "url": "https://kami-labs.fr/wow-forever/guerrier-protection-wow-forever-six-monstres/",
+   "title": "Guerrier Protection WoW Forever : tenir six monstres",
+   "created": "2027-01-02T10:30:00+00:00",
+   "roles": [],
+   "kami": []
   }
  },
  "kami_times": [
@@ -1627,7 +1636,8 @@
   "2027-01-02T09:50:00+00:00",
   "2027-01-02T10:00:00+00:00",
   "2027-01-02T10:10:00+00:00",
-  "2027-01-02T10:20:00+00:00"
+  "2027-01-02T10:20:00+00:00",
+  "2027-01-02T10:30:00+00:00"
  ],
  "blue_times": [
   "2026-11-06T21:12:54.951Z",
